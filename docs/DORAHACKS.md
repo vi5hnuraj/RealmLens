@@ -75,7 +75,12 @@ the facts the machine itself reports:
 - file and line for every step
 - `println` output attached to the step that produced it
 - the panic node, with the VM error text
-- scalar locals of the current frame
+- the frame locals as a bounded value tree: structs, maps, slices, arrays and
+  pointers, with depth, child and node limits stated on the value itself
+- the call record: every entry and exit, with depth, realm, caller file and
+  caller line, read from the live frame stack and not from events
+- a real gas meter (`-meter`, `-gas-limit`), so a metered run reports measured
+  gas and a run without a meter says it is unmetered instead of showing a zero
 - the realm boundary each step belongs to, so a cross-realm call is visible
 - the state diff of package-level values before and after the run
 
@@ -85,9 +90,12 @@ callback, so every file, line and frame is a measurement.
 **3. Compare two runs.**
 `gnolens diff` and the `/compare` page align two operation records, report the
 first divergence, the fields that changed (op, location, function, stack, gas),
-and the state names that moved on one side only. Alignment is a
-longest-common-subsequence over opcodes, with prefix and suffix fast paths, and
-a digest fallback above 8000 steps per side.
+and the state names that moved on one side only. Alignment is an exact
+longest-common-subsequence over opcodes up to 120 million cells, a bounded
+window above that, and a whole-sequence digest above 300,000 steps. The report
+names the strategy, so a digest result is never read as a row diff. Counts are
+checked against hand-computed ground truth: one insertion, one deletion,
+multiple edits, reorder, repeats, 100k steps and both fallbacks.
 
 **4. Prove a run.**
 Each run writes a SHA-256 manifest of its files. A changed or damaged file is
