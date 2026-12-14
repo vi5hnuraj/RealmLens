@@ -1,0 +1,3 @@
+module = "gno.land/r/demo/rlmain"
+
+gno = "0.9"

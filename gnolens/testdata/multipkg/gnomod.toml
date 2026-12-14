@@ -1,0 +1,3 @@
+module = "gno.land/r/demo/multipkg"
+
+gno = "0.9"

@@ -1,0 +1,3 @@
+module = "gno.land/r/demo/execclean"
+
+gno = "0.9"
