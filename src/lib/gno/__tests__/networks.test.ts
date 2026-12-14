@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest'
-import { getNetwork, resolveNetwork, gnowebTxUrl, isGnoNetworkId } from '../networks'
+import { getNetwork, resolveNetwork, gnowebRealmUrl, gnowebTxUrl, isGnoNetworkId } from '../networks'
 
 describe('resolveNetwork', () => {
   it('accepts the canonical ids', () => {
@@ -46,6 +46,21 @@ describe('gnowebTxUrl', () => {
     expect(url).toContain('https://gno.land/tx/')
     expect(url).toContain('%2F')
     expect(url).toContain('%3D')
+  })
+})
+
+describe('gnowebRealmUrl', () => {
+  it('drops the chain prefix from a full package path', () => {
+    expect(gnowebRealmUrl('testnet', 'gno.land/r/sys/users')).toBe(
+      'https://onyx.testnets.gno.land/r/sys/users',
+    )
+    expect(gnowebRealmUrl('mainnet', 'gno.land/r/gnoland/home')).toBe(
+      'https://gno.land/r/gnoland/home',
+    )
+  })
+
+  it('accepts a path that is already relative', () => {
+    expect(gnowebRealmUrl('mainnet', '/r/gnoland/home')).toBe('https://gno.land/r/gnoland/home')
   })
 })
 

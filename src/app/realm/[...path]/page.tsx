@@ -7,7 +7,7 @@ import { useParams, useRouter, useSearchParams } from "next/navigation"
 import { ArrowLeft, ExternalLink, Loader2, Search } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
-import { getNetwork, resolveNetwork } from "@/lib/gno/networks"
+import { getNetwork, gnowebRealmUrl, resolveNetwork } from "@/lib/gno/networks"
 import { getStoredNetwork } from "@/components/network-select"
 import type { GnoNetworkId, GnoRealmInfo } from "@/types/gno"
 
@@ -152,7 +152,7 @@ export default function RealmPage() {
               </div>
               <div className="flex gap-3 flex-wrap text-xs">
                 <Link
-                  href={`${net.gnowebUrl}/${path}`}
+                  href={gnowebRealmUrl(network, path)}
                   target="_blank"
                   className="inline-flex items-center gap-1 text-primary hover:underline"
                 >

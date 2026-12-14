@@ -88,7 +88,13 @@ export function gnowebTxUrl(network: GnoNetworkId, hash: string): string {
   return `${net.gnowebUrl}/tx/${encoded}`
 }
 
+/**
+ * gnoweb puts realms at `<gnoweb host>/r/...`, not at `<host>/gno.land/r/...`.
+ * A full package path is accepted here and the chain prefix is removed.
+ */
 export function gnowebRealmUrl(network: GnoNetworkId, path: string): string {
   const net = getNetwork(network)
-  return `${net.gnowebUrl}/${path}`
+  const clean = path.trim().replace(/^\/+/, '')
+  const suffix = clean.startsWith('gno.land/') ? clean.slice('gno.land/'.length) : clean
+  return `${net.gnowebUrl}/${suffix}`
 }
