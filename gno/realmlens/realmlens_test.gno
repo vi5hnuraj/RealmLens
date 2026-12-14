@@ -139,3 +139,63 @@ func TestAllReturnsCopy(cur realm, t *testing.T) {
 		t.Fatal("All must return a copy, not the stored slice")
 	}
 }
+
+func TestPublishTraceStoresReference(cur realm, t *testing.T) {
+	before := Count()
+
+	idx := PublishTrace(cross(cur), "gno.land/r/demo/tracey", "Run", "local-trace-1",
+		"0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef",
+		true, 4200, 91000, 512, "", "with trace reference")
+	if idx != before {
+		t.Fatalf("expected index %d, got %d", before, idx)
+	}
+
+	r, ok := GetReport(idx)
+	if !ok {
+		t.Fatal("report should exist")
+	}
+	if r.TraceID != "local-trace-1" {
+		t.Fatalf("trace id = %q", r.TraceID)
+	}
+	if len(r.TraceDigest) != 64 {
+		t.Fatalf("trace digest = %q", r.TraceDigest)
+	}
+	if !r.Metered || r.Steps != 4200 {
+		t.Fatalf("metered = %v, steps = %d", r.Metered, r.Steps)
+	}
+
+	out := Render("")
+	if !strings.Contains(out, "local-trace-1") {
+		t.Fatal("Render should show the trace id")
+	}
+	if !strings.Contains(out, "not store or execute a VM trace") {
+		t.Fatal("Render must state that the realm does not store traces")
+	}
+	if !strings.Contains(out, "metered") {
+		t.Fatal("Render should show that the trace run was metered")
+	}
+}
+
+func TestPublishTraceRejectsLongDigest(t *testing.T) {
+	got := validateTraceRef("id", strings.Repeat("a", MaxDigestLen+1), 1)
+	if got == "" {
+		t.Fatal("an over-long digest must be rejected")
+	}
+	if got := validateTraceRef("", "", 0); got == "" {
+		t.Fatal("an empty trace id must be rejected")
+	}
+	if got := validateTraceRef("id", "", 1); got != "" {
+		t.Fatalf("a trace id without a digest must be allowed, got %q", got)
+	}
+}
+
+func TestPublishWithoutTraceLeavesReferenceEmpty(cur realm, t *testing.T) {
+	idx := Publish(cross(cur), "gno.land/r/demo/plain", "Set", 10, 10, "", "")
+	r, ok := GetReport(idx)
+	if !ok {
+		t.Fatal("report should exist")
+	}
+	if r.TraceID != "" || r.TraceDigest != "" || r.Metered || r.Steps != 0 {
+		t.Fatalf("plain Publish must leave the trace fields empty: %+v", r)
+	}
+}
