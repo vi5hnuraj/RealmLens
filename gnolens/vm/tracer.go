@@ -30,6 +30,10 @@ type Options struct {
 	Locals bool
 	// MaxSteps bounds the trace. When reached, stepping switches to continue.
 	MaxSteps int
+	// Ops records every VM operation, not only the source-line changes. It
+	// uses the debugger's per-operation step mode, so it is slower and the
+	// record is bounded by MaxSteps.
+	Ops bool
 	// Stdout receives VM output. Logs are still captured for the trace.
 	Stdout io.Writer
 	// Deps are packages imported by the traced package. They must be loaded
@@ -60,6 +64,7 @@ type section struct {
 	depth       int
 	instruction uint64
 	traces      []trace.InstructionTrace
+	ops         []trace.OpStep
 	logs        []trace.LineLog
 	state       map[string]any
 }
@@ -87,6 +92,7 @@ type Tracer struct {
 	lastInstr     uint64
 	errText       string
 	stepBudgetHit bool
+	stateDiffs    []trace.StateDiff
 	// inObserve guards against re-entry. Printing a value can run Gno code
 	// (Eval), and that code calls Machine.Debug, which calls back here.
 	inObserve bool
@@ -107,6 +113,11 @@ func newTracer(m *gno.Machine, idx *SourceIndex, opts Options) *Tracer {
 // user types `s`. When the step budget is spent it asks to continue.
 func (t *Tracer) Read(p []byte) (int, error) {
 	cmd := "s\n"
+	if t.opts.Ops && !t.budgetHit() {
+		// "si" makes the debugger pause on every operation, not only on a
+		// new source line.
+		cmd = "si\n"
+	}
 	if t.budgetHit() {
 		cmd = "c\n"
 	}
@@ -154,6 +165,11 @@ func (t *Tracer) observe() {
 	}
 
 	loc, line := t.location()
+	if t.opts.Ops {
+		// The operation record and the source tree are both real; keep the
+		// tree so the two views agree with each other.
+		t.recordOp(loc, line)
+	}
 	if line == 0 {
 		return
 	}
@@ -191,6 +207,55 @@ func (t *Tracer) observe() {
 	t.lastFile = loc.File
 	t.lastLine = line
 	t.lastInstr = sec.instruction
+}
+
+// recordOp appends one operation step. It reads the opcode the VM is about to
+// run, the value-stack depth and the gas meter, all from the live machine.
+func (t *Tracer) recordOp(loc gno.Location, line uint64) {
+	if line == 0 || len(t.m.Ops) == 0 {
+		return
+	}
+	op := t.m.Ops[len(t.m.Ops)-1]
+
+	funcName := ""
+	if blk := t.m.LastBlock(); blk != nil && blk.Source != nil {
+		if b, ok := blk.Source.(gno.BlockNode); ok {
+			funcName = b.GetLocation().PkgPath
+		}
+	}
+	if len(t.m.Frames) > 0 {
+		if fn := t.m.Frames[len(t.m.Frames)-1].Func; fn != nil {
+			funcName = string(fn.Name)
+		}
+	}
+
+	var gas int64
+	if t.m.GasMeter != nil {
+		gas = int64(t.m.GasMeter.GasConsumed())
+	}
+
+	sec := t.ensureSection(t.currentPkg(loc))
+	sec.ops = append(sec.ops, trace.OpStep{
+		Instruction: sec.instruction,
+		Op:          op.String(),
+		File:        loc.File,
+		Line:        line,
+		Function:    funcName,
+		Stack:       len(t.m.Values),
+		Gas:         gas,
+	})
+}
+
+// currentPkg is the package of the outermost traced frame, as observe uses.
+func (t *Tracer) currentPkg(loc gno.Location) string {
+	frames := t.frames()
+	if len(frames) > 0 {
+		return frames[0].PkgPath
+	}
+	if loc.PkgPath != "" {
+		return loc.PkgPath
+	}
+	return t.opts.PkgPath
 }
 
 // location follows `debugUpdateLocation`, using only exported VM
@@ -458,6 +523,15 @@ func (w logWriter) Write(p []byte) (int, error) {
 	return len(p), nil
 }
 
+// SetStateDiffs records the package state before and after the run, one entry
+// per package that changed. The snapshots are real store reads, so a diff never
+// invents a value.
+func (t *Tracer) SetStateDiffs(diffs []trace.StateDiff) {
+	t.mu.Lock()
+	defer t.mu.Unlock()
+	t.stateDiffs = diffs
+}
+
 // RecordError marks the current frame as failed with err and stops the run.
 func (t *Tracer) RecordError(text string) {
 	t.mu.Lock()
@@ -512,6 +586,15 @@ func (t *Tracer) Finish() ([]string, error) {
 		}
 		written = append(written, path)
 
+		if t.opts.Ops && len(sec.ops) > 0 {
+			opsPath := filepath.Join(t.opts.OutDir,
+				trace.OpsFileName(t.opts.TxID, t.opts.Instruction, safeProgram(sec.pkg)))
+			if err := trace.SaveOps(sec.ops, opsPath); err != nil {
+				return written, err
+			}
+			written = append(written, opsPath)
+		}
+
 		if t.errText != "" && i == last {
 			stateName := trace.StateFileName(t.opts.TxID, t.opts.Instruction, safeProgram(sec.pkg))
 			statePath := filepath.Join(t.opts.OutDir, stateName)
@@ -520,6 +603,19 @@ func (t *Tracer) Finish() ([]string, error) {
 			}
 			written = append(written, statePath)
 		}
+	}
+
+	for _, diff := range t.stateDiffs {
+		diffPath := filepath.Join(t.opts.OutDir,
+			trace.DiffFileName(t.opts.TxID, t.opts.Instruction, safeProgram(diff.Realm)))
+		if err := trace.SaveStateDiff(diff, diffPath); err != nil {
+			return written, err
+		}
+		written = append(written, diffPath)
+	}
+
+	if err := t.writeManifest(written); err != nil {
+		return written, err
 	}
 
 	return written, nil

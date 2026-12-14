@@ -52,6 +52,15 @@ Flags:
 | `-instruction` | 0 | message index recorded in the file name |
 | `-locals` | true | record scalar locals |
 | `-max-steps` | 100000 | step budget |
+| `-ops` | false | record every VM operation: opcode, line, function, stack depth, gas |
+
+`gnolens diff -dir realmlens-traces <traceA> <traceB>` compares two recorded
+runs: operations, locations, functions, stack depth and state changes. It reads
+the files and never re-runs a package.
+
+A run always writes a `_diff.json` when package state changed. The traced
+package and every `-dep` package are covered, so a crossed realm shows its own
+changes.
 
 Cross-realm call:
 

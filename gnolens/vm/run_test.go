@@ -251,10 +251,17 @@ func TestResultKeepsTraceAndErrorSeparate(t *testing.T) {
 	if run.res.Err == "" {
 		t.Fatal("execpanic must report its panic")
 	}
-	if len(run.res.Files) != 2 {
-		t.Fatalf("expected trace and error files, got %v", run.res.Files)
+	var traceFile, errorFile string
+	for _, name := range run.res.Files {
+		switch {
+		case strings.HasSuffix(name, "_error.json"):
+			errorFile = name
+		case strings.HasSuffix(name, "_diff.json"), strings.HasSuffix(name, "_ops.json"):
+		default:
+			traceFile = name
+		}
 	}
-	if !strings.HasSuffix(run.res.Files[1], "_error.json") {
-		t.Fatalf("second file = %s, want _error.json", run.res.Files[1])
+	if traceFile == "" || errorFile == "" {
+		t.Fatalf("expected a trace file and an error file, got %v", run.res.Files)
 	}
 }

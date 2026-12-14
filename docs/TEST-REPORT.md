@@ -1,7 +1,31 @@
 # Test report
 
-All results below were produced in this workspace on 2026-12-13. Commands are
-reproducible; nothing is estimated.
+## Current results (2026-12-14, release pass)
+
+Verified in this workspace after the final release pass. Commands are exact.
+
+| Check | Command | Result |
+| --- | --- | --- |
+| Go format | `gofmt -l` in `gnolens/` | no output |
+| Go vet | `go vet ./...` | clean |
+| Go tests | `go test ./...` | pass, 30 top-level tests (`trace`, `vm`) |
+| Realm tests | `gno test .` in `gno/realmlens` | ok, 6 tests |
+| Realm lint | `gno lint .` | clean |
+| Type check | `npx tsc --noEmit` | pass |
+| Install | `npm ci` | exit 0 |
+| Frontend unit tests | `npx vitest run` | 113 pass, 8 skipped (13 files passed, 1 skipped) |
+| Lint | `npm run lint` | clean |
+| Production build | `npm run build` | pass, 14 app routes + `/not-found` + icon |
+| MCP tools | `tools/list` | 13 tools, all called |
+
+Of the 113 frontend tests, 103 passed before this release pass and 10 are new
+tests for the compare API rate limit. The 8 skipped tests are the live
+integration suite, which needs `REALMLENS_INTEGRATION=1` and live RPC.
+
+The sections below are the earlier run of 2026-12-13. They are kept as a
+historical record; where they show 89 frontend tests and 10 MCP tools, those
+were the correct numbers on that date.
+
 
 ## 1. Go tracer (`gnolens/`)
 

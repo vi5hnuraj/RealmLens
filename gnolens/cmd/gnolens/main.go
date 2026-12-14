@@ -8,12 +8,19 @@ import (
 	"fmt"
 	"os"
 	"path/filepath"
+	"sort"
 	"strings"
 
+	"github.com/realmlens/gnolens/trace"
 	"github.com/realmlens/gnolens/vm"
 )
 
 func main() {
+	if len(os.Args) > 1 && os.Args[1] == "diff" {
+		diffCommand(os.Args[2:])
+		return
+	}
+
 	pkgDir := flag.String("pkg", ".", "Gno package directory")
 	pkgPath := flag.String("pkgpath", "", "Gno package path (default: gno.land/r/demo/<dir>)")
 	txID := flag.String("tx", "local", "trace id used in file names (default: local)")
@@ -21,6 +28,7 @@ func main() {
 	instruction := flag.Int("instruction", 0, "message index (0-255)")
 	locals := flag.Bool("locals", true, "record the current frame's local variables")
 	maxSteps := flag.Int("max-steps", 100000, "step budget")
+	ops := flag.Bool("ops", false, "record every VM operation (opcode, line, stack, gas)")
 	var deps depList
 	flag.Var(&deps, "dep", "dependency as pkgpath=dir (repeatable)")
 	flag.Parse()
@@ -49,6 +57,7 @@ func main() {
 		Instruction: uint8(*instruction),
 		Locals:      *locals,
 		MaxSteps:    *maxSteps,
+		Ops:         *ops,
 		Stdout:      os.Stdout,
 		Deps:        deps,
 	})
@@ -70,6 +79,98 @@ func main() {
 		os.Exit(0)
 	}
 	fail(err)
+}
+
+// diffCommand compares two recorded executions in one trace directory.
+//
+// Operation records and state diffs are read from disk; nothing is re-run, so
+// the comparison describes exactly what was captured.
+func diffCommand(args []string) {
+	fs := flag.NewFlagSet("diff", flag.ExitOnError)
+	dir := fs.String("dir", "realmlens-traces", "trace directory")
+	_ = fs.Parse(args)
+	rest := fs.Args()
+	if len(rest) != 2 {
+		fail(fmt.Errorf("usage: gnolens diff [-dir DIR] <traceA> <traceB>"))
+	}
+
+	aOps, err := loadRunOps(*dir, rest[0])
+	if err != nil {
+		fail(err)
+	}
+	bOps, err := loadRunOps(*dir, rest[1])
+	if err != nil {
+		fail(err)
+	}
+
+	report := trace.CompareOps(aOps, bOps)
+	report.A = rest[0]
+	report.B = rest[1]
+
+	stateA, err := loadRunDiffs(*dir, rest[0])
+	if err != nil {
+		fail(err)
+	}
+	stateB, err := loadRunDiffs(*dir, rest[1])
+	if err != nil {
+		fail(err)
+	}
+	stateReport := map[string][]trace.StateChange{}
+	for realm, diffA := range stateA {
+		if diffB, ok := stateB[realm]; ok {
+			stateReport[realm] = trace.CompareState(diffA, diffB)
+		} else {
+			stateReport[realm] = trace.CompareState(diffA, trace.StateDiff{})
+		}
+	}
+	for realm, diffB := range stateB {
+		if _, ok := stateA[realm]; !ok {
+			stateReport[realm] = trace.CompareState(trace.StateDiff{}, diffB)
+		}
+	}
+
+	out := map[string]any{
+		"ops":   report,
+		"state": stateReport,
+		"note":  "operation records and state diffs only; nothing was re-run",
+	}
+	body, _ := json.MarshalIndent(out, "", "  ")
+	fmt.Println(string(body))
+}
+
+// loadRunOps reads every operation record of one trace id, in file order.
+func loadRunOps(dir, id string) ([]trace.OpStep, error) {
+	names, err := filepath.Glob(filepath.Join(dir, id+"_*_ops.json"))
+	if err != nil {
+		return nil, err
+	}
+	sort.Strings(names)
+	steps := make([]trace.OpStep, 0)
+	for _, name := range names {
+		part, err := trace.LoadOps(name)
+		if err != nil {
+			return nil, err
+		}
+		steps = append(steps, part...)
+	}
+	return steps, nil
+}
+
+// loadRunDiffs reads the state diff of each realm for one trace id.
+func loadRunDiffs(dir, id string) (map[string]trace.StateDiff, error) {
+	names, err := filepath.Glob(filepath.Join(dir, id+"_*_diff.json"))
+	if err != nil {
+		return nil, err
+	}
+	out := map[string]trace.StateDiff{}
+	for _, name := range names {
+		diff, err := trace.LoadStateDiff(name)
+		if err != nil {
+			return nil, err
+		}
+		out[diff.Realm] = diff
+	}
+	return out, nil
 }
 
 // depList collects repeated -dep pkgpath=dir flags.

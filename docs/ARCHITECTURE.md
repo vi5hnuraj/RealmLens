@@ -120,6 +120,8 @@ Gno package (.gno files)
                                              v
                               realmlens-traces/<tx>_<ix>_<pkg>_<depth>.json
                               realmlens-traces/<tx>_<ix>_<pkg>_error.json  (on failure)
+                              realmlens-traces/<tx>_<ix>_<pkg>_ops.json    (with -ops)
+                              realmlens-traces/<tx>_<ix>_<pkg>_diff.json   (state change)
                                              |
                                              v
                               trace-store -> /api/trace -> /trace/<id>
@@ -144,3 +146,31 @@ Rules that keep the trace honest:
 5. **Failures.** A VM panic is recovered at the Go boundary and becomes the
    ERROR node, with the same text in the CLI result. A package that does not
    compile returns an error before the trace starts.
+
+## Trace comparison
+
+`gnolens/trace/compare.go` holds the comparison engine. It aligns two operation
+records with a longest-common-subsequence, compares locations, functions, stack
+depth and gas, and compares per-realm state changes.
+
+Two clients use it:
+
+- `gnolens diff` prints the report on the command line.
+- `GET /api/trace-compare?a=&b=` spawns the same Go engine and returns its JSON.
+
+The web page `/compare` only renders that JSON. It does not compute a
+difference, so the page and the command line cannot disagree.
+
+Sequences longer than 8000 operations on either side are compared by digest.
+The report sets `digestOnly: true`; counts and the first divergence stay exact,
+but no row table exists for that pair. Large fixtures and their numbers are in
+`docs/ENGINE-AUDIT.md`.
+
+## Node-tree comparison
+
+Source execution trees can be compared, but not at the same precision as the
+operation record. The tree merges repeated identical steps, so a loop of 300
+turns is a few nodes. Two runs that differ inside a merged node show the same
+tree. The operation record does not merge, so it is the source of the exact
+first divergence. The comparison engine therefore uses operations and state,
+not node trees. This is a documented limit, not a missing feature.

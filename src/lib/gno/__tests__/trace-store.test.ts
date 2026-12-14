@@ -1,3 +1,4 @@
+import { createHash } from 'node:crypto'
 import { mkdtemp, writeFile } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
@@ -33,6 +34,8 @@ describe('parseTraceFileName', () => {
       program: 'gno.land~r~demo~bank',
       depth: 3,
       isErrorState: false,
+      isOps: false,
+      isDiff: false,
     })
   })
 
@@ -43,6 +46,20 @@ describe('parseTraceFileName', () => {
       program: 'p',
       depth: 0,
       isErrorState: true,
+      isOps: false,
+      isDiff: false,
+    })
+  })
+
+  it('parses the operation record name', () => {
+    expect(parseTraceFileName('tx1_0_gno.land~r~demo~bank_ops.json')).toEqual({
+      traceId: 'tx1',
+      instructionNumber: 0,
+      program: 'gno.land~r~demo~bank',
+      depth: 0,
+      isErrorState: false,
+      isOps: true,
+      isDiff: false,
     })
   })
 
@@ -71,6 +88,63 @@ describe('parseTraceFile', () => {
   })
 })
 
+const sha256 = (body: string): string => createHash('sha256').update(body).digest('hex')
+
+describe('manifest integrity', () => {
+  it('verifies files listed in the manifest', async () => {
+    const trace = JSON.stringify([node('a.gno', 1, false, 'main')])
+    const dir = await fixture({
+      'tx_0_p_0.json': JSON.parse(trace),
+      'realmlens-manifest.json': {
+        formatVersion: 2,
+        runs: {
+          tx: {
+            traceId: 'tx',
+            instruction: 0,
+            formatVersion: 2,
+            files: [{ name: 'tx_0_p_0.json', kind: 'trace', sha256: sha256(trace) }],
+          },
+        },
+      },
+    })
+    const bundle = await loadTraceBundle('tx', dir)
+    expect(bundle.integrity).toEqual({
+      manifest: true,
+      formatVersion: 2,
+      verified: 1,
+      mismatched: [],
+    })
+    expect(bundle.warnings).toEqual([])
+  })
+
+  it('reports a file that changed after capture', async () => {
+    const dir = await fixture({
+      'tx_0_p_0.json': [node('a.gno', 1, false, 'main')],
+      'realmlens-manifest.json': {
+        formatVersion: 2,
+        runs: {
+          tx: {
+            traceId: 'tx',
+            instruction: 0,
+            formatVersion: 2,
+            files: [{ name: 'tx_0_p_0.json', kind: 'trace', sha256: 'deadbeef' }],
+          },
+        },
+      },
+    })
+    const bundle = await loadTraceBundle('tx', dir)
+    expect(bundle.integrity.mismatched).toEqual(['tx_0_p_0.json'])
+    expect(bundle.warnings[0]).toContain('Integrity check failed')
+  })
+
+  it('loads a trace that has no manifest, and says so', async () => {
+    const dir = await fixture({ 'tx_0_p_0.json': [node('a.gno', 1, false, 'main')] })
+    const bundle = await loadTraceBundle('tx', dir)
+    expect(bundle.integrity.manifest).toBe(false)
+    expect(bundle.files).toHaveLength(1)
+  })
+})
+
 describe('loadTraceBundle', () => {
   it('loads trace files sorted by instruction and depth, plus the state dump', async () => {
     const dir = await fixture({
@@ -86,6 +160,71 @@ describe('loadTraceBundle', () => {
     expect(bundle.files[1]?.depth).toBe(1)
     expect(bundle.errorData).toEqual({ amount: '12' })
     expect(bundle.warnings).toEqual([])
+  })
+
+  it('loads the operation record when the run recorded one', async () => {
+    const dir = await fixture({
+      'tx_0_gno.land.r.demo.a_0.json': [node('a.gno', 4, false, 'first')],
+      'tx_0_gno.land.r.demo.a_ops.json': [
+        { instruction: 0, op: 'OpCall', file: 'a.gno', line: 4, function: 'first', stack: 2, gas: 0 },
+        { instruction: 0, op: 'OpReturn', file: 'a.gno', line: 5, stack: 1, gas: 0 },
+      ],
+    })
+    const bundle = await loadTraceBundle('tx', dir)
+    expect(bundle.files).toHaveLength(1)
+    expect(bundle.opLogs).toHaveLength(1)
+    expect(bundle.opLogs[0]?.steps.map((step) => step.op)).toEqual(['OpCall', 'OpReturn'])
+    expect(bundle.warnings).toEqual([])
+  })
+
+  it('parses the state diff file name', () => {
+    expect(parseTraceFileName('tx1_0_gno.land~r~demo~bank_diff.json')).toEqual({
+      traceId: 'tx1',
+      instructionNumber: 0,
+      program: 'gno.land~r~demo~bank',
+      depth: 0,
+      isErrorState: false,
+      isOps: false,
+      isDiff: true,
+    })
+  })
+
+  it('loads a state diff with its changes', async () => {
+    const dir = await fixture({
+      'tx_0_gno.land.r.demo.a_diff.json': {
+        realm: 'gno.land/r/demo/a',
+        before: { Total: '0' },
+        after: { Total: '10' },
+        changes: [{ name: 'Total', before: '0', after: '10', kind: 'changed' }],
+      },
+    })
+    const bundle = await loadTraceBundle('tx', dir)
+    expect(bundle.stateDiffs).toHaveLength(1)
+    expect(bundle.stateDiffs[0]?.changes[0]).toEqual({
+      name: 'Total',
+      before: '0',
+      after: '10',
+      kind: 'changed',
+    })
+    expect(bundle.warnings).toEqual([])
+  })
+
+  it('skips a state diff that does not match the schema', async () => {
+    const dir = await fixture({
+      'tx_0_p_diff.json': { realm: 'gno.land/r/demo/a', changes: [{ name: 'X', kind: 'nope' }] },
+    })
+    const bundle = await loadTraceBundle('tx', dir)
+    expect(bundle.stateDiffs).toEqual([])
+    expect(bundle.warnings[0]).toContain('state diff schema')
+  })
+
+  it('skips an operation record that does not match the schema', async () => {
+    const dir = await fixture({
+      'tx_0_p_ops.json': [{ instruction: 0, op: '' }],
+    })
+    const bundle = await loadTraceBundle('tx', dir)
+    expect(bundle.opLogs).toEqual([])
+    expect(bundle.warnings[0]).toContain('operation record schema')
   })
 
   it('skips malformed files with a warning', async () => {

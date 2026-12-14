@@ -12,6 +12,7 @@ import (
 	gno "github.com/gnolang/gno/gnovm/pkg/gnolang"
 	"github.com/gnolang/gno/gnovm/pkg/test"
 	"github.com/gnolang/gno/tm2/pkg/std"
+	"github.com/realmlens/gnolens/trace"
 )
 
 // Dependency is another package the traced package imports. Packages are
@@ -97,6 +98,15 @@ func Run(opts Options) (*Result, error) {
 	// The debugger hook is the VM's own per-op callback. Enabling it makes
 	// machine.Run call m.Debug() on every operation; the tracer answers with
 	// `step` and snapshots the machine at each new source line.
+	// Package state before the run: real store reads, used for the diffs. The
+	// traced package and every dependency are covered, so a crossed realm shows
+	// its own changes.
+	statePaths := []string{opts.PkgPath}
+	for _, dep := range opts.Deps {
+		statePaths = append(statePaths, dep.PkgPath)
+	}
+	stateBefore := snapshotPackages(m, statePaths)
+
 	m.Debugger.Enable(tracer, tracer, idx.File)
 
 	func() {
@@ -111,6 +121,22 @@ func Run(opts Options) (*Result, error) {
 			m.RunMain()
 		}
 	}()
+
+	stateAfter := snapshotPackages(m, statePaths)
+	diffs := make([]trace.StateDiff, 0, len(statePaths))
+	for _, path := range statePaths {
+		changes := diffState(stateBefore[path], stateAfter[path])
+		if len(changes) == 0 {
+			continue
+		}
+		diffs = append(diffs, trace.StateDiff{
+			Realm:   path,
+			Before:  stateBefore[path],
+			After:   stateAfter[path],
+			Changes: changes,
+		})
+	}
+	tracer.SetStateDiffs(diffs)
 
 	files, ferr := tracer.Finish()
 	res := &Result{

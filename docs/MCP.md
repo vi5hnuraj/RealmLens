@@ -45,6 +45,27 @@ Client configuration:
 | `get_execution_errors` | `hash` or `traceId` | Parsed errors with hints |
 | `diagnose_transaction` | `hash`, `network?` | Explanation, marked as inference |
 | `list_networks` | none | Known networks and endpoints |
+| `compare_traces` | `traceA`, `traceB` | Aligned operation counts, inserted/removed rows, first divergence, state changes |
+| `inspect_trace_state` | `traceId` | Per-realm before/after values and manifest status |
+| `inspect_trace_call_graph` | `traceId` | Realms in call order, function edges, depth |
+
+The three trace tools read local recordings only. They return a clear error when
+a recording does not exist or has no operation record.
+
+## Example: compare two runs
+
+```json
+{
+  "jsonrpc": "2.0",
+  "id": 3,
+  "method": "tools/call",
+  "params": { "name": "compare_traces", "arguments": { "traceA": "statedemo", "traceB": "statedemo" } }
+}
+```
+
+The answer includes `stepsA`, `stepsB`, `same`, `changed`, `firstDivergence`
+and `rows` with `kind` set to `changed`, `inserted` or `removed`. A run without
+an operation record gives the error "Trace ... has no operation record".
 
 ## Honesty rules
 
@@ -71,6 +92,7 @@ MCP_OK tools=10 traceCalls=3 realmNames=95 nodeLogs=2 nodeEvents=2
 | Assertion | Result |
 | --- | --- |
 | `tools/list` returns 10 tools, including the 5 required | pass |
+| 2026-12-14: `tools/list` returns 13 tools; the 3 trace tools were called through MCP Inspector CLI and a separate stdio client | pass |
 | `inspect_transaction` on mainnet tx `4FjW3GQ9...` | `success`, 2 messages |
 | `get_execution_trace` with `demomain` | `available: true`, 1 file, 3 calls |
 | `get_execution_trace` with an unknown id | `available: false` (no invented trace) |

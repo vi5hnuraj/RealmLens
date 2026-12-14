@@ -1,6 +1,17 @@
+import { createHash } from 'node:crypto'
 import { readdir, readFile } from 'node:fs/promises'
 import { isAbsolute, join, resolve } from 'node:path'
-import type { TraceNode, TraceStep, TraceBundle, TraceFile } from '@/types/trace'
+import type {
+  OpLog,
+  OpStep,
+  StateChange,
+  StateDiff,
+  TraceIntegrity,
+  TraceNode,
+  TraceStep,
+  TraceBundle,
+  TraceFile,
+} from '@/types/trace'
 import { isValidTraceId, parseTraceFileName } from './trace-format'
 
 export { isValidTraceId, parseTraceFileName, programLabelOf, programPathOf } from './trace-format'
@@ -60,6 +71,70 @@ export function parseTraceNode(value: unknown): TraceNode | null {
   return { instruction, step: traceStep, children: parsedChildren }
 }
 
+/**
+ * Validates one operation record. Returns null when a step does not carry the
+ * fields gnolens writes, so a damaged file is skipped and never guessed at.
+ */
+export function parseOpSteps(value: unknown): OpStep[] | null {
+  if (!Array.isArray(value)) return null
+  const out: OpStep[] = []
+  for (const entry of value) {
+    if (!isRecord(entry)) return null
+    if (typeof entry.instruction !== 'number') return null
+    if (typeof entry.op !== 'string' || entry.op === '') return null
+    if (typeof entry.file !== 'string' || typeof entry.line !== 'number') return null
+    if (typeof entry.stack !== 'number' || typeof entry.gas !== 'number') return null
+    const step: OpStep = {
+      instruction: entry.instruction,
+      op: entry.op,
+      file: entry.file,
+      line: entry.line,
+      stack: entry.stack,
+      gas: entry.gas,
+    }
+    if (typeof entry.function === 'string' && entry.function !== '') {
+      step.function = entry.function
+    }
+    out.push(step)
+  }
+  return out
+}
+
+/**
+ * Validates a state diff. A missing realm or a change without a kind rejects
+ * the file, so a damaged diff is skipped and never guessed at.
+ */
+export function parseStateDiff(value: unknown): StateDiff | null {
+  if (!isRecord(value)) return null
+  if (typeof value.realm !== 'string' || value.realm === '') return null
+  if (!isRecord(value.before) || !isRecord(value.after)) return null
+  if (!Array.isArray(value.changes)) return null
+
+  const strings = (input: Record<string, unknown>): Record<string, string> | null => {
+    const out: Record<string, string> = {}
+    for (const [key, entry] of Object.entries(input)) {
+      if (typeof entry !== 'string') return null
+      out[key] = entry
+    }
+    return out
+  }
+  const before = strings(value.before)
+  const after = strings(value.after)
+  if (!before || !after) return null
+
+  const changes: StateChange[] = []
+  for (const entry of value.changes) {
+    if (!isRecord(entry) || typeof entry.name !== 'string') return null
+    if (entry.kind !== 'changed' && entry.kind !== 'added' && entry.kind !== 'removed') return null
+    const change: StateChange = { name: entry.name, kind: entry.kind }
+    if (typeof entry.before === 'string') change.before = entry.before
+    if (typeof entry.after === 'string') change.after = entry.after
+    changes.push(change)
+  }
+
+  return { realm: value.realm, before, after, changes }
+}
+
 export function parseTraceFile(value: unknown): TraceNode[] | null {
   if (!Array.isArray(value)) return null
   const out: TraceNode[] = []
@@ -82,6 +157,9 @@ export async function loadTraceBundle(
     files: [],
     errorData: null,
     errorSource: null,
+    opLogs: [],
+    stateDiffs: [],
+    integrity: { manifest: false, formatVersion: 0, verified: 0, mismatched: [] },
     warnings: [],
   }
   if (!isValidTraceId(traceId)) {
@@ -99,6 +177,8 @@ export async function loadTraceBundle(
   const files: TraceFile[] = []
   let errorData: Record<string, unknown> | null = null
   let errorSource: string | null = null
+  const opLogs: OpLog[] = []
+  const stateDiffs: StateDiff[] = []
 
   const matching = entries.filter((f) => f.startsWith(`${traceId}_`) && f.endsWith('.json')).sort()
 
@@ -122,6 +202,32 @@ export async function loadTraceBundle(
       json = JSON.parse(body)
     } catch {
       warnings.push(`Skipped ${filename}: invalid JSON.`)
+      continue
+    }
+
+    if (parsed.isDiff) {
+      const diff = parseStateDiff(json)
+      if (!diff) {
+        warnings.push(`Skipped ${filename}: does not match the state diff schema.`)
+        continue
+      }
+      stateDiffs.push(diff)
+      continue
+    }
+
+    if (parsed.isOps) {
+      const steps = parseOpSteps(json)
+      if (!steps) {
+        warnings.push(`Skipped ${filename}: does not match the operation record schema.`)
+        continue
+      }
+      opLogs.push({
+        filename,
+        traceId,
+        instructionNumber: parsed.instructionNumber,
+        program: parsed.program,
+        steps,
+      })
       continue
     }
 
@@ -157,7 +263,80 @@ export async function loadTraceBundle(
       : a.instructionNumber - b.instructionNumber,
   )
 
-  return { traceId, dir, files, errorData, errorSource, warnings }
+  const integrity = await checkManifest(dir, traceId, entries)
+  for (const name of integrity.mismatched) {
+    warnings.push(`Integrity check failed for ${name}: the file does not match the manifest.`)
+  }
+
+  opLogs.sort((a, b) => a.instructionNumber - b.instructionNumber)
+  stateDiffs.sort((a, b) => a.realm.localeCompare(b.realm))
+  return { traceId, dir, files, errorData, errorSource, opLogs, stateDiffs, integrity, warnings }
+}
+
+/** Manifest written by gnolens next to the trace files. */
+export const TRACE_MANIFEST = 'realmlens-manifest.json'
+
+interface ManifestEntry {
+  name: string
+  kind: string
+  sha256: string
+}
+
+/**
+ * Checks a run against its manifest.
+ *
+ * A missing manifest is not an error: traces captured before version 2 have
+ * none, and they still load. A digest mismatch is reported, because a trace
+ * that does not match its manifest may have been edited after capture.
+ */
+async function checkManifest(
+  dir: string,
+  traceId: string,
+  entries: string[],
+): Promise<TraceIntegrity> {
+  const empty: TraceIntegrity = { manifest: false, formatVersion: 0, verified: 0, mismatched: [] }
+  let raw: string
+  try {
+    raw = await readFile(join(dir, TRACE_MANIFEST), 'utf-8')
+  } catch {
+    return empty
+  }
+  let parsed: unknown
+  try {
+    parsed = JSON.parse(raw)
+  } catch {
+    return empty
+  }
+  if (!isRecord(parsed) || !isRecord(parsed.runs)) return empty
+  const run = parsed.runs[traceId]
+  if (!isRecord(run) || !Array.isArray(run.files)) return empty
+
+  const integrity: TraceIntegrity = {
+    manifest: true,
+    formatVersion: typeof parsed.formatVersion === 'number' ? parsed.formatVersion : 0,
+    verified: 0,
+    mismatched: [],
+  }
+
+  for (const item of run.files) {
+    if (!isRecord(item) || typeof item.name !== 'string') continue
+    const entry = item as unknown as ManifestEntry
+    if (!entries.includes(entry.name)) {
+      integrity.mismatched.push(entry.name)
+      continue
+    }
+    let body: Buffer
+    try {
+      body = await readFile(join(dir, entry.name))
+    } catch {
+      integrity.mismatched.push(entry.name)
+      continue
+    }
+    const digest = createHash('sha256').update(body).digest('hex')
+    if (typeof entry.sha256 === 'string' && entry.sha256 === digest) integrity.verified++
+    else integrity.mismatched.push(entry.name)
+  }
+  return integrity
 }
 
 /** Lists trace ids, newest first, using file order as the clock. */

@@ -145,6 +145,43 @@ const TOOLS = [
     description: 'Configured Gno networks and whether each RPC is reachable right now.',
     inputSchema: { type: 'object', properties: {} },
   },
+  {
+    name: 'compare_traces',
+    description:
+      'Compares two recorded local executions with the Go comparison engine: aligned operation counts, inserted and removed operations, the first divergence and per-realm state changes.',
+    inputSchema: {
+      type: 'object',
+      properties: {
+        traceA: { type: 'string', description: 'Trace id of the first recording.' },
+        traceB: { type: 'string', description: 'Trace id of the second recording.' },
+      },
+      required: ['traceA', 'traceB'],
+    },
+  },
+  {
+    name: 'inspect_trace_state',
+    description:
+      'State diff of one local recording: which package names changed, from which value to which value, and whether the trace files match their manifest.',
+    inputSchema: {
+      type: 'object',
+      properties: {
+        traceId: { type: 'string', description: 'Trace id of the recording.' },
+      },
+      required: ['traceId'],
+    },
+  },
+  {
+    name: 'inspect_trace_call_graph',
+    description:
+      'Cross-realm call graph of one local recording: realms in call order, the function edges between them and the call depth at each edge.',
+    inputSchema: {
+      type: 'object',
+      properties: {
+        traceId: { type: 'string', description: 'Trace id of the recording.' },
+      },
+      required: ['traceId'],
+    },
+  },
 ]
 
 async function api(path, options = {}) {
@@ -177,6 +214,25 @@ function requireHash(args) {
     throw new Error('A transaction hash is required.')
   }
   return args.hash.trim()
+}
+
+function requireTraceId(args) {
+  if (!args || typeof args.traceId !== 'string' || !args.traceId.trim()) {
+    throw new Error('A local trace id is required.')
+  }
+  const id = args.traceId.trim()
+  if (!/^[A-Za-z0-9_.:~-]+$/.test(id)) {
+    throw new Error('The trace id has characters that no trace file uses.')
+  }
+  return id
+}
+
+async function requireBundle(traceId) {
+  const bundle = await fetchTrace(traceId)
+  if (!bundle) {
+    throw new Error(`No local trace for ${traceId}. Capture one with gnolens -ops.`)
+  }
+  return bundle
 }
 
 function summarize(tx) {
@@ -424,6 +480,83 @@ async function callTool(name, args) {
     }
     case 'list_networks': {
       return api('/api/networks')
+    }
+    case 'compare_traces': {
+      const a = typeof args?.traceA === 'string' ? args.traceA.trim() : ''
+      const b = typeof args?.traceB === 'string' ? args.traceB.trim() : ''
+      if (!a || !b) throw new Error('Both traceA and traceB are required.')
+      if (a === b) throw new Error('traceA and traceB must be different.')
+      const report = await api(`/api/trace-compare?a=${encodeURIComponent(a)}&b=${encodeURIComponent(b)}`)
+      return {
+        a: report.ops.a,
+        b: report.ops.b,
+        source: 'Go comparison engine over the recorded operation files; nothing was re-run',
+        stepsA: report.ops.stepsA,
+        stepsB: report.ops.stepsB,
+        same: report.ops.same,
+        changed: report.ops.changed,
+        inserted: report.ops.inserted,
+        removed: report.ops.removed,
+        firstDivergence: report.ops.firstDivergence,
+        gasComparable: report.ops.gasComparable,
+        firstChange: report.ops.firstChange ?? null,
+        stateChanges: report.state,
+        rows: report.ops.rows.filter((row) => row.kind !== 'same').slice(0, 200),
+        truncated: report.ops.truncated,
+      }
+    }
+    case 'inspect_trace_state': {
+      const traceId = requireTraceId(args)
+      const bundle = await requireBundle(traceId)
+      const diffs = Array.isArray(bundle.stateDiffs) ? bundle.stateDiffs : []
+      return {
+        traceId,
+        source: 'local GNOVM trace state diff',
+        integrity: bundle.integrity ?? { manifest: false },
+        changedRealmCount: diffs.length,
+        realms: diffs.map((diff) => ({
+          realm: diff.realm,
+          changes: diff.changes ?? [],
+        })),
+        note:
+          diffs.length === 0
+            ? 'This run wrote no state diff, or the run changed no stored value.'
+            : 'Values are read from package block values before and after the run.',
+      }
+    }
+    case 'inspect_trace_call_graph': {
+      const traceId = requireTraceId(args)
+      const bundle = await requireBundle(traceId)
+      const nodes = traceCallTree(bundle)
+      const realms = []
+      const edges = []
+      const seenRealms = new Set()
+      let previous = null
+      for (const node of nodes) {
+        if (!seenRealms.has(node.realm)) {
+          seenRealms.add(node.realm)
+          realms.push(node.realm)
+        }
+        if (previous) {
+          edges.push({
+            from: `${previous.realm}.${previous.function}`,
+            to: `${node.realm}.${node.function}`,
+            depth: node.depth,
+            file: node.file,
+            line: node.line,
+          })
+        }
+        previous = node
+      }
+      return {
+        traceId,
+        source: 'local GNOVM trace node tree',
+        realms,
+        callCount: nodes.length,
+        edges,
+        note:
+          'Edges come from the call tree, which merges repeated identical steps. Exact invocation counts are on the web page, counted from the opcode record.',
+      }
     }
     default:
       throw new Error(`Unknown tool: ${name}`)

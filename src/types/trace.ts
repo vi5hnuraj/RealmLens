@@ -48,5 +48,65 @@ export interface TraceBundle {
   /** Present only when the `_error.json` state dump exists. */
   errorData: Record<string, unknown> | null
   errorSource: string | null
+  /** Operation-level records, when the run used `gnolens -ops`. */
+  opLogs: OpLog[]
+  /** Package state changes, read from real store snapshots. */
+  stateDiffs: StateDiff[]
+  /** Integrity check against the manifest, when one exists. */
+  integrity: TraceIntegrity
   warnings: string[]
+}
+
+/**
+ * One VM operation recorded by `gnolens -ops`.
+ *
+ * The Gno VM pauses before every operation, so this is the real execution
+ * order. Gno is a stack machine: `stack` is the value-stack depth. `gas` is the
+ * meter reading at the step; a local run with no gas meter reports 0.
+ */
+export interface OpStep {
+  instruction: number
+  op: string
+  file: string
+  line: number
+  function?: string
+  stack: number
+  gas: number
+}
+
+/** All operations of one program run, in execution order. */
+export interface OpLog {
+  filename: string
+  traceId: string
+  instructionNumber: number
+  program: string
+  steps: OpStep[]
+}
+
+/** One package-level value that moved during a local run. */
+export interface StateChange {
+  name: string
+  before?: string
+  after?: string
+  kind: 'changed' | 'added' | 'removed'
+}
+
+/** Before-and-after view of one package, written as `_diff.json`. */
+export interface StateDiff {
+  realm: string
+  before: Record<string, string>
+  after: Record<string, string>
+  changes: StateChange[]
+}
+
+/** Result of checking a run against its integrity manifest. */
+export interface TraceIntegrity {
+  /** True when a manifest entry for this trace id exists. */
+  manifest: boolean
+  /** Format version from the manifest, 0 when absent. */
+  formatVersion: number
+  /** Files whose digest matched. */
+  verified: number
+  /** Files whose digest did not match, or that are missing. */
+  mismatched: string[]
 }

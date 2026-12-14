@@ -1,6 +1,8 @@
 package vm
 
 import (
+	"crypto/sha256"
+	"encoding/hex"
 	"encoding/json"
 	"os"
 	"path/filepath"
@@ -156,14 +158,24 @@ func TestRunSuccessHasNoErrorFile(t *testing.T) {
 	if res.Err != "" {
 		t.Fatalf("unexpected panic: %s", res.Err)
 	}
-	if len(res.Files) != 1 {
-		t.Fatalf("a successful run must write one file, got %v", res.Files)
+	var traced []string
+	for _, name := range res.Files {
+		if strings.HasSuffix(name, "_error.json") {
+			t.Fatalf("a successful run must not write an error file: %s", name)
+		}
+		if strings.HasSuffix(name, "_diff.json") || strings.HasSuffix(name, "_ops.json") {
+			continue
+		}
+		traced = append(traced, name)
+	}
+	if len(traced) != 1 {
+		t.Fatalf("a successful run must write one trace file, got %v", res.Files)
 	}
 	if _, err := os.Stat(filepath.Join(out, trace.StateFileName("txok", 0, "gno.land~r~demo~execclean"))); !os.IsNotExist(err) {
 		t.Fatalf("state file must not exist on success: %v", err)
 	}
 
-	nodes := readTrace(t, res.Files[0])
+	nodes := readTrace(t, traced[0])
 	sawNested, sawLog := false, false
 	walk(nodes, func(n trace.TraceNode) {
 		if n.Step.Function == nil {
@@ -199,4 +211,177 @@ func mustRead(t *testing.T, path string) string {
 		t.Fatal(err)
 	}
 	return string(body)
+}
+
+func TestOpsModeRecordsEveryOperation(t *testing.T) {
+	out := t.TempDir()
+	res, err := Run(Options{
+		PkgDir:   filepath.Join("..", "testdata", "execpanic"),
+		PkgPath:  "gno.land/r/demo/execpanic",
+		TxID:     "txops",
+		OutDir:   out,
+		Ops:      true,
+		MaxSteps: 20_000,
+	})
+	if err != nil {
+		t.Fatalf("run: %v", err)
+	}
+
+	var opsPath string
+	for _, name := range res.Files {
+		if strings.HasSuffix(name, "_ops.json") {
+			opsPath = name
+		}
+	}
+	if opsPath == "" {
+		t.Fatalf("no operation file written: %v", res.Files)
+	}
+
+	body, err := os.ReadFile(opsPath)
+	if err != nil {
+		t.Fatal(err)
+	}
+	var steps []trace.OpStep
+	if err := json.Unmarshal(body, &steps); err != nil {
+		t.Fatalf("decode ops: %v", err)
+	}
+	if len(steps) < 100 {
+		t.Fatalf("too few operations, want a full run: %d", len(steps))
+	}
+	for i, step := range steps {
+		if !strings.HasPrefix(step.Op, "Op") {
+			t.Fatalf("step %d has no opcode name: %q", i, step.Op)
+		}
+		if step.Line == 0 {
+			t.Fatalf("step %d has no source line", i)
+		}
+		if step.Stack < 0 {
+			t.Fatalf("step %d has a negative stack depth", i)
+		}
+		if i > 0 && step.Gas < steps[i-1].Gas {
+			t.Fatalf("gas meter went backwards at step %d: %d < %d", i, step.Gas, steps[i-1].Gas)
+		}
+	}
+	if !strings.Contains(res.Err, "campaign vault") {
+		t.Fatalf("panic text not captured: %q", res.Err)
+	}
+
+	distinct := map[string]bool{}
+	for _, step := range steps {
+		distinct[step.Op] = true
+	}
+	if len(distinct) < 10 {
+		t.Fatalf("too few distinct opcodes, record looks flat: %v", distinct)
+	}
+	for _, want := range []string{"OpCall", "OpAssign"} {
+		if !distinct[want] {
+			t.Fatalf("opcode %s missing from the record: %v", want, distinct)
+		}
+	}
+}
+
+func TestStateDiffCapturesPackageChanges(t *testing.T) {
+	out := t.TempDir()
+	res, err := Run(Options{
+		PkgDir:   filepath.Join("..", "testdata", "state"),
+		PkgPath:  "gno.land/r/demo/state",
+		TxID:     "txstate",
+		OutDir:   out,
+		MaxSteps: 50_000,
+	})
+	if err != nil {
+		t.Fatalf("run: %v", err)
+	}
+	var diffPath string
+	for _, name := range res.Files {
+		if strings.HasSuffix(name, "_diff.json") {
+			diffPath = name
+		}
+	}
+	if diffPath == "" {
+		t.Fatalf("no state diff written: %v", res.Files)
+	}
+	body, err := os.ReadFile(diffPath)
+	if err != nil {
+		t.Fatal(err)
+	}
+	var diff trace.StateDiff
+	if err := json.Unmarshal(body, &diff); err != nil {
+		t.Fatalf("decode diff: %v", err)
+	}
+	if diff.Realm != "gno.land/r/demo/state" {
+		t.Fatalf("wrong realm: %q", diff.Realm)
+	}
+	got := map[string]trace.StateChange{}
+	for _, change := range diff.Changes {
+		got[change.Name] = change
+	}
+	if c := got["Counter"]; c.Before != "0" || c.After != "3" || c.Kind != "changed" {
+		t.Fatalf("Counter change wrong: %+v", c)
+	}
+	if c := got["Total"]; c.Before != "0" || c.After != "3" || c.Kind != "changed" {
+		t.Fatalf("Total change wrong: %+v", c)
+	}
+}
+
+func TestManifestRecordsEveryFileWithDigest(t *testing.T) {
+	out := t.TempDir()
+	res, err := Run(Options{
+		PkgDir:   filepath.Join("..", "testdata", "state"),
+		PkgPath:  "gno.land/r/demo/state",
+		TxID:     "txman",
+		OutDir:   out,
+		Ops:      true,
+		MaxSteps: 50_000,
+	})
+	if err != nil {
+		t.Fatalf("run: %v", err)
+	}
+	body, err := os.ReadFile(filepath.Join(out, "realmlens-manifest.json"))
+	if err != nil {
+		t.Fatalf("manifest missing: %v", err)
+	}
+	var manifest struct {
+		Format int `json:"formatVersion"`
+		Runs   map[string]struct {
+			Files []struct {
+				Name   string `json:"name"`
+				Kind   string `json:"kind"`
+				SHA256 string `json:"sha256"`
+			} `json:"files"`
+		} `json:"runs"`
+	}
+	if err := json.Unmarshal(body, &manifest); err != nil {
+		t.Fatalf("decode manifest: %v", err)
+	}
+	if manifest.Format != 2 {
+		t.Fatalf("format = %d, want 2", manifest.Format)
+	}
+	run, ok := manifest.Runs["txman"]
+	if !ok {
+		t.Fatal("run entry missing")
+	}
+	if len(run.Files) != len(res.Files) {
+		t.Fatalf("manifest lists %d files, run wrote %d", len(run.Files), len(res.Files))
+	}
+	kinds := map[string]bool{}
+	for _, entry := range run.Files {
+		if len(entry.SHA256) != 64 {
+			t.Fatalf("%s has no sha256: %q", entry.Name, entry.SHA256)
+		}
+		kinds[entry.Kind] = true
+		body, err := os.ReadFile(filepath.Join(out, entry.Name))
+		if err != nil {
+			t.Fatalf("read %s: %v", entry.Name, err)
+		}
+		sum := sha256.Sum256(body)
+		if hex.EncodeToString(sum[:]) != entry.SHA256 {
+			t.Fatalf("%s digest does not match the file", entry.Name)
+		}
+	}
+	for _, want := range []string{"trace", "ops", "diff"} {
+		if !kinds[want] {
+			t.Fatalf("manifest has no %s file: %v", want, kinds)
+		}
+	}
 }

@@ -2,11 +2,16 @@
 
 import type React from "react"
 import { useEffect, useState } from "react"
-import { useParams, useRouter } from "next/navigation"
+import { useParams, useRouter, useSearchParams } from "next/navigation"
 import { ArrowLeft, ChevronDown, ChevronRight, Loader2, Search } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { TraceTree } from "@/components/trace-tree"
+import { OpSteps } from "@/components/op-steps"
+import { RealmGraph } from "@/components/realm-graph"
+import { StateTimeline } from "@/components/state-timeline"
+import { CodeViewer } from "@/components/code-viewer"
+import { buildCallGraph, countInvocations } from "@/lib/gno/call-graph"
 import type { TraceBundle, TraceFile } from "@/types/trace"
 import { programLabelOf, programPathOf } from "@/lib/gno/trace-format"
 
@@ -22,10 +27,14 @@ export default function TracePage() {
   const params = useParams()
   const router = useRouter()
   const hash = params.hash as string
+  const searchParams = useSearchParams()
+  const focusFile = searchParams.get("file") ?? ""
+  const focusLine = Number(searchParams.get("line") ?? "0")
 
   const [request, setRequest] = useState<{ key: string; bundle: TraceBundle | null } | null>(null)
   const [searchId, setSearchId] = useState(hash)
   const [isStateOpen, setIsStateOpen] = useState(false)
+  const [isOpsOpen, setIsOpsOpen] = useState(false)
 
   useEffect(() => {
     let cancelled = false
@@ -118,11 +127,32 @@ export default function TracePage() {
               </p>
             </div>
 
+            {bundle && bundle.integrity.manifest && (
+              <div className="text-xs text-muted-foreground">
+                Integrity: {bundle.integrity.verified} file
+                {bundle.integrity.verified === 1 ? "" : "s"} match the manifest
+                (format {bundle.integrity.formatVersion})
+                {bundle.integrity.mismatched.length > 0
+                  ? `, ${bundle.integrity.mismatched.length} do not`
+                  : ""}
+                .
+              </div>
+            )}
+
             {bundle && bundle.warnings.length > 0 && (
               <div className="rounded-lg border border-border bg-secondary/40 p-3 text-xs text-muted-foreground space-y-1">
                 {bundle.warnings.map((warning) => (
                   <div key={warning}>{warning}</div>
                 ))}
+              </div>
+            )}
+
+            {bundle && focusFile !== "" && focusLine > 0 && (
+              <div className="rounded-lg border border-border bg-card overflow-hidden">
+                <div className="bg-secondary px-4 py-2 text-xs text-muted-foreground">
+                  Source from the comparison: {focusFile}:{focusLine}
+                </div>
+                <CodeViewer traceId={hash} file={focusFile} line={focusLine} depth={0} />
               </div>
             )}
 
@@ -164,6 +194,43 @@ export default function TracePage() {
                   </div>
                 </div>
               ))}
+
+              {bundle && (
+                <RealmGraph
+                  graph={buildCallGraph(files)}
+                  invocations={countInvocations(bundle.opLogs)}
+                />
+              )}
+
+              {bundle && bundle.stateDiffs.length > 0 && (
+                <StateTimeline diffs={bundle.stateDiffs} />
+              )}
+
+              {bundle && bundle.opLogs.length > 0 && (
+                <div>
+                  <button
+                    type="button"
+                    aria-expanded={isOpsOpen}
+                    onClick={() => setIsOpsOpen(!isOpsOpen)}
+                    className="w-full rounded-lg border border-border bg-secondary px-4 py-3 text-left hover:bg-secondary/80 transition-colors flex items-center gap-2"
+                  >
+                    {isOpsOpen ? (
+                      <ChevronDown className="h-4 w-4 text-muted-foreground" />
+                    ) : (
+                      <ChevronRight className="h-4 w-4 text-muted-foreground" />
+                    )}
+                    <span className="font-mono font-semibold">VM operation steps</span>
+                    <span className="text-xs text-muted-foreground">
+                      ({bundle.opLogs.reduce((sum, log) => sum + log.steps.length, 0)} operations)
+                    </span>
+                  </button>
+                  {isOpsOpen && (
+                    <div className="mt-3">
+                      <OpSteps logs={bundle.opLogs} />
+                    </div>
+                  )}
+                </div>
+              )}
 
               {bundle?.errorData && (
                 <div className="border border-border rounded-lg overflow-hidden bg-card">

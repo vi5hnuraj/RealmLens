@@ -11,6 +11,10 @@ export interface ParsedTraceName {
   program: string
   depth: number
   isErrorState: boolean
+  /** True for the `_ops.json` operation record. */
+  isOps: boolean
+  /** True for the `_diff.json` state diff. */
+  isDiff: boolean
 }
 
 const ID_RE = /^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$/
@@ -23,6 +27,8 @@ export function isValidTraceId(id: string): boolean {
  * File names:
  *   {tx}_{instruction}_{program}_{depth}.json
  *   {tx}_{instruction}_{program}_error.json
+ *   {tx}_{instruction}_{program}_ops.json
+ *   {tx}_{instruction}_{program}_diff.json
  *
  * gnolens encodes the Gno package path into `program`: "/" becomes "~" and
  * "_" becomes "-", because "_" is the field separator. A Gno package path
@@ -50,6 +56,30 @@ export function parseTraceFileName(filename: string): ParsedTraceName | null {
       program: parts.slice(2, -1).join('_'),
       depth: 0,
       isErrorState: true,
+      isOps: false,
+      isDiff: false,
+    }
+  }
+  if (last === 'diff') {
+    return {
+      traceId,
+      instructionNumber,
+      program: parts.slice(2, -1).join('_'),
+      depth: 0,
+      isErrorState: false,
+      isOps: false,
+      isDiff: true,
+    }
+  }
+  if (last === 'ops') {
+    return {
+      traceId,
+      instructionNumber,
+      program: parts.slice(2, -1).join('_'),
+      depth: 0,
+      isErrorState: false,
+      isOps: true,
+      isDiff: false,
     }
   }
 
@@ -62,6 +92,8 @@ export function parseTraceFileName(filename: string): ParsedTraceName | null {
     program: parts.slice(2, -1).join('_'),
     depth,
     isErrorState: false,
+    isOps: false,
+    isDiff: false,
   }
 }
 
