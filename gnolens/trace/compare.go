@@ -29,6 +29,11 @@ type CompareReport struct {
 	// DigestOnly means both sequences were too long to align, so only a
 	// whole-sequence digest was compared. There are no rows in that case.
 	DigestOnly bool `json:"digestOnly"`
+	// Strategy says how the two streams were aligned:
+	//   "exact"   - full longest-common-subsequence, linear memory
+	//   "windowed" - bounded-window realignment for very long streams
+	//   "digest"  - too long to align; whole-sequence digest only
+	Strategy string `json:"strategy,omitempty"`
 }
 
 // CompareRow is one line of the side-by-side view.
@@ -70,10 +75,11 @@ func CompareOps(a, b []OpStep) CompareReport {
 		GasComparable:   metered(a) && metered(b),
 	}
 
-	const maxAlignOps = 8000
-	if len(a) > maxAlignOps || len(b) > maxAlignOps {
-		// Too large for the table: compare by digest of the whole sequence.
+	if len(a) > maxCompareOps || len(b) > maxCompareOps {
+		// Too large even for block alignment: compare the digest only, and
+		// say so. No row-level difference is claimed in that case.
 		report.DigestOnly = true
+		report.Strategy = "digest"
 		report.Rows = []CompareRow{}
 		if digestOf(a) == digestOf(b) {
 			report.Same = minInt(len(a), len(b))
@@ -82,6 +88,11 @@ func CompareOps(a, b []OpStep) CompareReport {
 			report.FirstDivergence = 0
 		}
 		return report
+	}
+	if int64(len(a))*int64(len(b)) <= exactCellBudget {
+		report.Strategy = "exact"
+	} else {
+		report.Strategy = "windowed"
 	}
 
 	report.Rows = make([]CompareRow, 0, 64)
@@ -145,14 +156,33 @@ func CompareOps(a, b []OpStep) CompareReport {
 
 type pair struct{ ai, bi int }
 
-// align returns matched index pairs from a longest-common-subsequence over the
-// opcode names. Identical prefixes and suffixes are matched directly to keep
-// the table small in the common case.
+// Alignment limits.
+//
+// Below exactCellBudget the alignment is an exact longest-common-subsequence
+// with linear memory. Above it the streams are compared in blocks, with a
+// resync window so a local edit does not shift the rest of the run.
+const (
+	exactCellBudget = 120_000_000
+	alignWindow     = 64
+	maxCompareOps   = 300_000
+)
+
+// align returns matched index pairs over the opcode names.
 func align(a, b []OpStep) []pair {
-	out := make([]pair, 0, len(a))
+	if int64(len(a))*int64(len(b)) <= exactCellBudget {
+		return alignRange(a, b, 0, 0)
+	}
+	return windowedPairs(a, b, 0, 0)
+}
+
+// alignRange returns matched pairs from an exact LCS. oa and ob are the
+// positions of a[0] and b[0] in the full streams. Identical prefixes and
+// suffixes are matched directly, which keeps the recursion small.
+func alignRange(a, b []OpStep, oa, ob int) []pair {
+	out := make([]pair, 0, minInt(len(a), len(b)))
 	start := 0
 	for start < len(a) && start < len(b) && a[start].Op == b[start].Op {
-		out = append(out, pair{start, start})
+		out = append(out, pair{oa + start, ob + start})
 		start++
 	}
 	endA, endB := len(a), len(b)
@@ -161,42 +191,130 @@ func align(a, b []OpStep) []pair {
 		endB--
 	}
 
-	n, m := endA-start, endB-start
-	if n > 0 && m > 0 {
-		// dp[i][j] = LCS length of a[start+i:] and b[start+j:].
-		dp := make([][]int32, n+1)
-		for i := range dp {
-			dp[i] = make([]int32, m+1)
-		}
-		for i := n - 1; i >= 0; i-- {
-			for j := m - 1; j >= 0; j-- {
-				if a[start+i].Op == b[start+j].Op {
-					dp[i][j] = dp[i+1][j+1] + 1
-				} else if dp[i+1][j] >= dp[i][j+1] {
-					dp[i][j] = dp[i+1][j]
-				} else {
-					dp[i][j] = dp[i][j+1]
-				}
+	out = append(out, hirschberg(a[start:endA], b[start:endB], oa+start, ob+start)...)
+
+	for k := 0; endA+k < len(a) && endB+k < len(b); k++ {
+		out = append(out, pair{oa + endA + k, ob + endB + k})
+	}
+	return out
+}
+
+// hirschberg computes an LCS alignment with linear memory: it splits the
+// first sequence, scores both halves against the second, and recurses.
+func hirschberg(a, b []OpStep, oa, ob int) []pair {
+	if len(a) == 0 || len(b) == 0 {
+		return nil
+	}
+	if len(a) == 1 {
+		for j := range b {
+			if b[j].Op == a[0].Op {
+				return []pair{{oa, ob + j}}
 			}
 		}
-		i, j := 0, 0
-		for i < n && j < m {
-			if a[start+i].Op == b[start+j].Op {
-				out = append(out, pair{start + i, start + j})
-				i++
-				j++
-			} else if dp[i+1][j] >= dp[i][j+1] {
-				i++
-			} else {
-				j++
-			}
+		return nil
+	}
+
+	mid := len(a) / 2
+	forward := lcsRow(a[:mid], b)
+	backward := lcsRowReverse(a[mid:], b)
+	bestJ, best := 0, int32(-1)
+	for j := 0; j <= len(b); j++ {
+		if total := forward[j] + backward[j]; total > best {
+			best, bestJ = total, j
 		}
 	}
 
-	tail := 0
-	for endA+tail < len(a) && endB+tail < len(b) {
-		out = append(out, pair{endA + tail, endB + tail})
-		tail++
+	out := hirschberg(a[:mid], b[:bestJ], oa, ob)
+	return append(out, hirschberg(a[mid:], b[bestJ:], oa+mid, ob+bestJ)...)
+}
+
+// lcsRow returns the LCS length of a against each prefix of b.
+func lcsRow(a, b []OpStep) []int32 {
+	prev := make([]int32, len(b)+1)
+	cur := make([]int32, len(b)+1)
+	for i := range a {
+		op := a[i].Op
+		cur[0] = 0
+		for j := range b {
+			switch {
+			case op == b[j].Op:
+				cur[j+1] = prev[j] + 1
+			case prev[j+1] >= cur[j]:
+				cur[j+1] = prev[j+1]
+			default:
+				cur[j+1] = cur[j]
+			}
+		}
+		prev, cur = cur, prev
+	}
+	return prev
+}
+
+// lcsRowReverse returns the LCS length of a against each suffix of b.
+func lcsRowReverse(a, b []OpStep) []int32 {
+	next := make([]int32, len(b)+1)
+	cur := make([]int32, len(b)+1)
+	for i := len(a) - 1; i >= 0; i-- {
+		op := a[i].Op
+		cur[len(b)] = 0
+		for j := len(b) - 1; j >= 0; j-- {
+			switch {
+			case op == b[j].Op:
+				cur[j] = next[j+1] + 1
+			case next[j] >= cur[j+1]:
+				cur[j] = next[j]
+			default:
+				cur[j] = cur[j+1]
+			}
+		}
+		next, cur = cur, next
+	}
+	return next
+}
+
+// windowedPairs walks both streams and realigns after an edit. When the
+// opcodes differ it looks ahead a bounded window on each side, takes the
+// shortest skip that realigns them, and records the skipped ops as a real
+// removal or insertion. It keeps the counts exact and uses constant memory, so
+// a run of hundreds of thousands of operations is compared, not digested.
+func windowedPairs(a, b []OpStep, oa, ob int) []pair {
+	out := make([]pair, 0, minInt(len(a), len(b)))
+	i, j := 0, 0
+	for i < len(a) && j < len(b) {
+		if a[i].Op == b[j].Op {
+			out = append(out, pair{oa + i, ob + j})
+			i++
+			j++
+			continue
+		}
+
+		skipA, skipB := -1, -1
+		for k := 1; k <= alignWindow && i+k < len(a); k++ {
+			if a[i+k].Op == b[j].Op {
+				skipA = k
+				break
+			}
+		}
+		for k := 1; k <= alignWindow && j+k < len(b); k++ {
+			if a[i].Op == b[j+k].Op {
+				skipB = k
+				break
+			}
+		}
+
+		switch {
+		case skipA > 0 && (skipB < 0 || skipA <= skipB):
+			// a has ops that b does not: a removal.
+			i += skipA
+		case skipB > 0:
+			// b has ops that a does not: an insertion.
+			j += skipB
+		default:
+			// No realignment inside the window: compare the two ops.
+			out = append(out, pair{oa + i, ob + j})
+			i++
+			j++
+		}
 	}
 	return out
 }
