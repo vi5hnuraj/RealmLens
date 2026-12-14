@@ -2,8 +2,10 @@ import { createHash } from 'node:crypto'
 import { readdir, readFile } from 'node:fs/promises'
 import { isAbsolute, join, resolve } from 'node:path'
 import type {
+  CallEvent,
   OpLog,
   OpStep,
+  RunMeta,
   StateChange,
   StateDiff,
   TraceIntegrity,
@@ -135,6 +137,64 @@ export function parseStateDiff(value: unknown): StateDiff | null {
   return { realm: value.realm, before, after, changes }
 }
 
+/**
+ * Validates one call record. An event without a kind, a depth or a function
+ * rejects the file, so a damaged record is skipped and never repaired.
+ */
+export function parseCallEvents(value: unknown): CallEvent[] | null {
+  if (!Array.isArray(value)) return null
+  const out: CallEvent[] = []
+  for (const entry of value) {
+    if (!isRecord(entry)) return null
+    if (typeof entry.instruction !== 'number' || typeof entry.seq !== 'number') return null
+    if (entry.kind !== 'enter' && entry.kind !== 'exit') return null
+    if (typeof entry.depth !== 'number' || typeof entry.function !== 'string') return null
+    const event: CallEvent = {
+      instruction: entry.instruction,
+      seq: entry.seq,
+      kind: entry.kind,
+      depth: entry.depth,
+      function: entry.function,
+    }
+    if (typeof entry.realm === 'string' && entry.realm !== '') event.realm = entry.realm
+    if (typeof entry.file === 'string') event.file = entry.file
+    if (typeof entry.line === 'number') event.line = entry.line
+    if (typeof entry.callerFunction === 'string') event.callerFunction = entry.callerFunction
+    if (typeof entry.callerFile === 'string') event.callerFile = entry.callerFile
+    if (typeof entry.callerLine === 'number') event.callerLine = entry.callerLine
+    if (entry.native === true) event.native = true
+    if (entry.crossRealm === true) event.crossRealm = true
+    out.push(event)
+  }
+  return out
+}
+
+/**
+ * Validates run metadata. The metered flag and the gas total must be present,
+ * because the UI uses them to decide whether a gas value is a measurement.
+ */
+export function parseRunMeta(value: unknown): RunMeta | null {
+  if (!isRecord(value)) return null
+  if (typeof value.metered !== 'boolean') return null
+  if (typeof value.gasUsed !== 'number' || typeof value.gasLimit !== 'number') return null
+  const meta: RunMeta = {
+    formatVersion: typeof value.formatVersion === 'number' ? value.formatVersion : 0,
+    traceId: typeof value.traceId === 'string' ? value.traceId : '',
+    package: typeof value.package === 'string' ? value.package : '',
+    instruction: typeof value.instruction === 'number' ? value.instruction : 0,
+    metered: value.metered,
+    gasLimit: value.gasLimit,
+    gasUsed: value.gasUsed,
+    steps: typeof value.steps === 'number' ? value.steps : 0,
+    sections: typeof value.sections === 'number' ? value.sections : 0,
+    engine: typeof value.engine === 'string' ? value.engine : '',
+    version: typeof value.version === 'string' ? value.version : '',
+  }
+  if (value.outOfGas === true) meta.outOfGas = true
+  if (typeof value.panic === 'string' && value.panic !== '') meta.panic = value.panic
+  return meta
+}
+
 export function parseTraceFile(value: unknown): TraceNode[] | null {
   if (!Array.isArray(value)) return null
   const out: TraceNode[] = []
@@ -159,6 +219,8 @@ export async function loadTraceBundle(
     errorSource: null,
     opLogs: [],
     stateDiffs: [],
+    callEvents: [],
+    runMeta: null,
     integrity: { manifest: false, formatVersion: 0, verified: 0, mismatched: [] },
     warnings: [],
   }
@@ -179,6 +241,8 @@ export async function loadTraceBundle(
   let errorSource: string | null = null
   const opLogs: OpLog[] = []
   const stateDiffs: StateDiff[] = []
+  const callEvents: CallEvent[] = []
+  let runMeta: RunMeta | null = null
 
   const matching = entries.filter((f) => f.startsWith(`${traceId}_`) && f.endsWith('.json')).sort()
 
@@ -231,6 +295,26 @@ export async function loadTraceBundle(
       continue
     }
 
+    if (parsed.isCalls) {
+      const events = parseCallEvents(json)
+      if (!events) {
+        warnings.push(`Skipped ${filename}: does not match the call record schema.`)
+        continue
+      }
+      callEvents.push(...events)
+      continue
+    }
+
+    if (parsed.isRun) {
+      const meta = parseRunMeta(json)
+      if (!meta) {
+        warnings.push(`Skipped ${filename}: does not match the run metadata schema.`)
+        continue
+      }
+      runMeta = meta
+      continue
+    }
+
     if (parsed.isErrorState) {
       if (isRecord(json)) {
         errorData = json
@@ -270,7 +354,22 @@ export async function loadTraceBundle(
 
   opLogs.sort((a, b) => a.instructionNumber - b.instructionNumber)
   stateDiffs.sort((a, b) => a.realm.localeCompare(b.realm))
-  return { traceId, dir, files, errorData, errorSource, opLogs, stateDiffs, integrity, warnings }
+  callEvents.sort((a, b) =>
+    a.instruction === b.instruction ? a.seq - b.seq : a.instruction - b.instruction,
+  )
+  return {
+    traceId,
+    dir,
+    files,
+    errorData,
+    errorSource,
+    opLogs,
+    stateDiffs,
+    callEvents,
+    runMeta,
+    integrity,
+    warnings,
+  }
 }
 
 /** Manifest written by gnolens next to the trace files. */

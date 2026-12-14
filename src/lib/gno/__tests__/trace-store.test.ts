@@ -6,6 +6,8 @@ import { describe, expect, it } from 'vitest'
 import {
   isValidTraceId,
   loadTraceBundle,
+  parseCallEvents,
+  parseRunMeta,
   parseTraceFile,
   parseTraceFileName,
   programLabelOf,
@@ -267,5 +269,97 @@ describe('trace id and program helpers', () => {
       'gno.land~r~my-realm',
     )
     expect(programPathOf('gno.land~r~my-realm')).toBe('gno.land/r/my_realm')
+  })
+})
+
+describe('call record and run metadata', () => {
+  it('parses the call record and run metadata file names', () => {
+    expect(parseTraceFileName('tx1_0_gno.land~r~demo~bank_calls.json')).toMatchObject({
+      isCalls: true,
+      isOps: false,
+      isDiff: false,
+    })
+    expect(parseTraceFileName('tx1_0_gno.land~r~demo~bank_run.json')).toMatchObject({
+      isRun: true,
+    })
+  })
+
+  it('loads call events in order', async () => {
+    const dir = await fixture({
+      'tx_0_gno.land.r.demo.a_0.json': [node('a.gno', 4, false, 'first')],
+      'tx_0_gno.land.r.demo.a_calls.json': [
+        { instruction: 0, seq: 0, kind: 'enter', depth: 0, function: 'main', realm: 'gno.land/r/demo/a', file: 'a.gno', line: 2 },
+        {
+          instruction: 0,
+          seq: 1,
+          kind: 'enter',
+          depth: 1,
+          function: 'deposit',
+          realm: 'gno.land/r/demo/bank',
+          file: 'bank.gno',
+          line: 3,
+          callerFunction: 'main',
+          callerFile: 'a.gno',
+          callerLine: 6,
+          crossRealm: true,
+        },
+        { instruction: 0, seq: 2, kind: 'exit', depth: 1, function: 'deposit' },
+      ],
+    })
+    const bundle = await loadTraceBundle('tx', dir)
+    expect(bundle.callEvents).toHaveLength(3)
+    expect(bundle.callEvents[1]).toMatchObject({
+      kind: 'enter',
+      crossRealm: true,
+      callerFunction: 'main',
+      callerLine: 6,
+    })
+    expect(bundle.warnings).toEqual([])
+  })
+
+  it('skips a damaged call record with a warning', async () => {
+    const dir = await fixture({
+      'tx_0_gno.land.r.demo.a_0.json': [node('a.gno', 4, false, 'first')],
+      'tx_0_gno.land.r.demo.a_calls.json': [
+        { instruction: 0, seq: 0, kind: 'jump', depth: 0, function: 'x' },
+      ],
+    })
+    const bundle = await loadTraceBundle('tx', dir)
+    expect(bundle.callEvents).toEqual([])
+    expect(bundle.warnings.some((warning) => warning.includes('call record'))).toBe(true)
+  })
+
+  it('rejects a damaged call event', () => {
+    expect(parseCallEvents([{ instruction: 0, seq: 0, kind: 'enter' }])).toBeNull()
+    expect(parseCallEvents('nope')).toBeNull()
+  })
+
+  it('loads run metadata and reads the metered flag', async () => {
+    const dir = await fixture({
+      'tx_0_gno.land.r.demo.a_0.json': [node('a.gno', 4, false, 'first')],
+      'tx_0_gno.land.r.demo.a_run.json': {
+        formatVersion: 1,
+        traceId: 'tx',
+        package: 'gno.land/r/demo/a',
+        instruction: 0,
+        metered: true,
+        gasLimit: 1000000,
+        gasUsed: 4200,
+        steps: 12,
+        sections: 1,
+        engine: 'gnolens',
+        version: '3.0',
+      },
+    })
+    const bundle = await loadTraceBundle('tx', dir)
+    expect(bundle.runMeta).toMatchObject({ metered: true, gasUsed: 4200, gasLimit: 1000000 })
+    expect(bundle.warnings).toEqual([])
+  })
+
+  it('rejects run metadata without the metered flag', () => {
+    expect(parseRunMeta({ gasUsed: 1, gasLimit: 0 })).toBeNull()
+    expect(parseRunMeta({ metered: false, gasUsed: 0, gasLimit: 0 })).toMatchObject({
+      metered: false,
+    })
   })
 })

@@ -10,6 +10,8 @@ import { TraceTree } from "@/components/trace-tree"
 import { OpSteps } from "@/components/op-steps"
 import { RealmGraph } from "@/components/realm-graph"
 import { StateTimeline } from "@/components/state-timeline"
+import { CallRecord } from "@/components/call-record"
+import { ValueTree } from "@/components/value-tree"
 import { CodeViewer } from "@/components/code-viewer"
 import { buildCallGraph, countInvocations } from "@/lib/gno/call-graph"
 import type { TraceBundle, TraceFile } from "@/types/trace"
@@ -35,6 +37,7 @@ export default function TracePage() {
   const [searchId, setSearchId] = useState(hash)
   const [isStateOpen, setIsStateOpen] = useState(false)
   const [isOpsOpen, setIsOpsOpen] = useState(false)
+  const [isCallsOpen, setIsCallsOpen] = useState(false)
 
   useEffect(() => {
     let cancelled = false
@@ -139,6 +142,14 @@ export default function TracePage() {
               </div>
             )}
 
+            {bundle?.runMeta && (
+              <div className="text-xs text-muted-foreground">
+                {bundle.runMeta.metered
+                  ? `Gas: metered run, ${bundle.runMeta.gasUsed} gas used${bundle.runMeta.gasLimit > 0 ? ` of a ${bundle.runMeta.gasLimit} limit` : ""}${bundle.runMeta.outOfGas ? " (out of gas)" : ""}.`
+                  : "Gas: unmetered run. No gas meter was installed, so zero readings are not a cost."}
+              </div>
+            )}
+
             {bundle && bundle.warnings.length > 0 && (
               <div className="rounded-lg border border-border bg-secondary/40 p-3 text-xs text-muted-foreground space-y-1">
                 {bundle.warnings.map((warning) => (
@@ -206,6 +217,33 @@ export default function TracePage() {
                 <StateTimeline diffs={bundle.stateDiffs} />
               )}
 
+              {bundle && bundle.callEvents.length > 0 && (
+                <div>
+                  <button
+                    type="button"
+                    aria-expanded={isCallsOpen}
+                    onClick={() => setIsCallsOpen(!isCallsOpen)}
+                    className="w-full rounded-lg border border-border bg-secondary px-4 py-3 text-left hover:bg-secondary/80 transition-colors flex items-center gap-2"
+                  >
+                    {isCallsOpen ? (
+                      <ChevronDown className="h-4 w-4 text-muted-foreground" />
+                    ) : (
+                      <ChevronRight className="h-4 w-4 text-muted-foreground" />
+                    )}
+                    <span className="font-mono font-semibold">Call record</span>
+                    <span className="text-xs text-muted-foreground">
+                      ({bundle.callEvents.length} entry and exit event
+                      {bundle.callEvents.length === 1 ? "" : "s"})
+                    </span>
+                  </button>
+                  {isCallsOpen && (
+                    <div className="mt-3">
+                      <CallRecord events={bundle.callEvents} />
+                    </div>
+                  )}
+                </div>
+              )}
+
               {bundle && bundle.opLogs.length > 0 && (
                 <div>
                   <button
@@ -226,7 +264,7 @@ export default function TracePage() {
                   </button>
                   {isOpsOpen && (
                     <div className="mt-3">
-                      <OpSteps logs={bundle.opLogs} />
+                      <OpSteps logs={bundle.opLogs} runMeta={bundle.runMeta} />
                     </div>
                   )}
                 </div>
@@ -246,14 +284,14 @@ export default function TracePage() {
                       )}
                       <span className="font-mono font-semibold">Local Variable Dump</span>
                       <span className="text-xs text-muted-foreground">
-                        (frame at the panic)
+                        (frame at the panic, expandable composite values)
                       </span>
                     </div>
                   </div>
                   {isStateOpen && (
-                    <pre className="p-3 text-xs leading-relaxed font-mono text-foreground overflow-x-auto whitespace-pre">
-                      {JSON.stringify(bundle.errorData, null, 2)}
-                    </pre>
+                    <div className="p-3">
+                      <ValueTree data={bundle.errorData} />
+                    </div>
                   )}
                 </div>
               )}

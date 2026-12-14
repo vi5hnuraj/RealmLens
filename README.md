@@ -146,6 +146,10 @@ cd gnolens
 go run ./cmd/gnolens -pkg ./testdata/execpanic -ops \
   -pkgpath gno.land/r/demo/execpanic -tx demoTx
 
+# Metered run: installs the chain gas meter on the machine
+go run ./cmd/gnolens -pkg ./testdata/execclean -ops -meter -gas-limit 50000000 \
+  -pkgpath gno.land/r/demo/execclean -tx demoTx
+
 go run ./cmd/gnolens -pkg ./testdata/rlmain -pkgpath gno.land/r/demo/rlmain \
   -dep gno.land/r/demo/rlbank=./testdata/rlbank -tx demomain -out /tmp/rl-traces
 ```
@@ -235,7 +239,9 @@ Mainnet deployment is **not done**: the address holds no mainnet GNOT yet.
 ## 12. Known limitations
 
 1. **No VM call stack over RPC.** A standard node gives per-message results and
-   events only. Nested calls appear only when a realm emits an event.
+   events only. A local run records every function entry and exit from the live
+   frame stack in the Call record, with caller, callee and realm boundary. The
+   chain view still does not draw a stack that the node did not send.
 2. **Source traces are local.** They cover a package tree that you run with
    `gnolens`, not the state of the chain at an old height.
 3. **No `tx_search`.** Lookup is by exact hash. A node with `tx_index: off`
@@ -245,7 +251,9 @@ Mainnet deployment is **not done**: the address holds no mainnet GNOT yet.
 5. **Old balances can be pruned.** The row then shows the current balance and
    says the before-state is missing.
 6. **AI output is inference.** With no key, rule-based hints are used.
-7. **Trace locals are scalar only.** A composite value shows its type.
+7. **Trace locals have limits.** Structs, arrays, slices, maps and pointers
+   expand in an interactive tree, up to depth 4, 40 items per container and 400
+   nodes per local. A value that is not read safely shows why.
 8. **Mainnet not deployed yet.** Testnet is live and holds one published report.
 
 ## 13. Project layout

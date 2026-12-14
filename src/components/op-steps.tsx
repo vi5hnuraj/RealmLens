@@ -1,6 +1,6 @@
 "use client"
 
-import type { OpLog } from "@/types/trace"
+import type { OpLog, RunMeta } from "@/types/trace"
 import { programLabelOf, programPathOf } from "@/lib/gno/trace-format"
 
 /**
@@ -10,9 +10,13 @@ import { programLabelOf, programPathOf } from "@/lib/gno/trace-format"
  * run. The opcode, source line, function, stack depth and gas meter reading
  * come from the live machine. Nothing here is derived from RPC data.
  */
-export function OpSteps({ logs }: { logs: OpLog[] }) {
+export function OpSteps({ logs, runMeta }: { logs: OpLog[]; runMeta?: RunMeta | null }) {
   const total = logs.reduce((sum, log) => sum + log.steps.length, 0)
-  const metered = logs.some((log) => log.steps.some((step) => step.gas > 0))
+  // The run metadata is the authority on whether a meter was installed. For
+  // an older trace with no metadata, a non-zero reading is the only signal.
+  const metered = runMeta
+    ? runMeta.metered
+    : logs.some((log) => log.steps.some((step) => step.gas > 0))
 
   return (
     <div className="border border-border rounded-lg overflow-hidden bg-card">
@@ -24,6 +28,13 @@ export function OpSteps({ logs }: { logs: OpLog[] }) {
           Recorded in execution order by the VM debugger hook. Gno is a stack
           machine, so &quot;stack&quot; is the value-stack depth, not a register.
         </p>
+        {metered && runMeta && (
+          <p>
+            Metered run: the chain gas meter ran on this machine and used{" "}
+            {runMeta.gasUsed} gas{runMeta.gasLimit > 0 ? ` of a ${runMeta.gasLimit} limit` : ""}
+            {runMeta.outOfGas ? ". The run ran out of gas." : "."}
+          </p>
+        )}
         {!metered && (
           <p>
             The local VM ran without a gas meter, so every gas reading is 0.

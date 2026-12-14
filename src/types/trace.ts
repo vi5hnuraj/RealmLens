@@ -52,9 +52,61 @@ export interface TraceBundle {
   opLogs: OpLog[]
   /** Package state changes, read from real store snapshots. */
   stateDiffs: StateDiff[]
+  /** Function entries and exits read from the live VM frames. */
+  callEvents: CallEvent[]
+  /** Run metadata: whether a real gas meter ran, and its total. */
+  runMeta: RunMeta | null
   /** Integrity check against the manifest, when one exists. */
   integrity: TraceIntegrity
   warnings: string[]
+}
+
+/** One function entry or exit seen in the local VM frame stack. */
+export interface CallEvent {
+  instruction: number
+  seq: number
+  kind: 'enter' | 'exit'
+  depth: number
+  function: string
+  realm?: string
+  file?: string
+  line?: number
+  callerFunction?: string
+  callerFile?: string
+  callerLine?: number
+  native?: boolean
+  crossRealm?: boolean
+}
+
+/** How one local run was executed. `metered` is true only with a real meter. */
+export interface RunMeta {
+  formatVersion: number
+  traceId: string
+  package: string
+  instruction: number
+  metered: boolean
+  gasLimit: number
+  gasUsed: number
+  outOfGas?: boolean
+  steps: number
+  sections: number
+  panic?: string
+  engine: string
+  version: string
+}
+
+/**
+ * One frame local rendered as a tree. This is what gnolens writes into the
+ * `_error.json` state dump: scalars carry text, composites carry children, and
+ * an unavailable value carries a note instead of a guess.
+ */
+export interface ValueNode {
+  kind: string
+  type?: string
+  text?: string
+  key?: string
+  children?: ValueNode[]
+  note?: string
 }
 
 /**
