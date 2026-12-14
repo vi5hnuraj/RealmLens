@@ -394,9 +394,10 @@ func SaveTrace(nodes []TraceNode, path string) error {
 }
 
 // SaveState writes the captured frame values as indented JSON to one file.
-func SaveState(state map[string]any, path string) error {
+// Each value is a tree, so a composite local keeps its shape.
+func SaveState(state map[string]Value, path string) error {
 	if state == nil {
-		state = map[string]any{}
+		state = map[string]Value{}
 	}
 	body, err := json.MarshalIndent(state, "", "  ")
 	if err != nil {

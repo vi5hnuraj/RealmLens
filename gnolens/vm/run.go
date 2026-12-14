@@ -12,6 +12,7 @@ import (
 	gno "github.com/gnolang/gno/gnovm/pkg/gnolang"
 	"github.com/gnolang/gno/gnovm/pkg/test"
 	"github.com/gnolang/gno/tm2/pkg/std"
+	storetypes "github.com/gnolang/gno/tm2/pkg/store/types"
 	"github.com/realmlens/gnolens/trace"
 )
 
@@ -60,8 +61,21 @@ func Run(opts Options) (*Result, error) {
 
 	_, gnoStore := test.TestStore(gnoenv.RootDir(), io.Discard, nil)
 
+	// A metered run installs the chain's own gas meter on the machine. The
+	// VM then charges real gas for each operation, so every reading is a
+	// measurement. Without -meter the machine has no meter, and the trace
+	// says so instead of reporting 0 as a cost.
+	var gasMeter storetypes.GasMeter
+	if opts.Metered {
+		if opts.GasLimit > 0 {
+			gasMeter = storetypes.NewGasMeter(storetypes.Gas(opts.GasLimit))
+		} else {
+			gasMeter = storetypes.NewInfiniteGasMeter()
+		}
+	}
+
 	router := &outputRouter{dst: opts.Stdout}
-	m := test.Machine(gnoStore, router, opts.PkgPath, false, nil)
+	m := test.Machine(gnoStore, router, opts.PkgPath, false, gasMeter)
 
 	tracer := newTracer(m, idx, opts)
 	router.tracer = tracer
@@ -139,11 +153,15 @@ func Run(opts Options) (*Result, error) {
 	tracer.SetStateDiffs(diffs)
 
 	files, ferr := tracer.Finish()
+	meta := tracer.buildRunMeta()
 	res := &Result{
 		Files:    files,
 		Err:      tracer.ErrorText(),
 		Steps:    tracer.Steps(),
 		Sections: tracer.Sections(),
+		Metered:  meta.Metered,
+		GasUsed:  meta.GasUsed,
+		GasLimit: meta.GasLimit,
 	}
 	if ferr != nil {
 		return res, ferr

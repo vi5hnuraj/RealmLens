@@ -163,7 +163,8 @@ func TestRunSuccessHasNoErrorFile(t *testing.T) {
 		if strings.HasSuffix(name, "_error.json") {
 			t.Fatalf("a successful run must not write an error file: %s", name)
 		}
-		if strings.HasSuffix(name, "_diff.json") || strings.HasSuffix(name, "_ops.json") {
+		if strings.HasSuffix(name, "_diff.json") || strings.HasSuffix(name, "_ops.json") ||
+			strings.HasSuffix(name, "_calls.json") || strings.HasSuffix(name, "_run.json") {
 			continue
 		}
 		traced = append(traced, name)

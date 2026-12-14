@@ -34,6 +34,11 @@ type Options struct {
 	// uses the debugger's per-operation step mode, so it is slower and the
 	// record is bounded by MaxSteps.
 	Ops bool
+	// Metered installs a real gas meter on the machine, so Gas readings are
+	// measurements. Without it the VM has no meter and every reading is 0.
+	Metered bool
+	// GasLimit caps the meter in gas units. 0 means the meter has no limit.
+	GasLimit int64
 	// Stdout receives VM output. Logs are still captured for the trace.
 	Stdout io.Writer
 	// Deps are packages imported by the traced package. They must be loaded
@@ -47,6 +52,11 @@ type Result struct {
 	Err      string
 	Steps    int
 	Sections int
+	// Metered is true only when a real gas meter ran on the machine.
+	Metered bool
+	// GasUsed is the meter total. It is 0 when Metered is false.
+	GasUsed  int64
+	GasLimit int64
 }
 
 type frameInfo struct {
@@ -66,7 +76,8 @@ type section struct {
 	traces      []trace.InstructionTrace
 	ops         []trace.OpStep
 	logs        []trace.LineLog
-	state       map[string]any
+	calls       []trace.CallEvent
+	state       map[string]trace.Value
 }
 
 // Tracer records the real machine state at every operation.
@@ -90,6 +101,7 @@ type Tracer struct {
 	lastFile      string
 	lastLine      uint64
 	lastInstr     uint64
+	frameStack    []frameInfo
 	errText       string
 	stepBudgetHit bool
 	stateDiffs    []trace.StateDiff
@@ -191,6 +203,10 @@ func (t *Tracer) observe() {
 	t.steps++
 
 	sec := t.ensureSection(topPkg)
+
+	// Entry and exit come from the frame stack itself, so a nested call is
+	// recorded without any realm event.
+	t.trackCalls(frames, sec)
 
 	traces := t.stepsFor(frames, loc.File, line)
 	sec.traces = append(sec.traces, trace.InstructionTrace{
@@ -380,7 +396,7 @@ func (t *Tracer) ensureSection(pkg string) *section {
 			pkg:         pkg,
 			depth:       depth,
 			instruction: uint64(t.opts.Instruction),
-			state:       map[string]any{},
+			state:       map[string]trace.Value{},
 		}
 		return t.current
 	}
@@ -388,14 +404,15 @@ func (t *Tracer) ensureSection(pkg string) *section {
 		pkg:         pkg,
 		depth:       0,
 		instruction: uint64(t.opts.Instruction),
-		state:       map[string]any{},
+		state:       map[string]trace.Value{},
 	}
 	return t.current
 }
 
-// locals reads the live block of the current frame. Values are printed with
-// the VM's own side-effect-free `Sprint`.
-func (t *Tracer) locals() map[string]any {
+// locals reads the live block of the current frame and renders each value as
+// a bounded tree. See renderValue for the limits and the no-code-execution
+// rule.
+func (t *Tracer) locals() map[string]trace.Value {
 	defer func() { _ = recover() }()
 
 	blk := t.m.LastBlock()
@@ -407,7 +424,7 @@ func (t *Tracer) locals() map[string]any {
 		return nil
 	}
 
-	out := make(map[string]any, len(names))
+	out := make(map[string]trace.Value, len(names))
 	count := 0
 	for _, name := range names {
 		n := string(name)
@@ -422,7 +439,7 @@ func (t *Tracer) locals() map[string]any {
 		if !value.IsDefined() {
 			continue
 		}
-		out[n] = formatLocal(value)
+		out[n] = renderValue(value)
 		count++
 		if count >= 32 {
 			break
@@ -434,6 +451,91 @@ func (t *Tracer) locals() map[string]any {
 	return out
 }
 
+// trackCalls compares the current frame stack with the previous pause and
+// records a function entry or exit for each change. The frame stack is the
+// VM's own data; no realm event is involved.
+func (t *Tracer) trackCalls(frames []frameInfo, sec *section) {
+	common := 0
+	for common < len(t.frameStack) && common < len(frames) &&
+		frameKey(t.frameStack[common]) == frameKey(frames[common]) {
+		common++
+	}
+
+	// The deepest frames that are gone have returned.
+	for i := len(t.frameStack) - 1; i >= common; i-- {
+		fr := t.frameStack[i]
+		t.appendCall(sec, trace.CallEvent{
+			Kind:     "exit",
+			Depth:    i,
+			Function: fr.Name,
+			Realm:    fr.PkgPath,
+			File:     fr.DeclFile,
+			Line:     fr.DeclLine,
+			Native:   fr.IsNative,
+		})
+	}
+
+	// The new frames have been entered, outermost first.
+	for i := common; i < len(frames); i++ {
+		fr := frames[i]
+		ev := trace.CallEvent{
+			Kind:     "enter",
+			Depth:    i,
+			Function: fr.Name,
+			Realm:    fr.PkgPath,
+			File:     fr.DeclFile,
+			Line:     fr.DeclLine,
+			Native:   fr.IsNative,
+		}
+		if i > 0 {
+			caller := frames[i-1]
+			ev.CallerFunc = caller.Name
+			ev.CallerFile = fr.CallFile
+			ev.CallerLine = fr.CallLine
+			ev.CrossRealm = caller.PkgPath != "" && fr.PkgPath != "" &&
+				caller.PkgPath != fr.PkgPath
+		}
+		t.appendCall(sec, ev)
+	}
+	t.frameStack = frames
+}
+
+// frameKey identifies a frame for the stack comparison.
+func frameKey(fr frameInfo) string {
+	return fr.PkgPath + "|" + fr.Name + "|" + fr.DeclFile + "|" +
+		fmt.Sprint(fr.DeclLine)
+}
+
+func (t *Tracer) appendCall(sec *section, ev trace.CallEvent) {
+	ev.Instruction = sec.instruction
+	ev.Seq = len(sec.calls)
+	sec.calls = append(sec.calls, ev)
+}
+
+// buildRunMeta reads the machine's gas meter, so a metered run reports the
+// meter's own total and an unmetered run says metered=false.
+func (t *Tracer) buildRunMeta() trace.RunMeta {
+	meta := trace.RunMeta{
+		FormatVersion: trace.RunFormatVersion,
+		TraceID:       t.opts.TxID,
+		Package:       t.opts.PkgPath,
+		Instruction:   uint64(t.opts.Instruction),
+		Steps:         t.steps,
+		Sections:      len(t.sections),
+		Panic:         t.errText,
+		Engine:        "gnolens",
+		Version:       "3.0",
+	}
+	if !t.opts.Metered || t.m == nil || t.m.GasMeter == nil {
+		return meta
+	}
+	meta.Metered = true
+	meta.GasLimit = t.opts.GasLimit
+	meta.GasUsed = int64(t.m.GasMeter.GasConsumed())
+	meta.OutOfGas = t.m.GasMeter.IsOutOfGas()
+	return meta
+}
+
 // formatLocal prints a block value without running any Gno code.
 //
 // Reading guest memory directly cannot execute code. The obvious Gno
@@ -441,52 +543,8 @@ func (t *Tracer) locals() map[string]any {
 // String method or a realm expression; that re-enters the tracer and, before
 // this guard, deadlocked. Only scalar values are rendered. A composite value
 // shows its type, which is real information and never a guess.
-func formatLocal(tv gno.TypedValue) (s string) {
-	defer func() {
-		if recover() != nil {
-			s = "<unprintable>"
-		}
-	}()
-
-	if tv.T == nil {
-		return ""
-	}
-	switch tv.T.Kind() {
-	case gno.BoolKind:
-		s = fmt.Sprint(tv.GetBool())
-	case gno.StringKind:
-		s = tv.GetString()
-	case gno.IntKind:
-		s = fmt.Sprint(tv.GetInt())
-	case gno.Int8Kind:
-		s = fmt.Sprint(tv.GetInt8())
-	case gno.Int16Kind:
-		s = fmt.Sprint(tv.GetInt16())
-	case gno.Int32Kind:
-		s = fmt.Sprint(tv.GetInt32())
-	case gno.Int64Kind:
-		s = fmt.Sprint(tv.GetInt64())
-	case gno.UintKind:
-		s = fmt.Sprint(tv.GetUint())
-	case gno.Uint8Kind:
-		s = fmt.Sprint(tv.GetUint8())
-	case gno.Uint16Kind:
-		s = fmt.Sprint(tv.GetUint16())
-	case gno.Uint32Kind:
-		s = fmt.Sprint(tv.GetUint32())
-	case gno.Uint64Kind:
-		s = fmt.Sprint(tv.GetUint64())
-	case gno.Float32Kind:
-		s = fmt.Sprint(tv.GetFloat32())
-	case gno.Float64Kind:
-		s = fmt.Sprint(tv.GetFloat64())
-	default:
-		s = "<" + tv.T.String() + ">"
-	}
-	if len(s) > 512 {
-		s = s[:512] + "..."
-	}
-	return s
+func formatLocal(tv gno.TypedValue) string {
+	return scalarText(tv)
 }
 
 // recordLog attaches a log to the location the VM is paused at, which is the
@@ -586,6 +644,15 @@ func (t *Tracer) Finish() ([]string, error) {
 		}
 		written = append(written, path)
 
+		if len(sec.calls) > 0 {
+			callsPath := filepath.Join(t.opts.OutDir,
+				trace.CallFileName(t.opts.TxID, t.opts.Instruction, safeProgram(sec.pkg)))
+			if err := trace.SaveCalls(sec.calls, callsPath); err != nil {
+				return written, err
+			}
+			written = append(written, callsPath)
+		}
+
 		if t.opts.Ops && len(sec.ops) > 0 {
 			opsPath := filepath.Join(t.opts.OutDir,
 				trace.OpsFileName(t.opts.TxID, t.opts.Instruction, safeProgram(sec.pkg)))
@@ -604,6 +671,13 @@ func (t *Tracer) Finish() ([]string, error) {
 			written = append(written, statePath)
 		}
 	}
+
+	metaPath := filepath.Join(t.opts.OutDir,
+		trace.RunFileName(t.opts.TxID, t.opts.Instruction, safeProgram(t.opts.PkgPath)))
+	if err := trace.SaveRunMeta(t.buildRunMeta(), metaPath); err != nil {
+		return written, err
+	}
+	written = append(written, metaPath)
 
 	for _, diff := range t.stateDiffs {
 		diffPath := filepath.Join(t.opts.OutDir,

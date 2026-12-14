@@ -29,6 +29,8 @@ func main() {
 	locals := flag.Bool("locals", true, "record the current frame's local variables")
 	maxSteps := flag.Int("max-steps", 100000, "step budget")
 	ops := flag.Bool("ops", false, "record every VM operation (opcode, line, stack, gas)")
+	meter := flag.Bool("meter", false, "install a real gas meter, so gas readings are measured")
+	gasLimit := flag.Int64("gas-limit", 0, "gas limit for -meter (0 means no limit)")
 	var deps depList
 	flag.Var(&deps, "dep", "dependency as pkgpath=dir (repeatable)")
 	flag.Parse()
@@ -58,6 +60,8 @@ func main() {
 		Locals:      *locals,
 		MaxSteps:    *maxSteps,
 		Ops:         *ops,
+		Metered:     *meter,
+		GasLimit:    *gasLimit,
 		Stdout:      os.Stdout,
 		Deps:        deps,
 	})
@@ -74,6 +78,9 @@ func main() {
 		if err != nil {
 			report["exitError"] = err.Error()
 		}
+		report["metered"] = res.Metered
+		report["gasUsed"] = res.GasUsed
+		report["gasLimit"] = res.GasLimit
 		body, _ := json.MarshalIndent(report, "", "  ")
 		fmt.Println(string(body))
 		os.Exit(0)

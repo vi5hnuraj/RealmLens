@@ -188,12 +188,16 @@ func TestRunExecutionError(t *testing.T) {
 	if !strings.Contains(run.res.Err, "slice index out of bounds: 7") {
 		t.Fatalf("error = %q, want slice index error", run.res.Err)
 	}
-	if len(run.res.Files) != 2 {
-		t.Fatalf("files = %d, want trace plus error file", len(run.res.Files))
+	// The run writes the trace, the call record, the run metadata, the
+	// state dump and the state diff. Every one of them is a real artefact.
+	var sawStateDump bool
+	for _, name := range run.res.Files {
+		if strings.HasSuffix(name, "_error.json") {
+			sawStateDump = true
+		}
 	}
-	last := run.res.Files[len(run.res.Files)-1]
-	if !strings.HasSuffix(last, "_error.json") {
-		t.Errorf("last file = %s, want the state dump named _error.json", last)
+	if !sawStateDump {
+		t.Errorf("no state dump named _error.json in %v", run.res.Files)
 	}
 
 	// The error text is the last node of the trace tree.
