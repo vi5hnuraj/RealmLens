@@ -8,11 +8,20 @@ import { ArrowLeft, ExternalLink, Loader2, Search } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { getNetwork, resolveNetwork } from "@/lib/gno/networks"
-import type { GnoRealmInfo } from "@/types/gno"
+import { getStoredNetwork } from "@/components/network-select"
+import type { GnoNetworkId, GnoRealmInfo } from "@/types/gno"
 
 interface RealmResponse {
   info: GnoRealmInfo
   render: { ok: boolean; markdown?: string; error?: string }
+}
+
+// A node that cannot be reached is not a realm that does not exist. The two
+// cases get different words, so an offline Local node is not read as a missing
+// package.
+function isUnreachable(text: string | undefined): boolean {
+  if (!text) return false
+  return /fetch failed|econnrefused|timeout|timed out|unreachable|network/i.test(text)
 }
 
 /**
@@ -28,7 +37,14 @@ export default function RealmPage() {
   const router = useRouter()
   const segments = (params.path as string[] | undefined) ?? []
   const path = segments.map((part) => decodeURIComponent(part)).join("/")
-  const network = resolveNetwork(search.get("network")) ?? "mainnet"
+  const explicitNetwork = resolveNetwork(search.get("network"))
+  // The selector on the home page stores the choice. Follow it when the URL
+  // does not name a network, so the pages agree.
+  const [storedNetwork, setStoredNetwork] = useState<GnoNetworkId | null>(null)
+  useEffect(() => {
+    queueMicrotask(() => setStoredNetwork(getStoredNetwork()))
+  }, [])
+  const network = explicitNetwork ?? storedNetwork ?? "mainnet"
   const net = getNetwork(network)
 
   const [request, setRequest] = useState<{
@@ -130,7 +146,9 @@ export default function RealmPage() {
               <div className="text-xs text-muted-foreground">
                 {data.info.exists
                   ? "The node answered vm/qpkg_json for this path."
-                  : `The node did not find this package. ${data.info.error ?? ""}`}
+                  : isUnreachable(data.info.error)
+                    ? `The ${net.label} node did not answer (${net.rpcUrl}). Start it, or choose another network. ${data.info.error ?? ""}`
+                    : `The node did not find this package. ${data.info.error ?? ""}`}
               </div>
               <div className="flex gap-3 flex-wrap text-xs">
                 <Link
@@ -154,7 +172,11 @@ export default function RealmPage() {
               </p>
               {names.length === 0 ? (
                 <p className="text-sm text-muted-foreground">
-                  {data.info.exists ? "This package has no named values." : "Not available, because the path was not found."}
+                  {data.info.exists
+                    ? "This package has no named values."
+                    : isUnreachable(data.info.error)
+                      ? "Not available, because the node did not answer."
+                      : "Not available, because the path was not found."}
                 </p>
               ) : (
                 <div className="flex flex-wrap gap-2">

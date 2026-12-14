@@ -8,7 +8,8 @@ import { ArrowLeft, CheckCircle2, ExternalLink, Loader2, Search, XCircle } from 
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { getNetwork, resolveNetwork } from "@/lib/gno/networks"
-import type { GnoTransaction } from "@/types/gno"
+import { getStoredNetwork } from "@/components/network-select"
+import type { GnoNetworkId, GnoTransaction } from "@/types/gno"
 
 function shortAddress(value: string): string {
   return value.length > 16 ? `${value.slice(0, 10)}…${value.slice(-4)}` : value
@@ -24,7 +25,14 @@ export default function TransactionPage() {
   const search = useSearchParams()
   const router = useRouter()
   const hash = decodeURIComponent(params.hash as string)
-  const network = resolveNetwork(search.get("network")) ?? "mainnet"
+  const explicitNetwork = resolveNetwork(search.get("network"))
+  // The selector on the home page stores the choice. Follow it when the URL
+  // does not name a network, so the pages agree.
+  const [storedNetwork, setStoredNetwork] = useState<GnoNetworkId | null>(null)
+  useEffect(() => {
+    queueMicrotask(() => setStoredNetwork(getStoredNetwork()))
+  }, [])
+  const network = explicitNetwork ?? storedNetwork ?? "mainnet"
   const net = getNetwork(network)
 
   const [request, setRequest] = useState<{
