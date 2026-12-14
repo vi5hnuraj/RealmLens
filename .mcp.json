@@ -1,0 +1,12 @@
+{
+  "mcpServers": {
+    "realmlens": {
+      "command": "node",
+      "args": ["mcp/server.mjs"],
+      "env": {
+        "REALMLENS_API_URL": "http://127.0.0.1:3000",
+        "REALMLENS_NETWORK": "mainnet"
+      }
+    }
+  }
+}
