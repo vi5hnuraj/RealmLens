@@ -159,6 +159,11 @@ both trace pages returned 200. The five MCP tools passed assertions over stdio
 (`MCP_OK tools=5`). Source lookup returned the right package for the ambiguous
 `main.gno` case.
 
+## 5b. Execution intelligence pass
+
+`docs/EXECUTION-INTELLIGENCE.md` lists the five gaps that were closed and the
+limits that remain, with the measured numbers.
+
 ## 6. What the judges can run without a key
 
 Everything in `docs/DEMO.md` except the deployment. The realm can be reviewed
@@ -166,6 +171,16 @@ at the deployed paths above.
 
 ## 7. Honest limits
 
-- The RPC has no VM call trace; the trace views use `gnolens` runs.
-- The realm stores text summaries, not chain execution.
+- The RPC has no VM call trace; the trace views use `gnolens` runs. A local run
+  records function entry, exit, nesting and realm boundaries from the frame
+  stack, and saves it as `_calls.json`.
+- Gas is metered only with `gnolens -meter`; an unmetered run is labelled as
+  such and is never shown as zero cost.
+- Trace comparison is exact to about 10,900 operations per side and windowed to
+  300,000; above that it is digest-only and says so.
+- Frame locals expand structs, arrays, slices, maps and pointers within depth,
+  item and node limits.
+- The realm stores text summaries and an optional trace reference (id, SHA-256
+  digest, metered flag, step count). It does not store or execute a VM trace.
+  `Publish` keeps its old signature; `PublishTrace` adds the reference.
 - The registry is open to writes; size and count caps are the spam control.
