@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="240" height="48" viewBox="0 0 240 48" fill="none">
+  <rect x="1" y="9" width="30" height="30" rx="8" stroke="currentColor" stroke-width="2"/>
+  <circle cx="16" cy="24" r="6" stroke="currentColor" stroke-width="2"/>
+  <text x="42" y="31" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="21" fill="currentColor" letter-spacing="-0.5">realmlens</text>
+</svg>
