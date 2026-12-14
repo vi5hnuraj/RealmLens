@@ -81,13 +81,6 @@ export function getNetwork(id: GnoNetworkId): GnoNetwork {
   }
 }
 
-export function gnowebTxUrl(network: GnoNetworkId, hash: string): string {
-  const net = getNetwork(network)
-  // gnoweb exposes transaction pages under /tx/<base64-url-safe-hash>.
-  const encoded = encodeURIComponent(hash)
-  return `${net.gnowebUrl}/tx/${encoded}`
-}
-
 /**
  * gnoweb puts realms at `<gnoweb host>/r/...`, not at `<host>/gno.land/r/...`.
  * A full package path is accepted here and the chain prefix is removed.

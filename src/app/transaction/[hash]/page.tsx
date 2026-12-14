@@ -7,7 +7,7 @@ import { useParams, useRouter, useSearchParams } from "next/navigation"
 import { ArrowLeft, CheckCircle2, ExternalLink, Loader2, Search, XCircle } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
-import { getNetwork, resolveNetwork } from "@/lib/gno/networks"
+import { getNetwork, gnowebRealmUrl, resolveNetwork } from "@/lib/gno/networks"
 import { getStoredNetwork } from "@/components/network-select"
 import type { GnoNetworkId, GnoTransaction } from "@/types/gno"
 
@@ -76,6 +76,8 @@ export default function TransactionPage() {
   const loading = request?.key !== requestKey
   const tx = request?.key === requestKey ? request.tx : null
   const error = request?.key === requestKey ? request.error : null
+  // gnoweb serves realms, not transactions. Link to the realm the call touched.
+  const realmPath = tx?.messages.find((message) => message.realmPath)?.realmPath
 
   // A local VM trace is a separate artifact. The page says so instead of
   // pretending the node returned one.
@@ -188,13 +190,19 @@ export default function TransactionPage() {
               </dl>
 
               <div className="flex gap-3 flex-wrap text-xs">
-                <Link
-                  href={`${net.gnowebUrl}/tx/${encodeURIComponent(tx.hash)}`}
-                  target="_blank"
-                  className="inline-flex items-center gap-1 text-primary hover:underline"
-                >
-                  Open on gnoweb <ExternalLink className="h-3 w-3" />
-                </Link>
+                {realmPath ? (
+                  <Link
+                    href={gnowebRealmUrl(network, realmPath)}
+                    target="_blank"
+                    className="inline-flex items-center gap-1 text-primary hover:underline"
+                  >
+                    Open {realmPath} on gnoweb <ExternalLink className="h-3 w-3" />
+                  </Link>
+                ) : (
+                  <span className="text-muted-foreground">
+                    gnoweb has no transaction page, so this transaction is shown here only.
+                  </span>
+                )}
                 {traceAvailable ? (
                   <Link href={`/trace/${encodeURIComponent(tx.hash)}`} className="text-primary hover:underline">
                     Open local VM trace

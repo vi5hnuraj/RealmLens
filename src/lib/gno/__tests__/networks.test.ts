@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest'
-import { getNetwork, resolveNetwork, gnowebRealmUrl, gnowebTxUrl, isGnoNetworkId } from '../networks'
+import { getNetwork, resolveNetwork, gnowebRealmUrl, isGnoNetworkId } from '../networks'
 
 describe('resolveNetwork', () => {
   it('accepts the canonical ids', () => {
@@ -37,15 +37,6 @@ describe('getNetwork', () => {
   it('returns a local gnodev endpoint on loopback', () => {
     const network = getNetwork('local')
     expect(network.rpcUrl).toContain('127.0.0.1')
-  })
-})
-
-describe('gnowebTxUrl', () => {
-  it('encodes the hash for the URL', () => {
-    const url = gnowebTxUrl('mainnet', 'tzxUHiUwvlT3Rq44OZJFshjw8vWVD9ZTq3vb/Am2Gdo=')
-    expect(url).toContain('https://gno.land/tx/')
-    expect(url).toContain('%2F')
-    expect(url).toContain('%3D')
   })
 })
 
