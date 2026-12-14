@@ -2,20 +2,25 @@
 
 Deadline: **2026-12-18 01:00 UTC**. A mainnet deployment is required.
 
+RealmLens is an original Gno.land transaction debugger and execution
+inspector. Every source file in this repository was written for this project.
+It uses one MIT license (`LICENSE`) and carries no third-party notices.
+
 ## 1. What is ready
 
 | Requirement | Status | Evidence |
 | --- | --- | --- |
-| Public code repository | **Not done** | no git remote; 97 files uncommitted |
+| Public code repository | **Done** | https://github.com/vi5hnuraj/RealmLens (public, branch `main`) |
 | Genuine Gno component | Ready | `gno/realmlens`, a registry realm |
 | Realm compiles and tests pass | Verified | `/tmp/gno test .` → `ok . 0.72s` (Gno CLI v1.8.1) |
 | README with usage | Ready | `README.md`, `docs/DEMO.md` |
 | Analysis app (RPC + local traces) | Working | `docs/TEST-REPORT.md` |
-| MCP tools | Tested over stdio | 5 required tools, plus 5 existing |
-| Demo video | Recorded, **no voice** | `docs/demo-video.webm`, 25 s |
+| MCP tools | Tested over stdio and MCP Inspector | 13 tools: 5 required, 5 more, 3 trace tools |
+| Demo video | **Done, narrated** | YouTube: <https://youtu.be/r_mnQVI9FHc>; local copy `docs/demo-video.mp4`, 1:50, 1080p, subtitles in `docs/demo-video.srt` |
 | Clean install | Verified | fresh copy, `npm ci`, `npm run build`, Go build, server on 127.0.0.1:3122 |
-| Testnet deployment | **Live** | `gno.land/r/g18es7vkw75yg7ykyfvfk7junjl8d7rzs9wp49wn/realmlens` |
-| Mainnet deployment | **Not done** | needs GNOT and the same key |
+| Testnet deployment | **Live** | `gno.land/r/g18es7vkw75yg7ykyfvfk7junjl8d7rzs9wp49wn/realmlens`, `Count()` = 1 |
+| Mainnet deployment | **Not done, blocking** | needs mainnet GNOT and the same key; steps in `docs/MAINNET-DEPLOY.md` |
+| Tests | Pass | 113 frontend, 30 Go, 6 Gno, lint and build clean |
 
 
 The project name "RealmLens" does not use the "Gno" prefix.

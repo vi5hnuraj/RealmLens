@@ -1,0 +1,39 @@
+1
+00:00:00,350 --> 00:00:09,310
+RealmLens — see inside every Gno execution
+
+2
+00:00:09,810 --> 00:00:19,620
+Any Gno transaction: mainnet, testnet, local
+
+3
+00:00:20,120 --> 00:00:32,810
+Chain data: messages, events, gas
+
+4
+00:00:33,310 --> 00:00:43,970
+Local GnoVM trace: frames, calls, logs
+
+5
+00:00:44,470 --> 00:00:56,050
+State diff and exact invocation counts
+
+6
+00:00:56,550 --> 00:01:07,890
+CLI: ops, state diff, SHA-256 manifest
+
+7
+00:01:08,390 --> 00:01:19,840
+Compare two runs, row by row
+
+8
+00:01:20,340 --> 00:01:31,420
+13 MCP tools for AI agents
+
+9
+00:01:31,920 --> 00:01:39,780
+Registry realm live on Onyx testnet
+
+10
+00:01:40,280 --> 00:01:49,930
+Open source, tested, deployed
