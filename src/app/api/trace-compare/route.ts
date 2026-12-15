@@ -35,12 +35,21 @@ async function runEngine(dir: string, a: string, b: string): Promise<string> {
     return stdout
   } catch (error) {
     if ((error as NodeJS.ErrnoException).code !== 'ENOENT') throw error
-    const { stdout } = await run('go', ['run', './cmd/gnolens', ...args], {
-      cwd: join(process.cwd(), 'gnolens'),
-      timeout: 120_000,
-      maxBuffer: MAX_OUTPUT,
-    })
-    return stdout
+    try {
+      const { stdout } = await run('go', ['run', './cmd/gnolens', ...args], {
+        cwd: join(process.cwd(), 'gnolens'),
+        timeout: 120_000,
+        maxBuffer: MAX_OUTPUT,
+      })
+      return stdout
+    } catch (fallbackError) {
+      if ((fallbackError as NodeJS.ErrnoException).code !== 'ENOENT') throw fallbackError
+      // A hosted build has no Go toolchain. Say what is missing instead of
+      // returning a spawn error.
+      throw new Error(
+        'Comparison runs the local Go engine (gnolens diff). This hosted build has no Go toolchain, so run the app from the repository to compare two runs.',
+      )
+    }
   }
 }
 
