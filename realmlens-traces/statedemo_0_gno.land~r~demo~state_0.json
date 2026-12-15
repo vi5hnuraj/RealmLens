@@ -1,0 +1,444 @@
+[
+  {
+    "instruction": 0,
+    "step": {
+      "file": "main.gno",
+      "line": 26,
+      "call": false,
+      "function": "main",
+      "realm": "gno.land/r/demo/state"
+    },
+    "children": [
+      {
+        "instruction": 0,
+        "step": {
+          "file": "main.gno",
+          "line": 26,
+          "call": false,
+          "function": null
+        },
+        "children": []
+      },
+      {
+        "instruction": 0,
+        "step": {
+          "file": "main.gno",
+          "line": 27,
+          "call": false,
+          "function": null
+        },
+        "children": []
+      },
+      {
+        "instruction": 0,
+        "step": {
+          "file": "main.gno",
+          "line": 27,
+          "call": true,
+          "function": "bump",
+          "realm": "gno.land/r/demo/state"
+        },
+        "children": [
+          {
+            "instruction": 0,
+            "step": {
+              "file": "main.gno",
+              "line": 8,
+              "call": false,
+              "function": "bump",
+              "realm": "gno.land/r/demo/state"
+            },
+            "children": [
+              {
+                "instruction": 0,
+                "step": {
+                  "file": "main.gno",
+                  "line": 26,
+                  "call": false,
+                  "function": null
+                },
+                "children": []
+              },
+              {
+                "instruction": 0,
+                "step": {
+                  "file": "main.gno",
+                  "line": 8,
+                  "call": false,
+                  "function": null
+                },
+                "children": []
+              },
+              {
+                "instruction": 0,
+                "step": {
+                  "file": "main.gno",
+                  "line": 9,
+                  "call": false,
+                  "function": null
+                },
+                "children": []
+              },
+              {
+                "instruction": 0,
+                "step": {
+                  "file": "main.gno",
+                  "line": 10,
+                  "call": false,
+                  "function": null
+                },
+                "children": []
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "instruction": 0,
+        "step": {
+          "file": "main.gno",
+          "line": 28,
+          "call": false,
+          "function": null
+        },
+        "children": []
+      },
+      {
+        "instruction": 0,
+        "step": {
+          "file": "main.gno",
+          "line": 29,
+          "call": false,
+          "function": null
+        },
+        "children": []
+      },
+      {
+        "instruction": 0,
+        "step": {
+          "file": "main.gno",
+          "line": 29,
+          "call": true,
+          "function": "bump",
+          "realm": "gno.land/r/demo/state"
+        },
+        "children": [
+          {
+            "instruction": 0,
+            "step": {
+              "file": "main.gno",
+              "line": 8,
+              "call": false,
+              "function": "bump",
+              "realm": "gno.land/r/demo/state"
+            },
+            "children": [
+              {
+                "instruction": 0,
+                "step": {
+                  "file": "main.gno",
+                  "line": 26,
+                  "call": false,
+                  "function": null
+                },
+                "children": []
+              },
+              {
+                "instruction": 0,
+                "step": {
+                  "file": "main.gno",
+                  "line": 8,
+                  "call": false,
+                  "function": null
+                },
+                "children": []
+              },
+              {
+                "instruction": 0,
+                "step": {
+                  "file": "main.gno",
+                  "line": 9,
+                  "call": false,
+                  "function": null
+                },
+                "children": []
+              },
+              {
+                "instruction": 0,
+                "step": {
+                  "file": "main.gno",
+                  "line": 10,
+                  "call": false,
+                  "function": null
+                },
+                "children": []
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "instruction": 0,
+        "step": {
+          "file": "main.gno",
+          "line": 30,
+          "call": false,
+          "function": null
+        },
+        "children": []
+      },
+      {
+        "instruction": 0,
+        "step": {
+          "file": "main.gno",
+          "line": 31,
+          "call": false,
+          "function": null
+        },
+        "children": []
+      },
+      {
+        "instruction": 0,
+        "step": {
+          "file": "main.gno",
+          "line": 31,
+          "call": true,
+          "function": "safe",
+          "realm": "gno.land/r/demo/state"
+        },
+        "children": [
+          {
+            "instruction": 0,
+            "step": {
+              "file": "main.gno",
+              "line": 13,
+              "call": false,
+              "function": "safe",
+              "realm": "gno.land/r/demo/state"
+            },
+            "children": [
+              {
+                "instruction": 0,
+                "step": {
+                  "file": "main.gno",
+                  "line": 31,
+                  "call": false,
+                  "function": null
+                },
+                "children": []
+              },
+              {
+                "instruction": 0,
+                "step": {
+                  "file": "main.gno",
+                  "line": 13,
+                  "call": false,
+                  "function": null
+                },
+                "children": []
+              },
+              {
+                "instruction": 0,
+                "step": {
+                  "file": "main.gno",
+                  "line": 14,
+                  "call": false,
+                  "function": null
+                },
+                "children": []
+              },
+              {
+                "instruction": 0,
+                "step": {
+                  "file": "main.gno",
+                  "line": 15,
+                  "call": false,
+                  "function": null
+                },
+                "children": []
+              },
+              {
+                "instruction": 0,
+                "step": {
+                  "file": "main.gno",
+                  "line": 15,
+                  "call": true,
+                  "function": "",
+                  "realm": "gno.land/r/demo/state"
+                },
+                "children": [
+                  {
+                    "instruction": 0,
+                    "step": {
+                      "file": "main.gno",
+                      "line": 15,
+                      "call": false,
+                      "function": "",
+                      "realm": "gno.land/r/demo/state"
+                    },
+                    "children": [
+                      {
+                        "instruction": 0,
+                        "step": {
+                          "file": "main.gno",
+                          "line": 13,
+                          "call": false,
+                          "function": null
+                        },
+                        "children": []
+                      },
+                      {
+                        "instruction": 0,
+                        "step": {
+                          "file": "main.gno",
+                          "line": 15,
+                          "call": false,
+                          "function": null
+                        },
+                        "children": []
+                      },
+                      {
+                        "instruction": 0,
+                        "step": {
+                          "file": "main.gno",
+                          "line": 16,
+                          "call": false,
+                          "function": null
+                        },
+                        "children": []
+                      },
+                      {
+                        "instruction": 0,
+                        "step": {
+                          "file": "main.gno",
+                          "line": 21,
+                          "call": false,
+                          "function": null
+                        },
+                        "children": []
+                      },
+                      {
+                        "instruction": 0,
+                        "step": {
+                          "file": "main.gno",
+                          "line": 16,
+                          "call": true,
+                          "function": "",
+                          "realm": "gno.land/r/demo/state"
+                        },
+                        "children": [
+                          {
+                            "instruction": 0,
+                            "step": {
+                              "file": "main.gno",
+                              "line": 16,
+                              "call": false,
+                              "function": "",
+                              "realm": "gno.land/r/demo/state"
+                            },
+                            "children": [
+                              {
+                                "instruction": 0,
+                                "step": {
+                                  "file": "main.gno",
+                                  "line": 16,
+                                  "call": false,
+                                  "function": null
+                                },
+                                "children": []
+                              },
+                              {
+                                "instruction": 0,
+                                "step": {
+                                  "file": "main.gno",
+                                  "line": 17,
+                                  "call": false,
+                                  "function": null
+                                },
+                                "children": []
+                              },
+                              {
+                                "instruction": 0,
+                                "step": {
+                                  "file": "",
+                                  "line": 17,
+                                  "call": false,
+                                  "function": null
+                                },
+                                "children": []
+                              },
+                              {
+                                "instruction": 0,
+                                "step": {
+                                  "file": "main.gno",
+                                  "line": 18,
+                                  "call": false,
+                                  "function": null
+                                },
+                                "children": []
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "instruction": 0,
+                "step": {
+                  "file": "main.gno",
+                  "line": 23,
+                  "call": false,
+                  "function": null
+                },
+                "children": []
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "instruction": 0,
+        "step": {
+          "file": "main.gno",
+          "line": 32,
+          "call": false,
+          "function": null
+        },
+        "children": []
+      },
+      {
+        "instruction": 0,
+        "step": {
+          "file": "",
+          "line": 0,
+          "call": false,
+          "function": "after one: 1"
+        },
+        "children": []
+      },
+      {
+        "instruction": 0,
+        "step": {
+          "file": "",
+          "line": 0,
+          "call": false,
+          "function": "after three: 3 3"
+        },
+        "children": []
+      },
+      {
+        "instruction": 0,
+        "step": {
+          "file": "",
+          "line": 0,
+          "call": false,
+          "function": "recovered: inner boom 3"
+        },
+        "children": []
+      }
+    ]
+  }
+]

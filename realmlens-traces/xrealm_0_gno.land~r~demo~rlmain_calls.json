@@ -1,0 +1,83 @@
+[
+  {
+    "instruction": 0,
+    "seq": 0,
+    "kind": "enter",
+    "depth": 0,
+    "function": "main",
+    "realm": "gno.land/r/demo/rlmain",
+    "file": "main.gno",
+    "line": 14
+  },
+  {
+    "instruction": 0,
+    "seq": 1,
+    "kind": "enter",
+    "depth": 1,
+    "function": "depositTwice",
+    "realm": "gno.land/r/demo/rlmain",
+    "file": "main.gno",
+    "line": 8,
+    "callerFunction": "main",
+    "callerFile": "main.gno",
+    "callerLine": 15
+  },
+  {
+    "instruction": 0,
+    "seq": 2,
+    "kind": "enter",
+    "depth": 2,
+    "function": "Deposit",
+    "realm": "gno.land/r/demo/rlbank",
+    "file": "main.gno",
+    "line": 8,
+    "callerFunction": "depositTwice",
+    "callerFile": "main.gno",
+    "callerLine": 9,
+    "crossRealm": true
+  },
+  {
+    "instruction": 0,
+    "seq": 3,
+    "kind": "exit",
+    "depth": 2,
+    "function": "Deposit",
+    "realm": "gno.land/r/demo/rlbank",
+    "file": "main.gno",
+    "line": 8
+  },
+  {
+    "instruction": 0,
+    "seq": 4,
+    "kind": "enter",
+    "depth": 2,
+    "function": "Deposit",
+    "realm": "gno.land/r/demo/rlbank",
+    "file": "main.gno",
+    "line": 8,
+    "callerFunction": "depositTwice",
+    "callerFile": "main.gno",
+    "callerLine": 10,
+    "crossRealm": true
+  },
+  {
+    "instruction": 0,
+    "seq": 5,
+    "kind": "exit",
+    "depth": 2,
+    "function": "Deposit",
+    "realm": "gno.land/r/demo/rlbank",
+    "file": "main.gno",
+    "line": 8
+  },
+  {
+    "instruction": 0,
+    "seq": 6,
+    "kind": "exit",
+    "depth": 1,
+    "function": "depositTwice",
+    "realm": "gno.land/r/demo/rlmain",
+    "file": "main.gno",
+    "line": 8
+  }
+]

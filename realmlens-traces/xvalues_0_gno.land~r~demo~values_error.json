@@ -1,0 +1,253 @@
+{
+  "byName": {
+    "kind": "map",
+    "type": "map[string]int",
+    "children": [
+      {
+        "kind": "scalar",
+        "type": "int",
+        "text": "3",
+        "key": "vault"
+      },
+      {
+        "kind": "scalar",
+        "type": "int",
+        "text": "5",
+        "key": "second"
+      }
+    ]
+  },
+  "item": {
+    "kind": "struct",
+    "type": "gno.land/r/demo/values.Item",
+    "children": [
+      {
+        "kind": "scalar",
+        "type": "string",
+        "text": "vault",
+        "key": "Name"
+      },
+      {
+        "kind": "scalar",
+        "type": "int",
+        "text": "3",
+        "key": "Count"
+      },
+      {
+        "kind": "slice",
+        "type": "[]string",
+        "key": "Tags",
+        "children": [
+          {
+            "kind": "scalar",
+            "type": "string",
+            "text": "a",
+            "key": "#0"
+          },
+          {
+            "kind": "scalar",
+            "type": "string",
+            "text": "b",
+            "key": "#1"
+          }
+        ]
+      }
+    ]
+  },
+  "items": {
+    "kind": "slice",
+    "type": "[]gno.land/r/demo/values.Item",
+    "children": [
+      {
+        "kind": "struct",
+        "type": "gno.land/r/demo/values.Item",
+        "key": "#0",
+        "children": [
+          {
+            "kind": "scalar",
+            "type": "string",
+            "text": "vault",
+            "key": "Name"
+          },
+          {
+            "kind": "scalar",
+            "type": "int",
+            "text": "3",
+            "key": "Count"
+          },
+          {
+            "kind": "slice",
+            "type": "[]string",
+            "key": "Tags",
+            "children": [
+              {
+                "kind": "scalar",
+                "type": "string",
+                "text": "a",
+                "key": "#0"
+              },
+              {
+                "kind": "scalar",
+                "type": "string",
+                "text": "b",
+                "key": "#1"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "kind": "struct",
+        "type": "gno.land/r/demo/values.Item",
+        "key": "#1",
+        "children": [
+          {
+            "kind": "scalar",
+            "type": "string",
+            "text": "second",
+            "key": "Name"
+          },
+          {
+            "kind": "scalar",
+            "type": "int",
+            "text": "5",
+            "key": "Count"
+          },
+          {
+            "kind": "slice",
+            "type": "[]string",
+            "key": "Tags",
+            "children": [
+              {
+                "kind": "scalar",
+                "type": "string",
+                "text": "c",
+                "key": "#0"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "nested": {
+    "kind": "slice",
+    "type": "[]map[string][]int",
+    "children": [
+      {
+        "kind": "map",
+        "type": "map[string][]int",
+        "key": "#0",
+        "children": [
+          {
+            "kind": "slice",
+            "type": "[]int",
+            "key": "x",
+            "children": [
+              {
+                "kind": "scalar",
+                "type": "int",
+                "text": "1",
+                "key": "#0"
+              },
+              {
+                "kind": "scalar",
+                "type": "int",
+                "text": "2",
+                "key": "#1"
+              },
+              {
+                "kind": "scalar",
+                "type": "int",
+                "text": "3",
+                "key": "#2"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "ptr": {
+    "kind": "pointer",
+    "type": "*gno.land/r/demo/values.Item",
+    "children": [
+      {
+        "kind": "struct",
+        "type": "gno.land/r/demo/values.Item",
+        "key": "*",
+        "children": [
+          {
+            "kind": "scalar",
+            "type": "string",
+            "text": "vault",
+            "key": "Name"
+          },
+          {
+            "kind": "scalar",
+            "type": "int",
+            "text": "3",
+            "key": "Count"
+          },
+          {
+            "kind": "slice",
+            "type": "[]string",
+            "key": "Tags",
+            "children": [
+              {
+                "kind": "scalar",
+                "type": "string",
+                "text": "a",
+                "key": "#0"
+              },
+              {
+                "kind": "scalar",
+                "type": "string",
+                "text": "b",
+                "key": "#1"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "x": {
+    "kind": "slice",
+    "type": "[]map[string][]int",
+    "children": [
+      {
+        "kind": "map",
+        "type": "map[string][]int",
+        "key": "#0",
+        "children": [
+          {
+            "kind": "slice",
+            "type": "[]int",
+            "key": "x",
+            "children": [
+              {
+                "kind": "scalar",
+                "type": "int",
+                "text": "1",
+                "key": "#0"
+              },
+              {
+                "kind": "scalar",
+                "type": "int",
+                "text": "2",
+                "key": "#1"
+              },
+              {
+                "kind": "scalar",
+                "type": "int",
+                "text": "3",
+                "key": "#2"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,209 @@
+[
+  {
+    "instruction": 0,
+    "step": {
+      "file": "main.gno",
+      "line": 14,
+      "call": false,
+      "function": "main",
+      "realm": "gno.land/r/demo/bigloop"
+    },
+    "children": [
+      {
+        "instruction": 0,
+        "step": {
+          "file": "main.gno",
+          "line": 14,
+          "call": false,
+          "function": null
+        },
+        "children": []
+      },
+      {
+        "instruction": 0,
+        "step": {
+          "file": "main.gno",
+          "line": 15,
+          "call": false,
+          "function": null
+        },
+        "children": []
+      },
+      {
+        "instruction": 0,
+        "step": {
+          "file": "main.gno",
+          "line": 16,
+          "call": false,
+          "function": null
+        },
+        "children": []
+      },
+      {
+        "instruction": 0,
+        "step": {
+          "file": "main.gno",
+          "line": 16,
+          "call": true,
+          "function": "add",
+          "realm": "gno.land/r/demo/bigloop"
+        },
+        "children": [
+          {
+            "instruction": 0,
+            "step": {
+              "file": "main.gno",
+              "line": 9,
+              "call": false,
+              "function": "add",
+              "realm": "gno.land/r/demo/bigloop"
+            },
+            "children": [
+              {
+                "instruction": 0,
+                "step": {
+                  "file": "main.gno",
+                  "line": 16,
+                  "call": false,
+                  "function": null
+                },
+                "children": []
+              },
+              {
+                "instruction": 0,
+                "step": {
+                  "file": "main.gno",
+                  "line": 9,
+                  "call": false,
+                  "function": null
+                },
+                "children": []
+              },
+              {
+                "instruction": 0,
+                "step": {
+                  "file": "main.gno",
+                  "line": 10,
+                  "call": false,
+                  "function": null
+                },
+                "children": []
+              },
+              {
+                "instruction": 0,
+                "step": {
+                  "file": "main.gno",
+                  "line": 11,
+                  "call": false,
+                  "function": null
+                },
+                "children": []
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "instruction": 0,
+        "step": {
+          "file": "main.gno",
+          "line": 17,
+          "call": false,
+          "function": null
+        },
+        "children": [
+          {
+            "instruction": 0,
+            "step": {
+              "file": "",
+              "line": 0,
+              "call": false,
+              "function": "turn 0 total 0"
+            },
+            "children": []
+          },
+          {
+            "instruction": 0,
+            "step": {
+              "file": "",
+              "line": 0,
+              "call": false,
+              "function": "turn 50 total 1275"
+            },
+            "children": []
+          },
+          {
+            "instruction": 0,
+            "step": {
+              "file": "",
+              "line": 0,
+              "call": false,
+              "function": "turn 100 total 5050"
+            },
+            "children": []
+          },
+          {
+            "instruction": 0,
+            "step": {
+              "file": "",
+              "line": 0,
+              "call": false,
+              "function": "turn 150 total 11325"
+            },
+            "children": []
+          },
+          {
+            "instruction": 0,
+            "step": {
+              "file": "",
+              "line": 0,
+              "call": false,
+              "function": "turn 200 total 20100"
+            },
+            "children": []
+          },
+          {
+            "instruction": 0,
+            "step": {
+              "file": "",
+              "line": 0,
+              "call": false,
+              "function": "turn 250 total 31375"
+            },
+            "children": []
+          }
+        ]
+      },
+      {
+        "instruction": 0,
+        "step": {
+          "file": "main.gno",
+          "line": 18,
+          "call": false,
+          "function": null
+        },
+        "children": []
+      },
+      {
+        "instruction": 0,
+        "step": {
+          "file": "main.gno",
+          "line": 21,
+          "call": false,
+          "function": null
+        },
+        "children": []
+      },
+      {
+        "instruction": 0,
+        "step": {
+          "file": "",
+          "line": 0,
+          "call": false,
+          "function": "final 44850 44850"
+        },
+        "children": []
+      }
+    ]
+  }
+]

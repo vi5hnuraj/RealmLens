@@ -1,0 +1,58 @@
+[
+  {
+    "instruction": 0,
+    "seq": 0,
+    "kind": "enter",
+    "depth": 0,
+    "function": "main",
+    "realm": "gno.land/r/demo/execclean",
+    "file": "main.gno",
+    "line": 18
+  },
+  {
+    "instruction": 0,
+    "seq": 1,
+    "kind": "enter",
+    "depth": 1,
+    "function": "deposit",
+    "realm": "gno.land/r/demo/execclean",
+    "file": "main.gno",
+    "line": 12,
+    "callerFunction": "main",
+    "callerFile": "main.gno",
+    "callerLine": 19
+  },
+  {
+    "instruction": 0,
+    "seq": 2,
+    "kind": "enter",
+    "depth": 2,
+    "function": "bump",
+    "realm": "gno.land/r/demo/execclean",
+    "file": "main.gno",
+    "line": 7,
+    "callerFunction": "deposit",
+    "callerFile": "main.gno",
+    "callerLine": 13
+  },
+  {
+    "instruction": 0,
+    "seq": 3,
+    "kind": "exit",
+    "depth": 2,
+    "function": "bump",
+    "realm": "gno.land/r/demo/execclean",
+    "file": "main.gno",
+    "line": 7
+  },
+  {
+    "instruction": 0,
+    "seq": 4,
+    "kind": "exit",
+    "depth": 1,
+    "function": "deposit",
+    "realm": "gno.land/r/demo/execclean",
+    "file": "main.gno",
+    "line": 12
+  }
+]

@@ -1,0 +1,12 @@
+[
+  {
+    "instruction": 0,
+    "seq": 0,
+    "kind": "enter",
+    "depth": 0,
+    "function": "main",
+    "realm": "gno.land/r/demo/values",
+    "file": "values.gno",
+    "line": 13
+  }
+]

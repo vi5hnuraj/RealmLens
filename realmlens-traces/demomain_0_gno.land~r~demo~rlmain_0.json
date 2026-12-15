@@ -1,0 +1,286 @@
+[
+  {
+    "instruction": 0,
+    "step": {
+      "file": "main.gno",
+      "line": 14,
+      "call": false,
+      "function": "main",
+      "realm": "gno.land/r/demo/rlmain"
+    },
+    "children": [
+      {
+        "instruction": 0,
+        "step": {
+          "file": "main.gno",
+          "line": 15,
+          "call": false,
+          "function": null
+        },
+        "children": []
+      },
+      {
+        "instruction": 0,
+        "step": {
+          "file": "",
+          "line": 15,
+          "call": false,
+          "function": null
+        },
+        "children": []
+      },
+      {
+        "instruction": 0,
+        "step": {
+          "file": "main.gno",
+          "line": 15,
+          "call": true,
+          "function": "depositTwice",
+          "realm": "gno.land/r/demo/rlmain"
+        },
+        "children": [
+          {
+            "instruction": 0,
+            "step": {
+              "file": "main.gno",
+              "line": 8,
+              "call": false,
+              "function": "depositTwice",
+              "realm": "gno.land/r/demo/rlmain"
+            },
+            "children": [
+              {
+                "instruction": 0,
+                "step": {
+                  "file": "main.gno",
+                  "line": 15,
+                  "call": false,
+                  "function": null
+                },
+                "children": []
+              },
+              {
+                "instruction": 0,
+                "step": {
+                  "file": "main.gno",
+                  "line": 9,
+                  "call": false,
+                  "function": null
+                },
+                "children": []
+              },
+              {
+                "instruction": 0,
+                "step": {
+                  "file": "",
+                  "line": 9,
+                  "call": false,
+                  "function": null
+                },
+                "children": []
+              },
+              {
+                "instruction": 0,
+                "step": {
+                  "file": "main.gno",
+                  "line": 9,
+                  "call": true,
+                  "function": "Deposit",
+                  "realm": "gno.land/r/demo/rlbank"
+                },
+                "children": [
+                  {
+                    "instruction": 0,
+                    "step": {
+                      "file": "main.gno",
+                      "line": 8,
+                      "call": false,
+                      "function": "Deposit",
+                      "realm": "gno.land/r/demo/rlbank"
+                    },
+                    "children": [
+                      {
+                        "instruction": 0,
+                        "step": {
+                          "file": "main.gno",
+                          "line": 9,
+                          "call": false,
+                          "function": null
+                        },
+                        "children": []
+                      },
+                      {
+                        "instruction": 0,
+                        "step": {
+                          "file": "main.gno",
+                          "line": 8,
+                          "call": false,
+                          "function": null
+                        },
+                        "children": []
+                      },
+                      {
+                        "instruction": 0,
+                        "step": {
+                          "file": "main.gno",
+                          "line": 10,
+                          "call": false,
+                          "function": null
+                        },
+                        "children": []
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "instruction": 0,
+                "step": {
+                  "file": "main.gno",
+                  "line": 8,
+                  "call": false,
+                  "function": null
+                },
+                "children": []
+              },
+              {
+                "instruction": 0,
+                "step": {
+                  "file": "main.gno",
+                  "line": 10,
+                  "call": false,
+                  "function": null
+                },
+                "children": []
+              },
+              {
+                "instruction": 0,
+                "step": {
+                  "file": "",
+                  "line": 10,
+                  "call": false,
+                  "function": null
+                },
+                "children": []
+              },
+              {
+                "instruction": 0,
+                "step": {
+                  "file": "main.gno",
+                  "line": 10,
+                  "call": true,
+                  "function": "Deposit",
+                  "realm": "gno.land/r/demo/rlbank"
+                },
+                "children": [
+                  {
+                    "instruction": 0,
+                    "step": {
+                      "file": "main.gno",
+                      "line": 8,
+                      "call": false,
+                      "function": "Deposit",
+                      "realm": "gno.land/r/demo/rlbank"
+                    },
+                    "children": [
+                      {
+                        "instruction": 0,
+                        "step": {
+                          "file": "main.gno",
+                          "line": 10,
+                          "call": false,
+                          "function": null
+                        },
+                        "children": []
+                      },
+                      {
+                        "instruction": 0,
+                        "step": {
+                          "file": "main.gno",
+                          "line": 9,
+                          "call": false,
+                          "function": null
+                        },
+                        "children": []
+                      },
+                      {
+                        "instruction": 0,
+                        "step": {
+                          "file": "main.gno",
+                          "line": 8,
+                          "call": false,
+                          "function": null
+                        },
+                        "children": []
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "instruction": 0,
+                "step": {
+                  "file": "main.gno",
+                  "line": 11,
+                  "call": false,
+                  "function": null
+                },
+                "children": []
+              },
+              {
+                "instruction": 0,
+                "step": {
+                  "file": "",
+                  "line": 0,
+                  "call": false,
+                  "function": "bank deposit 5 total 5"
+                },
+                "children": []
+              },
+              {
+                "instruction": 0,
+                "step": {
+                  "file": "",
+                  "line": 0,
+                  "call": false,
+                  "function": "bank deposit 5 total 10"
+                },
+                "children": []
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "instruction": 0,
+        "step": {
+          "file": "main.gno",
+          "line": 14,
+          "call": false,
+          "function": null
+        },
+        "children": []
+      },
+      {
+        "instruction": 0,
+        "step": {
+          "file": "main.gno",
+          "line": 16,
+          "call": false,
+          "function": null
+        },
+        "children": []
+      },
+      {
+        "instruction": 0,
+        "step": {
+          "file": "",
+          "line": 0,
+          "call": false,
+          "function": "main sees total 15"
+        },
+        "children": []
+      }
+    ]
+  }
+]

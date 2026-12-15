@@ -1,0 +1,29 @@
+{
+  "realm": "gno.land/r/demo/bigloop",
+  "before": {
+    "Last": "0",
+    "Total": "0",
+    "add": "\u003cfunc(int) int\u003e",
+    "main": "\u003cfunc()\u003e"
+  },
+  "after": {
+    "Last": "44850",
+    "Total": "44850",
+    "add": "\u003cfunc(int) int\u003e",
+    "main": "\u003cfunc()\u003e"
+  },
+  "changes": [
+    {
+      "name": "Last",
+      "before": "0",
+      "after": "44850",
+      "kind": "changed"
+    },
+    {
+      "name": "Total",
+      "before": "0",
+      "after": "44850",
+      "kind": "changed"
+    }
+  ]
+}

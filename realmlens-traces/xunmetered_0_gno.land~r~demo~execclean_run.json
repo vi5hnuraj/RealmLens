@@ -1,0 +1,13 @@
+{
+  "formatVersion": 1,
+  "traceId": "xunmetered",
+  "package": "gno.land/r/demo/execclean",
+  "instruction": 0,
+  "metered": false,
+  "gasLimit": 0,
+  "gasUsed": 0,
+  "steps": 21,
+  "sections": 1,
+  "engine": "gnolens",
+  "version": "3.0"
+}

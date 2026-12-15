@@ -1,0 +1,179 @@
+{
+  "formatVersion": 2,
+  "runs": {
+    "bigloop": {
+      "traceId": "bigloop",
+      "instruction": 0,
+      "formatVersion": 2,
+      "files": [
+        {
+          "name": "bigloop_0_gno.land~r~demo~bigloop_0.json",
+          "kind": "trace",
+          "sha256": "2dbce1771d28e0d0eddcabba6ad2e39a7994d37e5b7e3d9faf425368b0b28d5b"
+        },
+        {
+          "name": "bigloop_0_gno.land~r~demo~bigloop_ops.json",
+          "kind": "ops",
+          "sha256": "f388940c57f5989708f899eafed6d5d42ecc2b7ca3baa05d8773d6e757c06e72"
+        },
+        {
+          "name": "bigloop_0_gno.land~r~demo~bigloop_diff.json",
+          "kind": "diff",
+          "sha256": "6bb826cf459897a3686f7b92a7b84a92fbfdbe1138db27c6db2738d9213f2173"
+        }
+      ]
+    },
+    "nomops": {
+      "traceId": "nomops",
+      "instruction": 0,
+      "formatVersion": 2,
+      "files": [
+        {
+          "name": "nomops_0_gno.land~r~demo~state_0.json",
+          "kind": "trace",
+          "sha256": "cd8478326653b248058641514bc32e39c08f4837705faec34bd7133ab80b8dcf"
+        },
+        {
+          "name": "nomops_0_gno.land~r~demo~state_diff.json",
+          "kind": "diff",
+          "sha256": "641ba2f9ca6fe568359e4130fd37d272191262540e98ce60a4161821eeb237b7"
+        }
+      ]
+    },
+    "recursion": {
+      "traceId": "recursion",
+      "instruction": 0,
+      "formatVersion": 2,
+      "files": [
+        {
+          "name": "recursion_0_gno.land~r~demo~recursion_0.json",
+          "kind": "trace",
+          "sha256": "739e99307bc87595169a5218f70cf4f7d7e4474f359245386bef7ba8c73e4e35"
+        },
+        {
+          "name": "recursion_0_gno.land~r~demo~recursion_ops.json",
+          "kind": "ops",
+          "sha256": "5db5e90ce6a8b8e32940678c97252a3fc940b4d410ab19c311d5ce8ff957eeac"
+        }
+      ]
+    },
+    "statedemo": {
+      "traceId": "statedemo",
+      "instruction": 0,
+      "formatVersion": 2,
+      "files": [
+        {
+          "name": "statedemo_0_gno.land~r~demo~state_0.json",
+          "kind": "trace",
+          "sha256": "ecb1c1fea9eef0941230e1c3f5fe1e77ab43e6503d14092f2a54ca13555933d9"
+        },
+        {
+          "name": "statedemo_0_gno.land~r~demo~state_ops.json",
+          "kind": "ops",
+          "sha256": "53e14a95fd9c8d49f36b45658880b730d8c4e7cfb49644bd65bdf06bafb932e7"
+        },
+        {
+          "name": "statedemo_0_gno.land~r~demo~state_diff.json",
+          "kind": "diff",
+          "sha256": "641ba2f9ca6fe568359e4130fd37d272191262540e98ce60a4161821eeb237b7"
+        }
+      ]
+    },
+    "xrealm": {
+      "traceId": "xrealm",
+      "instruction": 0,
+      "formatVersion": 2,
+      "files": [
+        {
+          "name": "xrealm_0_gno.land~r~demo~rlmain_0.json",
+          "kind": "trace",
+          "sha256": "21e60b8fb8f94dcc9a51dd476b8d2211745f93cea10aea2fe4b6d41419c62292"
+        },
+        {
+          "name": "xrealm_0_gno.land~r~demo~rlmain_calls.json",
+          "kind": "trace",
+          "sha256": "b8d5d850bd63db3d9642de205882af702fd6d9a78772f1b0c9db5c03dfc0c48e"
+        },
+        {
+          "name": "xrealm_0_gno.land~r~demo~rlmain_ops.json",
+          "kind": "ops",
+          "sha256": "0164842b7d73ccfe6f1b3bdcaf3330dd4537131df534febead35ac046f4f0b46"
+        },
+        {
+          "name": "xrealm_0_gno.land~r~demo~rlmain_run.json",
+          "kind": "trace",
+          "sha256": "610370c721c0d5b0af3040f8beb06626d77e00343f040273ba36952869ca1d1c"
+        },
+        {
+          "name": "xrealm_0_gno.land~r~demo~rlbank_diff.json",
+          "kind": "diff",
+          "sha256": "3baa364648d1a7d8efce271874826f3b87e45fe80c440fe2a4a1d455f326ca3a"
+        }
+      ]
+    },
+    "xunmetered": {
+      "traceId": "xunmetered",
+      "instruction": 0,
+      "formatVersion": 2,
+      "files": [
+        {
+          "name": "xunmetered_0_gno.land~r~demo~execclean_0.json",
+          "kind": "trace",
+          "sha256": "bf61d507e4404234c8fc7ff969094ae74a209ded180372b585f291e49f8f96e3"
+        },
+        {
+          "name": "xunmetered_0_gno.land~r~demo~execclean_calls.json",
+          "kind": "trace",
+          "sha256": "090bd69fa893a21fdf0072c82e521d7788e3a36eef43894b0a6a5b6de089133c"
+        },
+        {
+          "name": "xunmetered_0_gno.land~r~demo~execclean_ops.json",
+          "kind": "ops",
+          "sha256": "7cff037ec9877244bc77accabb77877a999738fdf62b868c281265babe0b6cf5"
+        },
+        {
+          "name": "xunmetered_0_gno.land~r~demo~execclean_run.json",
+          "kind": "trace",
+          "sha256": "875d9595929447e04ec349e1cab3c48d4646a52d4320b51286d6d2dd40ddb448"
+        },
+        {
+          "name": "xunmetered_0_gno.land~r~demo~execclean_diff.json",
+          "kind": "diff",
+          "sha256": "27dfea04e4fc97ea866cad1e30134086d52731f9ab9d8f4088293bbe3b7cc7e6"
+        }
+      ]
+    },
+    "xvalues": {
+      "traceId": "xvalues",
+      "instruction": 0,
+      "formatVersion": 2,
+      "files": [
+        {
+          "name": "xvalues_0_gno.land~r~demo~values_0.json",
+          "kind": "trace",
+          "sha256": "a8764f7ed1373a5d2c4c251a98c65e15b35ef08327ca76fec108ad1a70e076d5"
+        },
+        {
+          "name": "xvalues_0_gno.land~r~demo~values_calls.json",
+          "kind": "trace",
+          "sha256": "e6166a21cd97263e6aac3a9543be111c73c63cba8cf89cf838d1910fa7c37a13"
+        },
+        {
+          "name": "xvalues_0_gno.land~r~demo~values_ops.json",
+          "kind": "ops",
+          "sha256": "38319f3a4866df708ea73d62ed10e9ed09d2ae0fce427f717259d7e8af8bbdd3"
+        },
+        {
+          "name": "xvalues_0_gno.land~r~demo~values_error.json",
+          "kind": "error",
+          "sha256": "3623772cf84c278810b2db2bf400629834d76c1a3312f6c12edc4df34dbada0a"
+        },
+        {
+          "name": "xvalues_0_gno.land~r~demo~values_run.json",
+          "kind": "trace",
+          "sha256": "a245503c326539ae209f3864b8f7fa0cf66a195f604e9ce773c3a52db65803fb"
+        }
+      ]
+    }
+  }
+}

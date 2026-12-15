@@ -4,5 +4,7 @@ out
 *.tsbuildinfo
 .env.local
 .env
-realmlens-traces
+# Demo traces are committed so the deployed site can show the trace pages.
+# New runs still land here; commit only the demo set.
+!realmlens-traces/
 *.log

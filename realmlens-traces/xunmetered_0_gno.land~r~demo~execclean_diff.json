@@ -1,0 +1,23 @@
+{
+  "realm": "gno.land/r/demo/execclean",
+  "before": {
+    "bump": "\u003cfunc(int) int\u003e",
+    "count": "0",
+    "deposit": "\u003cfunc(int) int\u003e",
+    "main": "\u003cfunc()\u003e"
+  },
+  "after": {
+    "bump": "\u003cfunc(int) int\u003e",
+    "count": "4",
+    "deposit": "\u003cfunc(int) int\u003e",
+    "main": "\u003cfunc()\u003e"
+  },
+  "changes": [
+    {
+      "name": "count",
+      "before": "0",
+      "after": "4",
+      "kind": "changed"
+    }
+  ]
+}

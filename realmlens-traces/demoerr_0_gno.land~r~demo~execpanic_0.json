@@ -1,0 +1,340 @@
+[
+  {
+    "instruction": 0,
+    "step": {
+      "file": "main.gno",
+      "line": 20,
+      "call": false,
+      "function": "main",
+      "realm": "gno.land/r/demo/execpanic"
+    },
+    "children": [
+      {
+        "instruction": 0,
+        "step": {
+          "file": "main.gno",
+          "line": 21,
+          "call": false,
+          "function": null
+        },
+        "children": []
+      },
+      {
+        "instruction": 0,
+        "step": {
+          "file": "main.gno",
+          "line": 21,
+          "call": true,
+          "function": "deposit",
+          "realm": "gno.land/r/demo/execpanic"
+        },
+        "children": [
+          {
+            "instruction": 0,
+            "step": {
+              "file": "main.gno",
+              "line": 14,
+              "call": false,
+              "function": "deposit",
+              "realm": "gno.land/r/demo/execpanic"
+            },
+            "children": [
+              {
+                "instruction": 0,
+                "step": {
+                  "file": "main.gno",
+                  "line": 14,
+                  "call": false,
+                  "function": null
+                },
+                "children": []
+              },
+              {
+                "instruction": 0,
+                "step": {
+                  "file": "main.gno",
+                  "line": 15,
+                  "call": false,
+                  "function": null
+                },
+                "children": []
+              },
+              {
+                "instruction": 0,
+                "step": {
+                  "file": "main.gno",
+                  "line": 16,
+                  "call": false,
+                  "function": null
+                },
+                "children": []
+              },
+              {
+                "instruction": 0,
+                "step": {
+                  "file": "main.gno",
+                  "line": 16,
+                  "call": true,
+                  "function": "add",
+                  "realm": "gno.land/r/demo/execpanic"
+                },
+                "children": [
+                  {
+                    "instruction": 0,
+                    "step": {
+                      "file": "main.gno",
+                      "line": 9,
+                      "call": false,
+                      "function": "add",
+                      "realm": "gno.land/r/demo/execpanic"
+                    },
+                    "children": [
+                      {
+                        "instruction": 0,
+                        "step": {
+                          "file": "main.gno",
+                          "line": 16,
+                          "call": false,
+                          "function": null
+                        },
+                        "children": []
+                      },
+                      {
+                        "instruction": 0,
+                        "step": {
+                          "file": "main.gno",
+                          "line": 9,
+                          "call": false,
+                          "function": null
+                        },
+                        "children": []
+                      },
+                      {
+                        "instruction": 0,
+                        "step": {
+                          "file": "main.gno",
+                          "line": 10,
+                          "call": false,
+                          "function": null
+                        },
+                        "children": []
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "instruction": 0,
+                "step": {
+                  "file": "main.gno",
+                  "line": 17,
+                  "call": false,
+                  "function": null
+                },
+                "children": []
+              },
+              {
+                "instruction": 0,
+                "step": {
+                  "file": "",
+                  "line": 0,
+                  "call": false,
+                  "function": "deposit 2"
+                },
+                "children": []
+              },
+              {
+                "instruction": 0,
+                "step": {
+                  "file": "",
+                  "line": 0,
+                  "call": false,
+                  "function": "deposit 3"
+                },
+                "children": []
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "instruction": 0,
+        "step": {
+          "file": "main.gno",
+          "line": 20,
+          "call": false,
+          "function": null
+        },
+        "children": []
+      },
+      {
+        "instruction": 0,
+        "step": {
+          "file": "main.gno",
+          "line": 22,
+          "call": false,
+          "function": null
+        },
+        "children": []
+      },
+      {
+        "instruction": 0,
+        "step": {
+          "file": "main.gno",
+          "line": 22,
+          "call": true,
+          "function": "deposit",
+          "realm": "gno.land/r/demo/execpanic"
+        },
+        "children": [
+          {
+            "instruction": 0,
+            "step": {
+              "file": "main.gno",
+              "line": 14,
+              "call": false,
+              "function": "deposit",
+              "realm": "gno.land/r/demo/execpanic"
+            },
+            "children": [
+              {
+                "instruction": 0,
+                "step": {
+                  "file": "main.gno",
+                  "line": 14,
+                  "call": false,
+                  "function": null
+                },
+                "children": []
+              },
+              {
+                "instruction": 0,
+                "step": {
+                  "file": "main.gno",
+                  "line": 15,
+                  "call": false,
+                  "function": null
+                },
+                "children": []
+              },
+              {
+                "instruction": 0,
+                "step": {
+                  "file": "main.gno",
+                  "line": 16,
+                  "call": false,
+                  "function": null
+                },
+                "children": []
+              },
+              {
+                "instruction": 0,
+                "step": {
+                  "file": "main.gno",
+                  "line": 16,
+                  "call": true,
+                  "function": "add",
+                  "realm": "gno.land/r/demo/execpanic"
+                },
+                "children": [
+                  {
+                    "instruction": 0,
+                    "step": {
+                      "file": "main.gno",
+                      "line": 9,
+                      "call": false,
+                      "function": "add",
+                      "realm": "gno.land/r/demo/execpanic"
+                    },
+                    "children": [
+                      {
+                        "instruction": 0,
+                        "step": {
+                          "file": "main.gno",
+                          "line": 16,
+                          "call": false,
+                          "function": null
+                        },
+                        "children": []
+                      },
+                      {
+                        "instruction": 0,
+                        "step": {
+                          "file": "main.gno",
+                          "line": 9,
+                          "call": false,
+                          "function": null
+                        },
+                        "children": []
+                      },
+                      {
+                        "instruction": 0,
+                        "step": {
+                          "file": "main.gno",
+                          "line": 10,
+                          "call": false,
+                          "function": null
+                        },
+                        "children": []
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "instruction": 0,
+                "step": {
+                  "file": "main.gno",
+                  "line": 17,
+                  "call": false,
+                  "function": null
+                },
+                "children": []
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "instruction": 0,
+        "step": {
+          "file": "main.gno",
+          "line": 23,
+          "call": false,
+          "function": null
+        },
+        "children": []
+      },
+      {
+        "instruction": 0,
+        "step": {
+          "file": "main.gno",
+          "line": 24,
+          "call": false,
+          "function": null
+        },
+        "children": []
+      },
+      {
+        "instruction": 0,
+        "step": {
+          "file": "",
+          "line": 0,
+          "call": false,
+          "function": "running 70"
+        },
+        "children": []
+      }
+    ]
+  },
+  {
+    "instruction": 0,
+    "step": {
+      "file": "",
+      "line": 0,
+      "call": true,
+      "function": "campaign vault is short by 10"
+    },
+    "children": []
+  }
+]

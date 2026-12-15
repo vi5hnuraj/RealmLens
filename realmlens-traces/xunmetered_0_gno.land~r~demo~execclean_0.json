@@ -1,0 +1,202 @@
+[
+  {
+    "instruction": 0,
+    "step": {
+      "file": "main.gno",
+      "line": 18,
+      "call": false,
+      "function": "main",
+      "realm": "gno.land/r/demo/execclean"
+    },
+    "children": [
+      {
+        "instruction": 0,
+        "step": {
+          "file": "main.gno",
+          "line": 18,
+          "call": false,
+          "function": null
+        },
+        "children": []
+      },
+      {
+        "instruction": 0,
+        "step": {
+          "file": "main.gno",
+          "line": 19,
+          "call": false,
+          "function": null
+        },
+        "children": []
+      },
+      {
+        "instruction": 0,
+        "step": {
+          "file": "main.gno",
+          "line": 19,
+          "call": true,
+          "function": "deposit",
+          "realm": "gno.land/r/demo/execclean"
+        },
+        "children": [
+          {
+            "instruction": 0,
+            "step": {
+              "file": "main.gno",
+              "line": 12,
+              "call": false,
+              "function": "deposit",
+              "realm": "gno.land/r/demo/execclean"
+            },
+            "children": [
+              {
+                "instruction": 0,
+                "step": {
+                  "file": "main.gno",
+                  "line": 19,
+                  "call": false,
+                  "function": null
+                },
+                "children": []
+              },
+              {
+                "instruction": 0,
+                "step": {
+                  "file": "main.gno",
+                  "line": 12,
+                  "call": false,
+                  "function": null
+                },
+                "children": []
+              },
+              {
+                "instruction": 0,
+                "step": {
+                  "file": "main.gno",
+                  "line": 13,
+                  "call": false,
+                  "function": null
+                },
+                "children": []
+              },
+              {
+                "instruction": 0,
+                "step": {
+                  "file": "main.gno",
+                  "line": 13,
+                  "call": true,
+                  "function": "bump",
+                  "realm": "gno.land/r/demo/execclean"
+                },
+                "children": [
+                  {
+                    "instruction": 0,
+                    "step": {
+                      "file": "main.gno",
+                      "line": 7,
+                      "call": false,
+                      "function": "bump",
+                      "realm": "gno.land/r/demo/execclean"
+                    },
+                    "children": [
+                      {
+                        "instruction": 0,
+                        "step": {
+                          "file": "main.gno",
+                          "line": 13,
+                          "call": false,
+                          "function": null
+                        },
+                        "children": []
+                      },
+                      {
+                        "instruction": 0,
+                        "step": {
+                          "file": "main.gno",
+                          "line": 7,
+                          "call": false,
+                          "function": null
+                        },
+                        "children": []
+                      },
+                      {
+                        "instruction": 0,
+                        "step": {
+                          "file": "main.gno",
+                          "line": 8,
+                          "call": false,
+                          "function": null
+                        },
+                        "children": []
+                      },
+                      {
+                        "instruction": 0,
+                        "step": {
+                          "file": "main.gno",
+                          "line": 9,
+                          "call": false,
+                          "function": null
+                        },
+                        "children": []
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "instruction": 0,
+                "step": {
+                  "file": "main.gno",
+                  "line": 14,
+                  "call": false,
+                  "function": null
+                },
+                "children": []
+              },
+              {
+                "instruction": 0,
+                "step": {
+                  "file": "main.gno",
+                  "line": 15,
+                  "call": false,
+                  "function": null
+                },
+                "children": []
+              },
+              {
+                "instruction": 0,
+                "step": {
+                  "file": "",
+                  "line": 0,
+                  "call": false,
+                  "function": "deposited 4"
+                },
+                "children": []
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "instruction": 0,
+        "step": {
+          "file": "main.gno",
+          "line": 20,
+          "call": false,
+          "function": null
+        },
+        "children": []
+      },
+      {
+        "instruction": 0,
+        "step": {
+          "file": "",
+          "line": 0,
+          "call": false,
+          "function": "final 4"
+        },
+        "children": []
+      }
+    ]
+  }
+]

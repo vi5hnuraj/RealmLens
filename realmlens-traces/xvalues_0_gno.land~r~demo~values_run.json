@@ -1,0 +1,14 @@
+{
+  "formatVersion": 1,
+  "traceId": "xvalues",
+  "package": "gno.land/r/demo/values",
+  "instruction": 0,
+  "metered": false,
+  "gasLimit": 0,
+  "gasUsed": 0,
+  "steps": 21,
+  "sections": 1,
+  "panic": "values boom",
+  "engine": "gnolens",
+  "version": "3.0"
+}

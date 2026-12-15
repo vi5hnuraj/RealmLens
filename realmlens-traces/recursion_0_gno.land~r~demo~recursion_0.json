@@ -1,0 +1,510 @@
+[
+  {
+    "instruction": 0,
+    "step": {
+      "file": "main.gno",
+      "line": 20,
+      "call": false,
+      "function": "main",
+      "realm": "gno.land/r/demo/recursion"
+    },
+    "children": [
+      {
+        "instruction": 0,
+        "step": {
+          "file": "main.gno",
+          "line": 20,
+          "call": false,
+          "function": null
+        },
+        "children": []
+      },
+      {
+        "instruction": 0,
+        "step": {
+          "file": "main.gno",
+          "line": 21,
+          "call": false,
+          "function": null
+        },
+        "children": []
+      },
+      {
+        "instruction": 0,
+        "step": {
+          "file": "main.gno",
+          "line": 21,
+          "call": true,
+          "function": "factorial",
+          "realm": "gno.land/r/demo/recursion"
+        },
+        "children": [
+          {
+            "instruction": 0,
+            "step": {
+              "file": "main.gno",
+              "line": 6,
+              "call": false,
+              "function": "factorial",
+              "realm": "gno.land/r/demo/recursion"
+            },
+            "children": [
+              {
+                "instruction": 0,
+                "step": {
+                  "file": "main.gno",
+                  "line": 21,
+                  "call": false,
+                  "function": null
+                },
+                "children": []
+              },
+              {
+                "instruction": 0,
+                "step": {
+                  "file": "main.gno",
+                  "line": 7,
+                  "call": false,
+                  "function": null
+                },
+                "children": []
+              },
+              {
+                "instruction": 0,
+                "step": {
+                  "file": "main.gno",
+                  "line": 10,
+                  "call": false,
+                  "function": null
+                },
+                "children": []
+              },
+              {
+                "instruction": 0,
+                "step": {
+                  "file": "main.gno",
+                  "line": 10,
+                  "call": true,
+                  "function": "factorial",
+                  "realm": "gno.land/r/demo/recursion"
+                },
+                "children": [
+                  {
+                    "instruction": 0,
+                    "step": {
+                      "file": "main.gno",
+                      "line": 6,
+                      "call": false,
+                      "function": "factorial",
+                      "realm": "gno.land/r/demo/recursion"
+                    },
+                    "children": [
+                      {
+                        "instruction": 0,
+                        "step": {
+                          "file": "main.gno",
+                          "line": 10,
+                          "call": false,
+                          "function": null
+                        },
+                        "children": []
+                      },
+                      {
+                        "instruction": 0,
+                        "step": {
+                          "file": "main.gno",
+                          "line": 7,
+                          "call": false,
+                          "function": null
+                        },
+                        "children": []
+                      },
+                      {
+                        "instruction": 0,
+                        "step": {
+                          "file": "main.gno",
+                          "line": 10,
+                          "call": true,
+                          "function": "factorial",
+                          "realm": "gno.land/r/demo/recursion"
+                        },
+                        "children": [
+                          {
+                            "instruction": 0,
+                            "step": {
+                              "file": "main.gno",
+                              "line": 6,
+                              "call": false,
+                              "function": "factorial",
+                              "realm": "gno.land/r/demo/recursion"
+                            },
+                            "children": [
+                              {
+                                "instruction": 0,
+                                "step": {
+                                  "file": "main.gno",
+                                  "line": 10,
+                                  "call": false,
+                                  "function": null
+                                },
+                                "children": []
+                              },
+                              {
+                                "instruction": 0,
+                                "step": {
+                                  "file": "main.gno",
+                                  "line": 7,
+                                  "call": false,
+                                  "function": null
+                                },
+                                "children": []
+                              },
+                              {
+                                "instruction": 0,
+                                "step": {
+                                  "file": "main.gno",
+                                  "line": 10,
+                                  "call": true,
+                                  "function": "factorial",
+                                  "realm": "gno.land/r/demo/recursion"
+                                },
+                                "children": [
+                                  {
+                                    "instruction": 0,
+                                    "step": {
+                                      "file": "main.gno",
+                                      "line": 6,
+                                      "call": false,
+                                      "function": "factorial",
+                                      "realm": "gno.land/r/demo/recursion"
+                                    },
+                                    "children": [
+                                      {
+                                        "instruction": 0,
+                                        "step": {
+                                          "file": "main.gno",
+                                          "line": 10,
+                                          "call": false,
+                                          "function": null
+                                        },
+                                        "children": []
+                                      },
+                                      {
+                                        "instruction": 0,
+                                        "step": {
+                                          "file": "main.gno",
+                                          "line": 7,
+                                          "call": false,
+                                          "function": null
+                                        },
+                                        "children": []
+                                      }
+                                    ]
+                                  }
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "instruction": 0,
+        "step": {
+          "file": "main.gno",
+          "line": 22,
+          "call": false,
+          "function": null
+        },
+        "children": []
+      },
+      {
+        "instruction": 0,
+        "step": {
+          "file": "main.gno",
+          "line": 22,
+          "call": true,
+          "function": "fib",
+          "realm": "gno.land/r/demo/recursion"
+        },
+        "children": [
+          {
+            "instruction": 0,
+            "step": {
+              "file": "main.gno",
+              "line": 13,
+              "call": false,
+              "function": "fib",
+              "realm": "gno.land/r/demo/recursion"
+            },
+            "children": [
+              {
+                "instruction": 0,
+                "step": {
+                  "file": "main.gno",
+                  "line": 22,
+                  "call": false,
+                  "function": null
+                },
+                "children": []
+              },
+              {
+                "instruction": 0,
+                "step": {
+                  "file": "main.gno",
+                  "line": 14,
+                  "call": false,
+                  "function": null
+                },
+                "children": []
+              },
+              {
+                "instruction": 0,
+                "step": {
+                  "file": "main.gno",
+                  "line": 17,
+                  "call": false,
+                  "function": null
+                },
+                "children": []
+              },
+              {
+                "instruction": 0,
+                "step": {
+                  "file": "main.gno",
+                  "line": 17,
+                  "call": true,
+                  "function": "fib",
+                  "realm": "gno.land/r/demo/recursion"
+                },
+                "children": [
+                  {
+                    "instruction": 0,
+                    "step": {
+                      "file": "main.gno",
+                      "line": 13,
+                      "call": false,
+                      "function": "fib",
+                      "realm": "gno.land/r/demo/recursion"
+                    },
+                    "children": [
+                      {
+                        "instruction": 0,
+                        "step": {
+                          "file": "main.gno",
+                          "line": 17,
+                          "call": false,
+                          "function": null
+                        },
+                        "children": []
+                      },
+                      {
+                        "instruction": 0,
+                        "step": {
+                          "file": "main.gno",
+                          "line": 14,
+                          "call": false,
+                          "function": null
+                        },
+                        "children": []
+                      },
+                      {
+                        "instruction": 0,
+                        "step": {
+                          "file": "main.gno",
+                          "line": 17,
+                          "call": true,
+                          "function": "fib",
+                          "realm": "gno.land/r/demo/recursion"
+                        },
+                        "children": [
+                          {
+                            "instruction": 0,
+                            "step": {
+                              "file": "main.gno",
+                              "line": 13,
+                              "call": false,
+                              "function": "fib",
+                              "realm": "gno.land/r/demo/recursion"
+                            },
+                            "children": [
+                              {
+                                "instruction": 0,
+                                "step": {
+                                  "file": "main.gno",
+                                  "line": 17,
+                                  "call": false,
+                                  "function": null
+                                },
+                                "children": []
+                              },
+                              {
+                                "instruction": 0,
+                                "step": {
+                                  "file": "main.gno",
+                                  "line": 14,
+                                  "call": false,
+                                  "function": null
+                                },
+                                "children": []
+                              },
+                              {
+                                "instruction": 0,
+                                "step": {
+                                  "file": "main.gno",
+                                  "line": 17,
+                                  "call": true,
+                                  "function": "fib",
+                                  "realm": "gno.land/r/demo/recursion"
+                                },
+                                "children": [
+                                  {
+                                    "instruction": 0,
+                                    "step": {
+                                      "file": "main.gno",
+                                      "line": 13,
+                                      "call": false,
+                                      "function": "fib",
+                                      "realm": "gno.land/r/demo/recursion"
+                                    },
+                                    "children": [
+                                      {
+                                        "instruction": 0,
+                                        "step": {
+                                          "file": "main.gno",
+                                          "line": 17,
+                                          "call": false,
+                                          "function": null
+                                        },
+                                        "children": []
+                                      },
+                                      {
+                                        "instruction": 0,
+                                        "step": {
+                                          "file": "main.gno",
+                                          "line": 14,
+                                          "call": false,
+                                          "function": null
+                                        },
+                                        "children": []
+                                      },
+                                      {
+                                        "instruction": 0,
+                                        "step": {
+                                          "file": "main.gno",
+                                          "line": 17,
+                                          "call": true,
+                                          "function": "fib",
+                                          "realm": "gno.land/r/demo/recursion"
+                                        },
+                                        "children": [
+                                          {
+                                            "instruction": 0,
+                                            "step": {
+                                              "file": "main.gno",
+                                              "line": 13,
+                                              "call": false,
+                                              "function": "fib",
+                                              "realm": "gno.land/r/demo/recursion"
+                                            },
+                                            "children": [
+                                              {
+                                                "instruction": 0,
+                                                "step": {
+                                                  "file": "main.gno",
+                                                  "line": 17,
+                                                  "call": false,
+                                                  "function": null
+                                                },
+                                                "children": []
+                                              },
+                                              {
+                                                "instruction": 0,
+                                                "step": {
+                                                  "file": "main.gno",
+                                                  "line": 14,
+                                                  "call": false,
+                                                  "function": null
+                                                },
+                                                "children": []
+                                              },
+                                              {
+                                                "instruction": 0,
+                                                "step": {
+                                                  "file": "main.gno",
+                                                  "line": 15,
+                                                  "call": false,
+                                                  "function": null
+                                                },
+                                                "children": []
+                                              }
+                                            ]
+                                          }
+                                        ]
+                                      },
+                                      {
+                                        "instruction": 0,
+                                        "step": {
+                                          "file": "main.gno",
+                                          "line": 15,
+                                          "call": false,
+                                          "function": null
+                                        },
+                                        "children": []
+                                      }
+                                    ]
+                                  }
+                                ]
+                              },
+                              {
+                                "instruction": 0,
+                                "step": {
+                                  "file": "main.gno",
+                                  "line": 15,
+                                  "call": false,
+                                  "function": null
+                                },
+                                "children": []
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "instruction": 0,
+        "step": {
+          "file": "",
+          "line": 0,
+          "call": false,
+          "function": "factorial 4 = 24"
+        },
+        "children": []
+      },
+      {
+        "instruction": 0,
+        "step": {
+          "file": "",
+          "line": 0,
+          "call": false,
+          "function": "fib 5 = 5"
+        },
+        "children": []
+      }
+    ]
+  }
+]

@@ -1,0 +1,124 @@
+[
+  {
+    "instruction": 0,
+    "step": {
+      "file": "values.gno",
+      "line": 13,
+      "call": false,
+      "function": "main",
+      "realm": "gno.land/r/demo/values"
+    },
+    "children": [
+      {
+        "instruction": 0,
+        "step": {
+          "file": "values.gno",
+          "line": 13,
+          "call": false,
+          "function": null
+        },
+        "children": []
+      },
+      {
+        "instruction": 0,
+        "step": {
+          "file": "values.gno",
+          "line": 14,
+          "call": false,
+          "function": null
+        },
+        "children": []
+      },
+      {
+        "instruction": 0,
+        "step": {
+          "file": "values.gno",
+          "line": 15,
+          "call": false,
+          "function": null
+        },
+        "children": []
+      },
+      {
+        "instruction": 0,
+        "step": {
+          "file": "values.gno",
+          "line": 16,
+          "call": false,
+          "function": null
+        },
+        "children": []
+      },
+      {
+        "instruction": 0,
+        "step": {
+          "file": "values.gno",
+          "line": 17,
+          "call": false,
+          "function": null
+        },
+        "children": []
+      },
+      {
+        "instruction": 0,
+        "step": {
+          "file": "values.gno",
+          "line": 18,
+          "call": false,
+          "function": null
+        },
+        "children": []
+      },
+      {
+        "instruction": 0,
+        "step": {
+          "file": "values.gno",
+          "line": 20,
+          "call": false,
+          "function": null
+        },
+        "children": []
+      },
+      {
+        "instruction": 0,
+        "step": {
+          "file": "",
+          "line": 20,
+          "call": false,
+          "function": null
+        },
+        "children": []
+      },
+      {
+        "instruction": 0,
+        "step": {
+          "file": "values.gno",
+          "line": 21,
+          "call": false,
+          "function": null
+        },
+        "children": []
+      },
+      {
+        "instruction": 0,
+        "step": {
+          "file": "",
+          "line": 0,
+          "call": false,
+          "function": "sizes 2 2 3 1"
+        },
+        "children": []
+      }
+    ]
+  },
+  {
+    "instruction": 0,
+    "step": {
+      "file": "",
+      "line": 0,
+      "call": true,
+      "function": "values boom"
+    },
+    "children": []
+  }
+]

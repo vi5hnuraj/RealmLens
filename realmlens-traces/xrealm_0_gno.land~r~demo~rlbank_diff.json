@@ -1,0 +1,21 @@
+{
+  "realm": "gno.land/r/demo/rlbank",
+  "before": {
+    "Balance": "\u003cfunc(.uverse.realm) int\u003e",
+    "Deposit": "\u003cfunc(.uverse.realm, int) int\u003e",
+    "Total": "0"
+  },
+  "after": {
+    "Balance": "\u003cfunc(.uverse.realm) int\u003e",
+    "Deposit": "\u003cfunc(.uverse.realm, int) int\u003e",
+    "Total": "10"
+  },
+  "changes": [
+    {
+      "name": "Total",
+      "before": "0",
+      "after": "10",
+      "kind": "changed"
+    }
+  ]
+}

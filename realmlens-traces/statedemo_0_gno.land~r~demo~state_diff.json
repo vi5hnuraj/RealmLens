@@ -1,0 +1,31 @@
+{
+  "realm": "gno.land/r/demo/state",
+  "before": {
+    "Counter": "0",
+    "Total": "0",
+    "bump": "\u003cfunc(int)\u003e",
+    "main": "\u003cfunc()\u003e",
+    "safe": "\u003cfunc() string\u003e"
+  },
+  "after": {
+    "Counter": "3",
+    "Total": "3",
+    "bump": "\u003cfunc(int)\u003e",
+    "main": "\u003cfunc()\u003e",
+    "safe": "\u003cfunc() string\u003e"
+  },
+  "changes": [
+    {
+      "name": "Counter",
+      "before": "0",
+      "after": "3",
+      "kind": "changed"
+    },
+    {
+      "name": "Total",
+      "before": "0",
+      "after": "3",
+      "kind": "changed"
+    }
+  ]
+}

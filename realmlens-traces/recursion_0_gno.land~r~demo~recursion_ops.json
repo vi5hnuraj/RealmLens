@@ -1,0 +1,6419 @@
+[
+  {
+    "instruction": 0,
+    "op": "OpBody",
+    "file": "main.gno",
+    "line": 20,
+    "function": "main",
+    "stack": 1,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpEval",
+    "file": "main.gno",
+    "line": 21,
+    "function": "main",
+    "stack": 1,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpEval",
+    "file": "main.gno",
+    "line": 21,
+    "function": "main",
+    "stack": 1,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpEval",
+    "file": "main.gno",
+    "line": 21,
+    "function": "main",
+    "stack": 1,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpEval",
+    "file": "main.gno",
+    "line": 21,
+    "function": "main",
+    "stack": 1,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpEval",
+    "file": "main.gno",
+    "line": 21,
+    "function": "main",
+    "stack": 2,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpEval",
+    "file": "main.gno",
+    "line": 21,
+    "function": "main",
+    "stack": 2,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpEval",
+    "file": "main.gno",
+    "line": 21,
+    "function": "main",
+    "stack": 3,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpEval",
+    "file": "main.gno",
+    "line": 21,
+    "function": "main",
+    "stack": 3,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpEval",
+    "file": "main.gno",
+    "line": 21,
+    "function": "main",
+    "stack": 3,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpEval",
+    "file": "main.gno",
+    "line": 21,
+    "function": "main",
+    "stack": 3,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpEval",
+    "file": "main.gno",
+    "line": 21,
+    "function": "main",
+    "stack": 4,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpEval",
+    "file": "main.gno",
+    "line": 21,
+    "function": "main",
+    "stack": 4,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpPrecall",
+    "file": "main.gno",
+    "line": 21,
+    "function": "main",
+    "stack": 5,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpPrecall",
+    "file": "main.gno",
+    "line": 21,
+    "function": "main",
+    "stack": 5,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpCall",
+    "file": "main.gno",
+    "line": 21,
+    "function": "factorial",
+    "stack": 5,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpCall",
+    "file": "main.gno",
+    "line": 21,
+    "function": "factorial",
+    "stack": 5,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpBody",
+    "file": "main.gno",
+    "line": 21,
+    "function": "factorial",
+    "stack": 4,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpBody",
+    "file": "main.gno",
+    "line": 21,
+    "function": "factorial",
+    "stack": 4,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpEval",
+    "file": "main.gno",
+    "line": 7,
+    "function": "factorial",
+    "stack": 4,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpEval",
+    "file": "main.gno",
+    "line": 7,
+    "function": "factorial",
+    "stack": 4,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpEval",
+    "file": "main.gno",
+    "line": 7,
+    "function": "factorial",
+    "stack": 4,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpEval",
+    "file": "main.gno",
+    "line": 7,
+    "function": "factorial",
+    "stack": 4,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpEval",
+    "file": "main.gno",
+    "line": 7,
+    "function": "factorial",
+    "stack": 5,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpEval",
+    "file": "main.gno",
+    "line": 7,
+    "function": "factorial",
+    "stack": 5,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpLeq",
+    "file": "main.gno",
+    "line": 7,
+    "function": "factorial",
+    "stack": 6,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpLeq",
+    "file": "main.gno",
+    "line": 7,
+    "function": "factorial",
+    "stack": 6,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpIfCond",
+    "file": "main.gno",
+    "line": 21,
+    "function": "factorial",
+    "stack": 5,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpIfCond",
+    "file": "main.gno",
+    "line": 21,
+    "function": "factorial",
+    "stack": 5,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpPopBlock",
+    "file": "main.gno",
+    "line": 21,
+    "function": "factorial",
+    "stack": 4,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpPopBlock",
+    "file": "main.gno",
+    "line": 21,
+    "function": "factorial",
+    "stack": 4,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpBody",
+    "file": "main.gno",
+    "line": 21,
+    "function": "factorial",
+    "stack": 4,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpBody",
+    "file": "main.gno",
+    "line": 21,
+    "function": "factorial",
+    "stack": 4,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpEval",
+    "file": "main.gno",
+    "line": 10,
+    "function": "factorial",
+    "stack": 4,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpEval",
+    "file": "main.gno",
+    "line": 10,
+    "function": "factorial",
+    "stack": 4,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpEval",
+    "file": "main.gno",
+    "line": 10,
+    "function": "factorial",
+    "stack": 4,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpEval",
+    "file": "main.gno",
+    "line": 10,
+    "function": "factorial",
+    "stack": 4,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpEval",
+    "file": "main.gno",
+    "line": 10,
+    "function": "factorial",
+    "stack": 5,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpEval",
+    "file": "main.gno",
+    "line": 10,
+    "function": "factorial",
+    "stack": 5,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpEval",
+    "file": "main.gno",
+    "line": 10,
+    "function": "factorial",
+    "stack": 5,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpEval",
+    "file": "main.gno",
+    "line": 10,
+    "function": "factorial",
+    "stack": 5,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpEval",
+    "file": "main.gno",
+    "line": 10,
+    "function": "factorial",
+    "stack": 6,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpEval",
+    "file": "main.gno",
+    "line": 10,
+    "function": "factorial",
+    "stack": 6,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpEval",
+    "file": "main.gno",
+    "line": 10,
+    "function": "factorial",
+    "stack": 6,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpEval",
+    "file": "main.gno",
+    "line": 10,
+    "function": "factorial",
+    "stack": 6,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpEval",
+    "file": "main.gno",
+    "line": 10,
+    "function": "factorial",
+    "stack": 7,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpEval",
+    "file": "main.gno",
+    "line": 10,
+    "function": "factorial",
+    "stack": 7,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpSub",
+    "file": "main.gno",
+    "line": 10,
+    "function": "factorial",
+    "stack": 8,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpSub",
+    "file": "main.gno",
+    "line": 10,
+    "function": "factorial",
+    "stack": 8,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpPrecall",
+    "file": "main.gno",
+    "line": 10,
+    "function": "factorial",
+    "stack": 7,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpPrecall",
+    "file": "main.gno",
+    "line": 10,
+    "function": "factorial",
+    "stack": 7,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpCall",
+    "file": "main.gno",
+    "line": 10,
+    "function": "factorial",
+    "stack": 7,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpCall",
+    "file": "main.gno",
+    "line": 10,
+    "function": "factorial",
+    "stack": 7,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpBody",
+    "file": "main.gno",
+    "line": 10,
+    "function": "factorial",
+    "stack": 6,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpBody",
+    "file": "main.gno",
+    "line": 10,
+    "function": "factorial",
+    "stack": 6,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpEval",
+    "file": "main.gno",
+    "line": 7,
+    "function": "factorial",
+    "stack": 6,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpEval",
+    "file": "main.gno",
+    "line": 7,
+    "function": "factorial",
+    "stack": 6,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpEval",
+    "file": "main.gno",
+    "line": 7,
+    "function": "factorial",
+    "stack": 6,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpEval",
+    "file": "main.gno",
+    "line": 7,
+    "function": "factorial",
+    "stack": 6,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpEval",
+    "file": "main.gno",
+    "line": 7,
+    "function": "factorial",
+    "stack": 7,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpEval",
+    "file": "main.gno",
+    "line": 7,
+    "function": "factorial",
+    "stack": 7,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpLeq",
+    "file": "main.gno",
+    "line": 7,
+    "function": "factorial",
+    "stack": 8,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpLeq",
+    "file": "main.gno",
+    "line": 7,
+    "function": "factorial",
+    "stack": 8,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpIfCond",
+    "file": "main.gno",
+    "line": 10,
+    "function": "factorial",
+    "stack": 7,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpIfCond",
+    "file": "main.gno",
+    "line": 10,
+    "function": "factorial",
+    "stack": 7,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpPopBlock",
+    "file": "main.gno",
+    "line": 10,
+    "function": "factorial",
+    "stack": 6,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpPopBlock",
+    "file": "main.gno",
+    "line": 10,
+    "function": "factorial",
+    "stack": 6,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpBody",
+    "file": "main.gno",
+    "line": 10,
+    "function": "factorial",
+    "stack": 6,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpBody",
+    "file": "main.gno",
+    "line": 10,
+    "function": "factorial",
+    "stack": 6,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpEval",
+    "file": "main.gno",
+    "line": 10,
+    "function": "factorial",
+    "stack": 6,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpEval",
+    "file": "main.gno",
+    "line": 10,
+    "function": "factorial",
+    "stack": 6,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpEval",
+    "file": "main.gno",
+    "line": 10,
+    "function": "factorial",
+    "stack": 6,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpEval",
+    "file": "main.gno",
+    "line": 10,
+    "function": "factorial",
+    "stack": 6,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpEval",
+    "file": "main.gno",
+    "line": 10,
+    "function": "factorial",
+    "stack": 7,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpEval",
+    "file": "main.gno",
+    "line": 10,
+    "function": "factorial",
+    "stack": 7,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpEval",
+    "file": "main.gno",
+    "line": 10,
+    "function": "factorial",
+    "stack": 7,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpEval",
+    "file": "main.gno",
+    "line": 10,
+    "function": "factorial",
+    "stack": 7,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpEval",
+    "file": "main.gno",
+    "line": 10,
+    "function": "factorial",
+    "stack": 8,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpEval",
+    "file": "main.gno",
+    "line": 10,
+    "function": "factorial",
+    "stack": 8,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpEval",
+    "file": "main.gno",
+    "line": 10,
+    "function": "factorial",
+    "stack": 8,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpEval",
+    "file": "main.gno",
+    "line": 10,
+    "function": "factorial",
+    "stack": 8,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpEval",
+    "file": "main.gno",
+    "line": 10,
+    "function": "factorial",
+    "stack": 9,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpEval",
+    "file": "main.gno",
+    "line": 10,
+    "function": "factorial",
+    "stack": 9,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpSub",
+    "file": "main.gno",
+    "line": 10,
+    "function": "factorial",
+    "stack": 10,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpSub",
+    "file": "main.gno",
+    "line": 10,
+    "function": "factorial",
+    "stack": 10,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpPrecall",
+    "file": "main.gno",
+    "line": 10,
+    "function": "factorial",
+    "stack": 9,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpPrecall",
+    "file": "main.gno",
+    "line": 10,
+    "function": "factorial",
+    "stack": 9,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpCall",
+    "file": "main.gno",
+    "line": 10,
+    "function": "factorial",
+    "stack": 9,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpCall",
+    "file": "main.gno",
+    "line": 10,
+    "function": "factorial",
+    "stack": 9,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpBody",
+    "file": "main.gno",
+    "line": 10,
+    "function": "factorial",
+    "stack": 8,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpBody",
+    "file": "main.gno",
+    "line": 10,
+    "function": "factorial",
+    "stack": 8,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpEval",
+    "file": "main.gno",
+    "line": 7,
+    "function": "factorial",
+    "stack": 8,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpEval",
+    "file": "main.gno",
+    "line": 7,
+    "function": "factorial",
+    "stack": 8,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpEval",
+    "file": "main.gno",
+    "line": 7,
+    "function": "factorial",
+    "stack": 8,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpEval",
+    "file": "main.gno",
+    "line": 7,
+    "function": "factorial",
+    "stack": 8,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpEval",
+    "file": "main.gno",
+    "line": 7,
+    "function": "factorial",
+    "stack": 9,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpEval",
+    "file": "main.gno",
+    "line": 7,
+    "function": "factorial",
+    "stack": 9,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpLeq",
+    "file": "main.gno",
+    "line": 7,
+    "function": "factorial",
+    "stack": 10,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpLeq",
+    "file": "main.gno",
+    "line": 7,
+    "function": "factorial",
+    "stack": 10,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpIfCond",
+    "file": "main.gno",
+    "line": 10,
+    "function": "factorial",
+    "stack": 9,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpIfCond",
+    "file": "main.gno",
+    "line": 10,
+    "function": "factorial",
+    "stack": 9,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpPopBlock",
+    "file": "main.gno",
+    "line": 10,
+    "function": "factorial",
+    "stack": 8,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpPopBlock",
+    "file": "main.gno",
+    "line": 10,
+    "function": "factorial",
+    "stack": 8,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpBody",
+    "file": "main.gno",
+    "line": 10,
+    "function": "factorial",
+    "stack": 8,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpBody",
+    "file": "main.gno",
+    "line": 10,
+    "function": "factorial",
+    "stack": 8,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpEval",
+    "file": "main.gno",
+    "line": 10,
+    "function": "factorial",
+    "stack": 8,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpEval",
+    "file": "main.gno",
+    "line": 10,
+    "function": "factorial",
+    "stack": 8,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpEval",
+    "file": "main.gno",
+    "line": 10,
+    "function": "factorial",
+    "stack": 8,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpEval",
+    "file": "main.gno",
+    "line": 10,
+    "function": "factorial",
+    "stack": 8,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpEval",
+    "file": "main.gno",
+    "line": 10,
+    "function": "factorial",
+    "stack": 9,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpEval",
+    "file": "main.gno",
+    "line": 10,
+    "function": "factorial",
+    "stack": 9,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpEval",
+    "file": "main.gno",
+    "line": 10,
+    "function": "factorial",
+    "stack": 9,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpEval",
+    "file": "main.gno",
+    "line": 10,
+    "function": "factorial",
+    "stack": 9,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpEval",
+    "file": "main.gno",
+    "line": 10,
+    "function": "factorial",
+    "stack": 10,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpEval",
+    "file": "main.gno",
+    "line": 10,
+    "function": "factorial",
+    "stack": 10,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpEval",
+    "file": "main.gno",
+    "line": 10,
+    "function": "factorial",
+    "stack": 10,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpEval",
+    "file": "main.gno",
+    "line": 10,
+    "function": "factorial",
+    "stack": 10,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpEval",
+    "file": "main.gno",
+    "line": 10,
+    "function": "factorial",
+    "stack": 11,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpEval",
+    "file": "main.gno",
+    "line": 10,
+    "function": "factorial",
+    "stack": 11,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpSub",
+    "file": "main.gno",
+    "line": 10,
+    "function": "factorial",
+    "stack": 12,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpSub",
+    "file": "main.gno",
+    "line": 10,
+    "function": "factorial",
+    "stack": 12,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpPrecall",
+    "file": "main.gno",
+    "line": 10,
+    "function": "factorial",
+    "stack": 11,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpPrecall",
+    "file": "main.gno",
+    "line": 10,
+    "function": "factorial",
+    "stack": 11,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpCall",
+    "file": "main.gno",
+    "line": 10,
+    "function": "factorial",
+    "stack": 11,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpCall",
+    "file": "main.gno",
+    "line": 10,
+    "function": "factorial",
+    "stack": 11,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpBody",
+    "file": "main.gno",
+    "line": 10,
+    "function": "factorial",
+    "stack": 10,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpBody",
+    "file": "main.gno",
+    "line": 10,
+    "function": "factorial",
+    "stack": 10,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpEval",
+    "file": "main.gno",
+    "line": 7,
+    "function": "factorial",
+    "stack": 10,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpEval",
+    "file": "main.gno",
+    "line": 7,
+    "function": "factorial",
+    "stack": 10,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpEval",
+    "file": "main.gno",
+    "line": 7,
+    "function": "factorial",
+    "stack": 10,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpEval",
+    "file": "main.gno",
+    "line": 7,
+    "function": "factorial",
+    "stack": 10,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpEval",
+    "file": "main.gno",
+    "line": 7,
+    "function": "factorial",
+    "stack": 11,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpEval",
+    "file": "main.gno",
+    "line": 7,
+    "function": "factorial",
+    "stack": 11,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpLeq",
+    "file": "main.gno",
+    "line": 7,
+    "function": "factorial",
+    "stack": 12,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpLeq",
+    "file": "main.gno",
+    "line": 7,
+    "function": "factorial",
+    "stack": 12,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpIfCond",
+    "file": "main.gno",
+    "line": 10,
+    "function": "factorial",
+    "stack": 11,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpIfCond",
+    "file": "main.gno",
+    "line": 10,
+    "function": "factorial",
+    "stack": 11,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpBody",
+    "file": "main.gno",
+    "line": 10,
+    "function": "factorial",
+    "stack": 10,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpBody",
+    "file": "main.gno",
+    "line": 10,
+    "function": "factorial",
+    "stack": 10,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpEval",
+    "file": "main.gno",
+    "line": 10,
+    "function": "factorial",
+    "stack": 10,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpEval",
+    "file": "main.gno",
+    "line": 10,
+    "function": "factorial",
+    "stack": 10,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpReturn",
+    "file": "main.gno",
+    "line": 10,
+    "function": "factorial",
+    "stack": 11,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpReturn",
+    "file": "main.gno",
+    "line": 10,
+    "function": "factorial",
+    "stack": 11,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpMul",
+    "file": "main.gno",
+    "line": 10,
+    "function": "factorial",
+    "stack": 10,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpMul",
+    "file": "main.gno",
+    "line": 10,
+    "function": "factorial",
+    "stack": 10,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpReturn",
+    "file": "main.gno",
+    "line": 10,
+    "function": "factorial",
+    "stack": 9,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpReturn",
+    "file": "main.gno",
+    "line": 10,
+    "function": "factorial",
+    "stack": 9,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpMul",
+    "file": "main.gno",
+    "line": 10,
+    "function": "factorial",
+    "stack": 8,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpMul",
+    "file": "main.gno",
+    "line": 10,
+    "function": "factorial",
+    "stack": 8,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpReturn",
+    "file": "main.gno",
+    "line": 10,
+    "function": "factorial",
+    "stack": 7,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpReturn",
+    "file": "main.gno",
+    "line": 10,
+    "function": "factorial",
+    "stack": 7,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpMul",
+    "file": "main.gno",
+    "line": 10,
+    "function": "factorial",
+    "stack": 6,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpMul",
+    "file": "main.gno",
+    "line": 10,
+    "function": "factorial",
+    "stack": 6,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpReturn",
+    "file": "main.gno",
+    "line": 21,
+    "function": "factorial",
+    "stack": 5,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpReturn",
+    "file": "main.gno",
+    "line": 21,
+    "function": "factorial",
+    "stack": 5,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpPrecall",
+    "file": "main.gno",
+    "line": 21,
+    "function": "main",
+    "stack": 4,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpPrecall",
+    "file": "main.gno",
+    "line": 21,
+    "function": "main",
+    "stack": 4,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpCall",
+    "file": "main.gno",
+    "line": 20,
+    "function": "println",
+    "stack": 4,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpCall",
+    "file": "main.gno",
+    "line": 20,
+    "function": "println",
+    "stack": 4,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpPopResults",
+    "file": "main.gno",
+    "line": 20,
+    "function": "main",
+    "stack": 1,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpPopResults",
+    "file": "main.gno",
+    "line": 20,
+    "function": "main",
+    "stack": 1,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpBody",
+    "file": "main.gno",
+    "line": 20,
+    "function": "main",
+    "stack": 1,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpBody",
+    "file": "main.gno",
+    "line": 20,
+    "function": "main",
+    "stack": 1,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpEval",
+    "file": "main.gno",
+    "line": 22,
+    "function": "main",
+    "stack": 1,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpEval",
+    "file": "main.gno",
+    "line": 22,
+    "function": "main",
+    "stack": 1,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpEval",
+    "file": "main.gno",
+    "line": 22,
+    "function": "main",
+    "stack": 1,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpEval",
+    "file": "main.gno",
+    "line": 22,
+    "function": "main",
+    "stack": 1,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpEval",
+    "file": "main.gno",
+    "line": 22,
+    "function": "main",
+    "stack": 2,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpEval",
+    "file": "main.gno",
+    "line": 22,
+    "function": "main",
+    "stack": 2,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpEval",
+    "file": "main.gno",
+    "line": 22,
+    "function": "main",
+    "stack": 3,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpEval",
+    "file": "main.gno",
+    "line": 22,
+    "function": "main",
+    "stack": 3,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpEval",
+    "file": "main.gno",
+    "line": 22,
+    "function": "main",
+    "stack": 3,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpEval",
+    "file": "main.gno",
+    "line": 22,
+    "function": "main",
+    "stack": 3,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpEval",
+    "file": "main.gno",
+    "line": 22,
+    "function": "main",
+    "stack": 4,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpEval",
+    "file": "main.gno",
+    "line": 22,
+    "function": "main",
+    "stack": 4,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpPrecall",
+    "file": "main.gno",
+    "line": 22,
+    "function": "main",
+    "stack": 5,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpPrecall",
+    "file": "main.gno",
+    "line": 22,
+    "function": "main",
+    "stack": 5,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpCall",
+    "file": "main.gno",
+    "line": 22,
+    "function": "fib",
+    "stack": 5,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpCall",
+    "file": "main.gno",
+    "line": 22,
+    "function": "fib",
+    "stack": 5,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpBody",
+    "file": "main.gno",
+    "line": 22,
+    "function": "fib",
+    "stack": 4,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpBody",
+    "file": "main.gno",
+    "line": 22,
+    "function": "fib",
+    "stack": 4,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpEval",
+    "file": "main.gno",
+    "line": 14,
+    "function": "fib",
+    "stack": 4,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpEval",
+    "file": "main.gno",
+    "line": 14,
+    "function": "fib",
+    "stack": 4,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpEval",
+    "file": "main.gno",
+    "line": 14,
+    "function": "fib",
+    "stack": 4,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpEval",
+    "file": "main.gno",
+    "line": 14,
+    "function": "fib",
+    "stack": 4,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpEval",
+    "file": "main.gno",
+    "line": 14,
+    "function": "fib",
+    "stack": 5,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpEval",
+    "file": "main.gno",
+    "line": 14,
+    "function": "fib",
+    "stack": 5,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpLss",
+    "file": "main.gno",
+    "line": 14,
+    "function": "fib",
+    "stack": 6,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpLss",
+    "file": "main.gno",
+    "line": 14,
+    "function": "fib",
+    "stack": 6,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpIfCond",
+    "file": "main.gno",
+    "line": 22,
+    "function": "fib",
+    "stack": 5,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpIfCond",
+    "file": "main.gno",
+    "line": 22,
+    "function": "fib",
+    "stack": 5,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpPopBlock",
+    "file": "main.gno",
+    "line": 22,
+    "function": "fib",
+    "stack": 4,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpPopBlock",
+    "file": "main.gno",
+    "line": 22,
+    "function": "fib",
+    "stack": 4,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpBody",
+    "file": "main.gno",
+    "line": 22,
+    "function": "fib",
+    "stack": 4,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpBody",
+    "file": "main.gno",
+    "line": 22,
+    "function": "fib",
+    "stack": 4,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpEval",
+    "file": "main.gno",
+    "line": 17,
+    "function": "fib",
+    "stack": 4,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpEval",
+    "file": "main.gno",
+    "line": 17,
+    "function": "fib",
+    "stack": 4,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpEval",
+    "file": "main.gno",
+    "line": 17,
+    "function": "fib",
+    "stack": 4,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpEval",
+    "file": "main.gno",
+    "line": 17,
+    "function": "fib",
+    "stack": 4,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpEval",
+    "file": "main.gno",
+    "line": 17,
+    "function": "fib",
+    "stack": 4,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpEval",
+    "file": "main.gno",
+    "line": 17,
+    "function": "fib",
+    "stack": 4,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpEval",
+    "file": "main.gno",
+    "line": 17,
+    "function": "fib",
+    "stack": 5,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpEval",
+    "file": "main.gno",
+    "line": 17,
+    "function": "fib",
+    "stack": 5,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpEval",
+    "file": "main.gno",
+    "line": 17,
+    "function": "fib",
+    "stack": 5,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpEval",
+    "file": "main.gno",
+    "line": 17,
+    "function": "fib",
+    "stack": 5,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpEval",
+    "file": "main.gno",
+    "line": 17,
+    "function": "fib",
+    "stack": 6,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpEval",
+    "file": "main.gno",
+    "line": 17,
+    "function": "fib",
+    "stack": 6,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpSub",
+    "file": "main.gno",
+    "line": 17,
+    "function": "fib",
+    "stack": 7,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpSub",
+    "file": "main.gno",
+    "line": 17,
+    "function": "fib",
+    "stack": 7,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpPrecall",
+    "file": "main.gno",
+    "line": 17,
+    "function": "fib",
+    "stack": 6,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpPrecall",
+    "file": "main.gno",
+    "line": 17,
+    "function": "fib",
+    "stack": 6,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpCall",
+    "file": "main.gno",
+    "line": 17,
+    "function": "fib",
+    "stack": 6,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpCall",
+    "file": "main.gno",
+    "line": 17,
+    "function": "fib",
+    "stack": 6,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpBody",
+    "file": "main.gno",
+    "line": 17,
+    "function": "fib",
+    "stack": 5,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpBody",
+    "file": "main.gno",
+    "line": 17,
+    "function": "fib",
+    "stack": 5,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpEval",
+    "file": "main.gno",
+    "line": 14,
+    "function": "fib",
+    "stack": 5,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpEval",
+    "file": "main.gno",
+    "line": 14,
+    "function": "fib",
+    "stack": 5,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpEval",
+    "file": "main.gno",
+    "line": 14,
+    "function": "fib",
+    "stack": 5,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpEval",
+    "file": "main.gno",
+    "line": 14,
+    "function": "fib",
+    "stack": 5,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpEval",
+    "file": "main.gno",
+    "line": 14,
+    "function": "fib",
+    "stack": 6,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpEval",
+    "file": "main.gno",
+    "line": 14,
+    "function": "fib",
+    "stack": 6,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpLss",
+    "file": "main.gno",
+    "line": 14,
+    "function": "fib",
+    "stack": 7,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpLss",
+    "file": "main.gno",
+    "line": 14,
+    "function": "fib",
+    "stack": 7,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpIfCond",
+    "file": "main.gno",
+    "line": 17,
+    "function": "fib",
+    "stack": 6,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpIfCond",
+    "file": "main.gno",
+    "line": 17,
+    "function": "fib",
+    "stack": 6,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpPopBlock",
+    "file": "main.gno",
+    "line": 17,
+    "function": "fib",
+    "stack": 5,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpPopBlock",
+    "file": "main.gno",
+    "line": 17,
+    "function": "fib",
+    "stack": 5,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpBody",
+    "file": "main.gno",
+    "line": 17,
+    "function": "fib",
+    "stack": 5,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpBody",
+    "file": "main.gno",
+    "line": 17,
+    "function": "fib",
+    "stack": 5,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpEval",
+    "file": "main.gno",
+    "line": 17,
+    "function": "fib",
+    "stack": 5,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpEval",
+    "file": "main.gno",
+    "line": 17,
+    "function": "fib",
+    "stack": 5,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpEval",
+    "file": "main.gno",
+    "line": 17,
+    "function": "fib",
+    "stack": 5,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpEval",
+    "file": "main.gno",
+    "line": 17,
+    "function": "fib",
+    "stack": 5,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpEval",
+    "file": "main.gno",
+    "line": 17,
+    "function": "fib",
+    "stack": 5,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpEval",
+    "file": "main.gno",
+    "line": 17,
+    "function": "fib",
+    "stack": 5,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpEval",
+    "file": "main.gno",
+    "line": 17,
+    "function": "fib",
+    "stack": 6,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpEval",
+    "file": "main.gno",
+    "line": 17,
+    "function": "fib",
+    "stack": 6,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpEval",
+    "file": "main.gno",
+    "line": 17,
+    "function": "fib",
+    "stack": 6,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpEval",
+    "file": "main.gno",
+    "line": 17,
+    "function": "fib",
+    "stack": 6,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpEval",
+    "file": "main.gno",
+    "line": 17,
+    "function": "fib",
+    "stack": 7,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpEval",
+    "file": "main.gno",
+    "line": 17,
+    "function": "fib",
+    "stack": 7,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpSub",
+    "file": "main.gno",
+    "line": 17,
+    "function": "fib",
+    "stack": 8,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpSub",
+    "file": "main.gno",
+    "line": 17,
+    "function": "fib",
+    "stack": 8,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpPrecall",
+    "file": "main.gno",
+    "line": 17,
+    "function": "fib",
+    "stack": 7,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpPrecall",
+    "file": "main.gno",
+    "line": 17,
+    "function": "fib",
+    "stack": 7,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpCall",
+    "file": "main.gno",
+    "line": 17,
+    "function": "fib",
+    "stack": 7,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpCall",
+    "file": "main.gno",
+    "line": 17,
+    "function": "fib",
+    "stack": 7,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpBody",
+    "file": "main.gno",
+    "line": 17,
+    "function": "fib",
+    "stack": 6,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpBody",
+    "file": "main.gno",
+    "line": 17,
+    "function": "fib",
+    "stack": 6,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpEval",
+    "file": "main.gno",
+    "line": 14,
+    "function": "fib",
+    "stack": 6,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpEval",
+    "file": "main.gno",
+    "line": 14,
+    "function": "fib",
+    "stack": 6,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpEval",
+    "file": "main.gno",
+    "line": 14,
+    "function": "fib",
+    "stack": 6,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpEval",
+    "file": "main.gno",
+    "line": 14,
+    "function": "fib",
+    "stack": 6,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpEval",
+    "file": "main.gno",
+    "line": 14,
+    "function": "fib",
+    "stack": 7,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpEval",
+    "file": "main.gno",
+    "line": 14,
+    "function": "fib",
+    "stack": 7,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpLss",
+    "file": "main.gno",
+    "line": 14,
+    "function": "fib",
+    "stack": 8,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpLss",
+    "file": "main.gno",
+    "line": 14,
+    "function": "fib",
+    "stack": 8,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpIfCond",
+    "file": "main.gno",
+    "line": 17,
+    "function": "fib",
+    "stack": 7,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpIfCond",
+    "file": "main.gno",
+    "line": 17,
+    "function": "fib",
+    "stack": 7,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpPopBlock",
+    "file": "main.gno",
+    "line": 17,
+    "function": "fib",
+    "stack": 6,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpPopBlock",
+    "file": "main.gno",
+    "line": 17,
+    "function": "fib",
+    "stack": 6,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpBody",
+    "file": "main.gno",
+    "line": 17,
+    "function": "fib",
+    "stack": 6,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpBody",
+    "file": "main.gno",
+    "line": 17,
+    "function": "fib",
+    "stack": 6,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpEval",
+    "file": "main.gno",
+    "line": 17,
+    "function": "fib",
+    "stack": 6,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpEval",
+    "file": "main.gno",
+    "line": 17,
+    "function": "fib",
+    "stack": 6,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpEval",
+    "file": "main.gno",
+    "line": 17,
+    "function": "fib",
+    "stack": 6,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpEval",
+    "file": "main.gno",
+    "line": 17,
+    "function": "fib",
+    "stack": 6,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpEval",
+    "file": "main.gno",
+    "line": 17,
+    "function": "fib",
+    "stack": 6,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpEval",
+    "file": "main.gno",
+    "line": 17,
+    "function": "fib",
+    "stack": 6,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpEval",
+    "file": "main.gno",
+    "line": 17,
+    "function": "fib",
+    "stack": 7,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpEval",
+    "file": "main.gno",
+    "line": 17,
+    "function": "fib",
+    "stack": 7,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpEval",
+    "file": "main.gno",
+    "line": 17,
+    "function": "fib",
+    "stack": 7,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpEval",
+    "file": "main.gno",
+    "line": 17,
+    "function": "fib",
+    "stack": 7,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpEval",
+    "file": "main.gno",
+    "line": 17,
+    "function": "fib",
+    "stack": 8,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpEval",
+    "file": "main.gno",
+    "line": 17,
+    "function": "fib",
+    "stack": 8,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpSub",
+    "file": "main.gno",
+    "line": 17,
+    "function": "fib",
+    "stack": 9,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpSub",
+    "file": "main.gno",
+    "line": 17,
+    "function": "fib",
+    "stack": 9,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpPrecall",
+    "file": "main.gno",
+    "line": 17,
+    "function": "fib",
+    "stack": 8,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpPrecall",
+    "file": "main.gno",
+    "line": 17,
+    "function": "fib",
+    "stack": 8,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpCall",
+    "file": "main.gno",
+    "line": 17,
+    "function": "fib",
+    "stack": 8,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpCall",
+    "file": "main.gno",
+    "line": 17,
+    "function": "fib",
+    "stack": 8,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpBody",
+    "file": "main.gno",
+    "line": 17,
+    "function": "fib",
+    "stack": 7,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpBody",
+    "file": "main.gno",
+    "line": 17,
+    "function": "fib",
+    "stack": 7,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpEval",
+    "file": "main.gno",
+    "line": 14,
+    "function": "fib",
+    "stack": 7,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpEval",
+    "file": "main.gno",
+    "line": 14,
+    "function": "fib",
+    "stack": 7,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpEval",
+    "file": "main.gno",
+    "line": 14,
+    "function": "fib",
+    "stack": 7,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpEval",
+    "file": "main.gno",
+    "line": 14,
+    "function": "fib",
+    "stack": 7,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpEval",
+    "file": "main.gno",
+    "line": 14,
+    "function": "fib",
+    "stack": 8,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpEval",
+    "file": "main.gno",
+    "line": 14,
+    "function": "fib",
+    "stack": 8,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpLss",
+    "file": "main.gno",
+    "line": 14,
+    "function": "fib",
+    "stack": 9,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpLss",
+    "file": "main.gno",
+    "line": 14,
+    "function": "fib",
+    "stack": 9,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpIfCond",
+    "file": "main.gno",
+    "line": 17,
+    "function": "fib",
+    "stack": 8,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpIfCond",
+    "file": "main.gno",
+    "line": 17,
+    "function": "fib",
+    "stack": 8,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpPopBlock",
+    "file": "main.gno",
+    "line": 17,
+    "function": "fib",
+    "stack": 7,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpPopBlock",
+    "file": "main.gno",
+    "line": 17,
+    "function": "fib",
+    "stack": 7,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpBody",
+    "file": "main.gno",
+    "line": 17,
+    "function": "fib",
+    "stack": 7,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpBody",
+    "file": "main.gno",
+    "line": 17,
+    "function": "fib",
+    "stack": 7,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpEval",
+    "file": "main.gno",
+    "line": 17,
+    "function": "fib",
+    "stack": 7,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpEval",
+    "file": "main.gno",
+    "line": 17,
+    "function": "fib",
+    "stack": 7,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpEval",
+    "file": "main.gno",
+    "line": 17,
+    "function": "fib",
+    "stack": 7,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpEval",
+    "file": "main.gno",
+    "line": 17,
+    "function": "fib",
+    "stack": 7,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpEval",
+    "file": "main.gno",
+    "line": 17,
+    "function": "fib",
+    "stack": 7,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpEval",
+    "file": "main.gno",
+    "line": 17,
+    "function": "fib",
+    "stack": 7,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpEval",
+    "file": "main.gno",
+    "line": 17,
+    "function": "fib",
+    "stack": 8,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpEval",
+    "file": "main.gno",
+    "line": 17,
+    "function": "fib",
+    "stack": 8,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpEval",
+    "file": "main.gno",
+    "line": 17,
+    "function": "fib",
+    "stack": 8,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpEval",
+    "file": "main.gno",
+    "line": 17,
+    "function": "fib",
+    "stack": 8,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpEval",
+    "file": "main.gno",
+    "line": 17,
+    "function": "fib",
+    "stack": 9,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpEval",
+    "file": "main.gno",
+    "line": 17,
+    "function": "fib",
+    "stack": 9,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpSub",
+    "file": "main.gno",
+    "line": 17,
+    "function": "fib",
+    "stack": 10,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpSub",
+    "file": "main.gno",
+    "line": 17,
+    "function": "fib",
+    "stack": 10,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpPrecall",
+    "file": "main.gno",
+    "line": 17,
+    "function": "fib",
+    "stack": 9,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpPrecall",
+    "file": "main.gno",
+    "line": 17,
+    "function": "fib",
+    "stack": 9,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpCall",
+    "file": "main.gno",
+    "line": 17,
+    "function": "fib",
+    "stack": 9,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpCall",
+    "file": "main.gno",
+    "line": 17,
+    "function": "fib",
+    "stack": 9,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpBody",
+    "file": "main.gno",
+    "line": 17,
+    "function": "fib",
+    "stack": 8,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpBody",
+    "file": "main.gno",
+    "line": 17,
+    "function": "fib",
+    "stack": 8,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpEval",
+    "file": "main.gno",
+    "line": 14,
+    "function": "fib",
+    "stack": 8,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpEval",
+    "file": "main.gno",
+    "line": 14,
+    "function": "fib",
+    "stack": 8,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpEval",
+    "file": "main.gno",
+    "line": 14,
+    "function": "fib",
+    "stack": 8,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpEval",
+    "file": "main.gno",
+    "line": 14,
+    "function": "fib",
+    "stack": 8,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpEval",
+    "file": "main.gno",
+    "line": 14,
+    "function": "fib",
+    "stack": 9,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpEval",
+    "file": "main.gno",
+    "line": 14,
+    "function": "fib",
+    "stack": 9,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpLss",
+    "file": "main.gno",
+    "line": 14,
+    "function": "fib",
+    "stack": 10,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpLss",
+    "file": "main.gno",
+    "line": 14,
+    "function": "fib",
+    "stack": 10,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpIfCond",
+    "file": "main.gno",
+    "line": 17,
+    "function": "fib",
+    "stack": 9,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpIfCond",
+    "file": "main.gno",
+    "line": 17,
+    "function": "fib",
+    "stack": 9,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpBody",
+    "file": "main.gno",
+    "line": 17,
+    "function": "fib",
+    "stack": 8,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpBody",
+    "file": "main.gno",
+    "line": 17,
+    "function": "fib",
+    "stack": 8,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpEval",
+    "file": "main.gno",
+    "line": 15,
+    "function": "fib",
+    "stack": 8,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpEval",
+    "file": "main.gno",
+    "line": 15,
+    "function": "fib",
+    "stack": 8,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpReturn",
+    "file": "main.gno",
+    "line": 17,
+    "function": "fib",
+    "stack": 9,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpReturn",
+    "file": "main.gno",
+    "line": 17,
+    "function": "fib",
+    "stack": 9,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpEval",
+    "file": "main.gno",
+    "line": 17,
+    "function": "fib",
+    "stack": 8,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpEval",
+    "file": "main.gno",
+    "line": 17,
+    "function": "fib",
+    "stack": 8,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpEval",
+    "file": "main.gno",
+    "line": 17,
+    "function": "fib",
+    "stack": 8,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpEval",
+    "file": "main.gno",
+    "line": 17,
+    "function": "fib",
+    "stack": 8,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpEval",
+    "file": "main.gno",
+    "line": 17,
+    "function": "fib",
+    "stack": 9,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpEval",
+    "file": "main.gno",
+    "line": 17,
+    "function": "fib",
+    "stack": 9,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpEval",
+    "file": "main.gno",
+    "line": 17,
+    "function": "fib",
+    "stack": 9,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpEval",
+    "file": "main.gno",
+    "line": 17,
+    "function": "fib",
+    "stack": 9,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpEval",
+    "file": "main.gno",
+    "line": 17,
+    "function": "fib",
+    "stack": 10,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpEval",
+    "file": "main.gno",
+    "line": 17,
+    "function": "fib",
+    "stack": 10,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpSub",
+    "file": "main.gno",
+    "line": 17,
+    "function": "fib",
+    "stack": 11,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpSub",
+    "file": "main.gno",
+    "line": 17,
+    "function": "fib",
+    "stack": 11,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpPrecall",
+    "file": "main.gno",
+    "line": 17,
+    "function": "fib",
+    "stack": 10,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpPrecall",
+    "file": "main.gno",
+    "line": 17,
+    "function": "fib",
+    "stack": 10,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpCall",
+    "file": "main.gno",
+    "line": 17,
+    "function": "fib",
+    "stack": 10,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpCall",
+    "file": "main.gno",
+    "line": 17,
+    "function": "fib",
+    "stack": 10,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpBody",
+    "file": "main.gno",
+    "line": 17,
+    "function": "fib",
+    "stack": 9,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpBody",
+    "file": "main.gno",
+    "line": 17,
+    "function": "fib",
+    "stack": 9,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpEval",
+    "file": "main.gno",
+    "line": 14,
+    "function": "fib",
+    "stack": 9,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpEval",
+    "file": "main.gno",
+    "line": 14,
+    "function": "fib",
+    "stack": 9,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpEval",
+    "file": "main.gno",
+    "line": 14,
+    "function": "fib",
+    "stack": 9,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpEval",
+    "file": "main.gno",
+    "line": 14,
+    "function": "fib",
+    "stack": 9,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpEval",
+    "file": "main.gno",
+    "line": 14,
+    "function": "fib",
+    "stack": 10,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpEval",
+    "file": "main.gno",
+    "line": 14,
+    "function": "fib",
+    "stack": 10,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpLss",
+    "file": "main.gno",
+    "line": 14,
+    "function": "fib",
+    "stack": 11,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpLss",
+    "file": "main.gno",
+    "line": 14,
+    "function": "fib",
+    "stack": 11,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpIfCond",
+    "file": "main.gno",
+    "line": 17,
+    "function": "fib",
+    "stack": 10,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpIfCond",
+    "file": "main.gno",
+    "line": 17,
+    "function": "fib",
+    "stack": 10,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpBody",
+    "file": "main.gno",
+    "line": 17,
+    "function": "fib",
+    "stack": 9,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpBody",
+    "file": "main.gno",
+    "line": 17,
+    "function": "fib",
+    "stack": 9,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpEval",
+    "file": "main.gno",
+    "line": 15,
+    "function": "fib",
+    "stack": 9,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpEval",
+    "file": "main.gno",
+    "line": 15,
+    "function": "fib",
+    "stack": 9,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpReturn",
+    "file": "main.gno",
+    "line": 17,
+    "function": "fib",
+    "stack": 10,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpReturn",
+    "file": "main.gno",
+    "line": 17,
+    "function": "fib",
+    "stack": 10,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpAdd",
+    "file": "main.gno",
+    "line": 17,
+    "function": "fib",
+    "stack": 9,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpAdd",
+    "file": "main.gno",
+    "line": 17,
+    "function": "fib",
+    "stack": 9,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpReturn",
+    "file": "main.gno",
+    "line": 17,
+    "function": "fib",
+    "stack": 8,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpReturn",
+    "file": "main.gno",
+    "line": 17,
+    "function": "fib",
+    "stack": 8,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpEval",
+    "file": "main.gno",
+    "line": 17,
+    "function": "fib",
+    "stack": 7,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpEval",
+    "file": "main.gno",
+    "line": 17,
+    "function": "fib",
+    "stack": 7,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpEval",
+    "file": "main.gno",
+    "line": 17,
+    "function": "fib",
+    "stack": 7,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpEval",
+    "file": "main.gno",
+    "line": 17,
+    "function": "fib",
+    "stack": 7,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpEval",
+    "file": "main.gno",
+    "line": 17,
+    "function": "fib",
+    "stack": 8,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpEval",
+    "file": "main.gno",
+    "line": 17,
+    "function": "fib",
+    "stack": 8,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpEval",
+    "file": "main.gno",
+    "line": 17,
+    "function": "fib",
+    "stack": 8,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpEval",
+    "file": "main.gno",
+    "line": 17,
+    "function": "fib",
+    "stack": 8,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpEval",
+    "file": "main.gno",
+    "line": 17,
+    "function": "fib",
+    "stack": 9,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpEval",
+    "file": "main.gno",
+    "line": 17,
+    "function": "fib",
+    "stack": 9,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpSub",
+    "file": "main.gno",
+    "line": 17,
+    "function": "fib",
+    "stack": 10,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpSub",
+    "file": "main.gno",
+    "line": 17,
+    "function": "fib",
+    "stack": 10,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpPrecall",
+    "file": "main.gno",
+    "line": 17,
+    "function": "fib",
+    "stack": 9,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpPrecall",
+    "file": "main.gno",
+    "line": 17,
+    "function": "fib",
+    "stack": 9,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpCall",
+    "file": "main.gno",
+    "line": 17,
+    "function": "fib",
+    "stack": 9,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpCall",
+    "file": "main.gno",
+    "line": 17,
+    "function": "fib",
+    "stack": 9,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpBody",
+    "file": "main.gno",
+    "line": 17,
+    "function": "fib",
+    "stack": 8,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpBody",
+    "file": "main.gno",
+    "line": 17,
+    "function": "fib",
+    "stack": 8,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpEval",
+    "file": "main.gno",
+    "line": 14,
+    "function": "fib",
+    "stack": 8,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpEval",
+    "file": "main.gno",
+    "line": 14,
+    "function": "fib",
+    "stack": 8,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpEval",
+    "file": "main.gno",
+    "line": 14,
+    "function": "fib",
+    "stack": 8,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpEval",
+    "file": "main.gno",
+    "line": 14,
+    "function": "fib",
+    "stack": 8,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpEval",
+    "file": "main.gno",
+    "line": 14,
+    "function": "fib",
+    "stack": 9,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpEval",
+    "file": "main.gno",
+    "line": 14,
+    "function": "fib",
+    "stack": 9,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpLss",
+    "file": "main.gno",
+    "line": 14,
+    "function": "fib",
+    "stack": 10,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpLss",
+    "file": "main.gno",
+    "line": 14,
+    "function": "fib",
+    "stack": 10,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpIfCond",
+    "file": "main.gno",
+    "line": 17,
+    "function": "fib",
+    "stack": 9,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpIfCond",
+    "file": "main.gno",
+    "line": 17,
+    "function": "fib",
+    "stack": 9,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpBody",
+    "file": "main.gno",
+    "line": 17,
+    "function": "fib",
+    "stack": 8,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpBody",
+    "file": "main.gno",
+    "line": 17,
+    "function": "fib",
+    "stack": 8,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpEval",
+    "file": "main.gno",
+    "line": 15,
+    "function": "fib",
+    "stack": 8,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpEval",
+    "file": "main.gno",
+    "line": 15,
+    "function": "fib",
+    "stack": 8,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpReturn",
+    "file": "main.gno",
+    "line": 17,
+    "function": "fib",
+    "stack": 9,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpReturn",
+    "file": "main.gno",
+    "line": 17,
+    "function": "fib",
+    "stack": 9,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpAdd",
+    "file": "main.gno",
+    "line": 17,
+    "function": "fib",
+    "stack": 8,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpAdd",
+    "file": "main.gno",
+    "line": 17,
+    "function": "fib",
+    "stack": 8,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpReturn",
+    "file": "main.gno",
+    "line": 17,
+    "function": "fib",
+    "stack": 7,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpReturn",
+    "file": "main.gno",
+    "line": 17,
+    "function": "fib",
+    "stack": 7,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpEval",
+    "file": "main.gno",
+    "line": 17,
+    "function": "fib",
+    "stack": 6,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpEval",
+    "file": "main.gno",
+    "line": 17,
+    "function": "fib",
+    "stack": 6,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpEval",
+    "file": "main.gno",
+    "line": 17,
+    "function": "fib",
+    "stack": 6,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpEval",
+    "file": "main.gno",
+    "line": 17,
+    "function": "fib",
+    "stack": 6,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpEval",
+    "file": "main.gno",
+    "line": 17,
+    "function": "fib",
+    "stack": 7,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpEval",
+    "file": "main.gno",
+    "line": 17,
+    "function": "fib",
+    "stack": 7,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpEval",
+    "file": "main.gno",
+    "line": 17,
+    "function": "fib",
+    "stack": 7,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpEval",
+    "file": "main.gno",
+    "line": 17,
+    "function": "fib",
+    "stack": 7,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpEval",
+    "file": "main.gno",
+    "line": 17,
+    "function": "fib",
+    "stack": 8,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpEval",
+    "file": "main.gno",
+    "line": 17,
+    "function": "fib",
+    "stack": 8,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpSub",
+    "file": "main.gno",
+    "line": 17,
+    "function": "fib",
+    "stack": 9,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpSub",
+    "file": "main.gno",
+    "line": 17,
+    "function": "fib",
+    "stack": 9,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpPrecall",
+    "file": "main.gno",
+    "line": 17,
+    "function": "fib",
+    "stack": 8,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpPrecall",
+    "file": "main.gno",
+    "line": 17,
+    "function": "fib",
+    "stack": 8,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpCall",
+    "file": "main.gno",
+    "line": 17,
+    "function": "fib",
+    "stack": 8,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpCall",
+    "file": "main.gno",
+    "line": 17,
+    "function": "fib",
+    "stack": 8,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpBody",
+    "file": "main.gno",
+    "line": 17,
+    "function": "fib",
+    "stack": 7,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpBody",
+    "file": "main.gno",
+    "line": 17,
+    "function": "fib",
+    "stack": 7,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpEval",
+    "file": "main.gno",
+    "line": 14,
+    "function": "fib",
+    "stack": 7,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpEval",
+    "file": "main.gno",
+    "line": 14,
+    "function": "fib",
+    "stack": 7,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpEval",
+    "file": "main.gno",
+    "line": 14,
+    "function": "fib",
+    "stack": 7,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpEval",
+    "file": "main.gno",
+    "line": 14,
+    "function": "fib",
+    "stack": 7,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpEval",
+    "file": "main.gno",
+    "line": 14,
+    "function": "fib",
+    "stack": 8,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpEval",
+    "file": "main.gno",
+    "line": 14,
+    "function": "fib",
+    "stack": 8,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpLss",
+    "file": "main.gno",
+    "line": 14,
+    "function": "fib",
+    "stack": 9,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpLss",
+    "file": "main.gno",
+    "line": 14,
+    "function": "fib",
+    "stack": 9,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpIfCond",
+    "file": "main.gno",
+    "line": 17,
+    "function": "fib",
+    "stack": 8,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpIfCond",
+    "file": "main.gno",
+    "line": 17,
+    "function": "fib",
+    "stack": 8,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpPopBlock",
+    "file": "main.gno",
+    "line": 17,
+    "function": "fib",
+    "stack": 7,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpPopBlock",
+    "file": "main.gno",
+    "line": 17,
+    "function": "fib",
+    "stack": 7,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpBody",
+    "file": "main.gno",
+    "line": 17,
+    "function": "fib",
+    "stack": 7,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpBody",
+    "file": "main.gno",
+    "line": 17,
+    "function": "fib",
+    "stack": 7,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpEval",
+    "file": "main.gno",
+    "line": 17,
+    "function": "fib",
+    "stack": 7,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpEval",
+    "file": "main.gno",
+    "line": 17,
+    "function": "fib",
+    "stack": 7,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpEval",
+    "file": "main.gno",
+    "line": 17,
+    "function": "fib",
+    "stack": 7,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpEval",
+    "file": "main.gno",
+    "line": 17,
+    "function": "fib",
+    "stack": 7,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpEval",
+    "file": "main.gno",
+    "line": 17,
+    "function": "fib",
+    "stack": 7,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpEval",
+    "file": "main.gno",
+    "line": 17,
+    "function": "fib",
+    "stack": 7,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpEval",
+    "file": "main.gno",
+    "line": 17,
+    "function": "fib",
+    "stack": 8,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpEval",
+    "file": "main.gno",
+    "line": 17,
+    "function": "fib",
+    "stack": 8,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpEval",
+    "file": "main.gno",
+    "line": 17,
+    "function": "fib",
+    "stack": 8,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpEval",
+    "file": "main.gno",
+    "line": 17,
+    "function": "fib",
+    "stack": 8,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpEval",
+    "file": "main.gno",
+    "line": 17,
+    "function": "fib",
+    "stack": 9,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpEval",
+    "file": "main.gno",
+    "line": 17,
+    "function": "fib",
+    "stack": 9,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpSub",
+    "file": "main.gno",
+    "line": 17,
+    "function": "fib",
+    "stack": 10,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpSub",
+    "file": "main.gno",
+    "line": 17,
+    "function": "fib",
+    "stack": 10,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpPrecall",
+    "file": "main.gno",
+    "line": 17,
+    "function": "fib",
+    "stack": 9,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpPrecall",
+    "file": "main.gno",
+    "line": 17,
+    "function": "fib",
+    "stack": 9,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpCall",
+    "file": "main.gno",
+    "line": 17,
+    "function": "fib",
+    "stack": 9,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpCall",
+    "file": "main.gno",
+    "line": 17,
+    "function": "fib",
+    "stack": 9,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpBody",
+    "file": "main.gno",
+    "line": 17,
+    "function": "fib",
+    "stack": 8,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpBody",
+    "file": "main.gno",
+    "line": 17,
+    "function": "fib",
+    "stack": 8,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpEval",
+    "file": "main.gno",
+    "line": 14,
+    "function": "fib",
+    "stack": 8,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpEval",
+    "file": "main.gno",
+    "line": 14,
+    "function": "fib",
+    "stack": 8,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpEval",
+    "file": "main.gno",
+    "line": 14,
+    "function": "fib",
+    "stack": 8,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpEval",
+    "file": "main.gno",
+    "line": 14,
+    "function": "fib",
+    "stack": 8,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpEval",
+    "file": "main.gno",
+    "line": 14,
+    "function": "fib",
+    "stack": 9,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpEval",
+    "file": "main.gno",
+    "line": 14,
+    "function": "fib",
+    "stack": 9,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpLss",
+    "file": "main.gno",
+    "line": 14,
+    "function": "fib",
+    "stack": 10,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpLss",
+    "file": "main.gno",
+    "line": 14,
+    "function": "fib",
+    "stack": 10,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpIfCond",
+    "file": "main.gno",
+    "line": 17,
+    "function": "fib",
+    "stack": 9,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpIfCond",
+    "file": "main.gno",
+    "line": 17,
+    "function": "fib",
+    "stack": 9,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpBody",
+    "file": "main.gno",
+    "line": 17,
+    "function": "fib",
+    "stack": 8,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpBody",
+    "file": "main.gno",
+    "line": 17,
+    "function": "fib",
+    "stack": 8,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpEval",
+    "file": "main.gno",
+    "line": 15,
+    "function": "fib",
+    "stack": 8,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpEval",
+    "file": "main.gno",
+    "line": 15,
+    "function": "fib",
+    "stack": 8,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpReturn",
+    "file": "main.gno",
+    "line": 17,
+    "function": "fib",
+    "stack": 9,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpReturn",
+    "file": "main.gno",
+    "line": 17,
+    "function": "fib",
+    "stack": 9,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpEval",
+    "file": "main.gno",
+    "line": 17,
+    "function": "fib",
+    "stack": 8,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpEval",
+    "file": "main.gno",
+    "line": 17,
+    "function": "fib",
+    "stack": 8,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpEval",
+    "file": "main.gno",
+    "line": 17,
+    "function": "fib",
+    "stack": 8,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpEval",
+    "file": "main.gno",
+    "line": 17,
+    "function": "fib",
+    "stack": 8,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpEval",
+    "file": "main.gno",
+    "line": 17,
+    "function": "fib",
+    "stack": 9,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpEval",
+    "file": "main.gno",
+    "line": 17,
+    "function": "fib",
+    "stack": 9,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpEval",
+    "file": "main.gno",
+    "line": 17,
+    "function": "fib",
+    "stack": 9,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpEval",
+    "file": "main.gno",
+    "line": 17,
+    "function": "fib",
+    "stack": 9,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpEval",
+    "file": "main.gno",
+    "line": 17,
+    "function": "fib",
+    "stack": 10,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpEval",
+    "file": "main.gno",
+    "line": 17,
+    "function": "fib",
+    "stack": 10,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpSub",
+    "file": "main.gno",
+    "line": 17,
+    "function": "fib",
+    "stack": 11,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpSub",
+    "file": "main.gno",
+    "line": 17,
+    "function": "fib",
+    "stack": 11,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpPrecall",
+    "file": "main.gno",
+    "line": 17,
+    "function": "fib",
+    "stack": 10,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpPrecall",
+    "file": "main.gno",
+    "line": 17,
+    "function": "fib",
+    "stack": 10,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpCall",
+    "file": "main.gno",
+    "line": 17,
+    "function": "fib",
+    "stack": 10,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpCall",
+    "file": "main.gno",
+    "line": 17,
+    "function": "fib",
+    "stack": 10,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpBody",
+    "file": "main.gno",
+    "line": 17,
+    "function": "fib",
+    "stack": 9,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpBody",
+    "file": "main.gno",
+    "line": 17,
+    "function": "fib",
+    "stack": 9,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpEval",
+    "file": "main.gno",
+    "line": 14,
+    "function": "fib",
+    "stack": 9,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpEval",
+    "file": "main.gno",
+    "line": 14,
+    "function": "fib",
+    "stack": 9,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpEval",
+    "file": "main.gno",
+    "line": 14,
+    "function": "fib",
+    "stack": 9,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpEval",
+    "file": "main.gno",
+    "line": 14,
+    "function": "fib",
+    "stack": 9,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpEval",
+    "file": "main.gno",
+    "line": 14,
+    "function": "fib",
+    "stack": 10,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpEval",
+    "file": "main.gno",
+    "line": 14,
+    "function": "fib",
+    "stack": 10,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpLss",
+    "file": "main.gno",
+    "line": 14,
+    "function": "fib",
+    "stack": 11,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpLss",
+    "file": "main.gno",
+    "line": 14,
+    "function": "fib",
+    "stack": 11,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpIfCond",
+    "file": "main.gno",
+    "line": 17,
+    "function": "fib",
+    "stack": 10,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpIfCond",
+    "file": "main.gno",
+    "line": 17,
+    "function": "fib",
+    "stack": 10,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpBody",
+    "file": "main.gno",
+    "line": 17,
+    "function": "fib",
+    "stack": 9,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpBody",
+    "file": "main.gno",
+    "line": 17,
+    "function": "fib",
+    "stack": 9,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpEval",
+    "file": "main.gno",
+    "line": 15,
+    "function": "fib",
+    "stack": 9,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpEval",
+    "file": "main.gno",
+    "line": 15,
+    "function": "fib",
+    "stack": 9,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpReturn",
+    "file": "main.gno",
+    "line": 17,
+    "function": "fib",
+    "stack": 10,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpReturn",
+    "file": "main.gno",
+    "line": 17,
+    "function": "fib",
+    "stack": 10,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpAdd",
+    "file": "main.gno",
+    "line": 17,
+    "function": "fib",
+    "stack": 9,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpAdd",
+    "file": "main.gno",
+    "line": 17,
+    "function": "fib",
+    "stack": 9,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpReturn",
+    "file": "main.gno",
+    "line": 17,
+    "function": "fib",
+    "stack": 8,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpReturn",
+    "file": "main.gno",
+    "line": 17,
+    "function": "fib",
+    "stack": 8,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpAdd",
+    "file": "main.gno",
+    "line": 17,
+    "function": "fib",
+    "stack": 7,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpAdd",
+    "file": "main.gno",
+    "line": 17,
+    "function": "fib",
+    "stack": 7,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpReturn",
+    "file": "main.gno",
+    "line": 17,
+    "function": "fib",
+    "stack": 6,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpReturn",
+    "file": "main.gno",
+    "line": 17,
+    "function": "fib",
+    "stack": 6,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpEval",
+    "file": "main.gno",
+    "line": 17,
+    "function": "fib",
+    "stack": 5,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpEval",
+    "file": "main.gno",
+    "line": 17,
+    "function": "fib",
+    "stack": 5,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpEval",
+    "file": "main.gno",
+    "line": 17,
+    "function": "fib",
+    "stack": 5,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpEval",
+    "file": "main.gno",
+    "line": 17,
+    "function": "fib",
+    "stack": 5,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpEval",
+    "file": "main.gno",
+    "line": 17,
+    "function": "fib",
+    "stack": 6,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpEval",
+    "file": "main.gno",
+    "line": 17,
+    "function": "fib",
+    "stack": 6,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpEval",
+    "file": "main.gno",
+    "line": 17,
+    "function": "fib",
+    "stack": 6,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpEval",
+    "file": "main.gno",
+    "line": 17,
+    "function": "fib",
+    "stack": 6,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpEval",
+    "file": "main.gno",
+    "line": 17,
+    "function": "fib",
+    "stack": 7,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpEval",
+    "file": "main.gno",
+    "line": 17,
+    "function": "fib",
+    "stack": 7,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpSub",
+    "file": "main.gno",
+    "line": 17,
+    "function": "fib",
+    "stack": 8,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpSub",
+    "file": "main.gno",
+    "line": 17,
+    "function": "fib",
+    "stack": 8,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpPrecall",
+    "file": "main.gno",
+    "line": 17,
+    "function": "fib",
+    "stack": 7,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpPrecall",
+    "file": "main.gno",
+    "line": 17,
+    "function": "fib",
+    "stack": 7,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpCall",
+    "file": "main.gno",
+    "line": 17,
+    "function": "fib",
+    "stack": 7,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpCall",
+    "file": "main.gno",
+    "line": 17,
+    "function": "fib",
+    "stack": 7,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpBody",
+    "file": "main.gno",
+    "line": 17,
+    "function": "fib",
+    "stack": 6,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpBody",
+    "file": "main.gno",
+    "line": 17,
+    "function": "fib",
+    "stack": 6,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpEval",
+    "file": "main.gno",
+    "line": 14,
+    "function": "fib",
+    "stack": 6,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpEval",
+    "file": "main.gno",
+    "line": 14,
+    "function": "fib",
+    "stack": 6,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpEval",
+    "file": "main.gno",
+    "line": 14,
+    "function": "fib",
+    "stack": 6,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpEval",
+    "file": "main.gno",
+    "line": 14,
+    "function": "fib",
+    "stack": 6,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpEval",
+    "file": "main.gno",
+    "line": 14,
+    "function": "fib",
+    "stack": 7,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpEval",
+    "file": "main.gno",
+    "line": 14,
+    "function": "fib",
+    "stack": 7,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpLss",
+    "file": "main.gno",
+    "line": 14,
+    "function": "fib",
+    "stack": 8,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpLss",
+    "file": "main.gno",
+    "line": 14,
+    "function": "fib",
+    "stack": 8,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpIfCond",
+    "file": "main.gno",
+    "line": 17,
+    "function": "fib",
+    "stack": 7,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpIfCond",
+    "file": "main.gno",
+    "line": 17,
+    "function": "fib",
+    "stack": 7,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpPopBlock",
+    "file": "main.gno",
+    "line": 17,
+    "function": "fib",
+    "stack": 6,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpPopBlock",
+    "file": "main.gno",
+    "line": 17,
+    "function": "fib",
+    "stack": 6,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpBody",
+    "file": "main.gno",
+    "line": 17,
+    "function": "fib",
+    "stack": 6,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpBody",
+    "file": "main.gno",
+    "line": 17,
+    "function": "fib",
+    "stack": 6,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpEval",
+    "file": "main.gno",
+    "line": 17,
+    "function": "fib",
+    "stack": 6,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpEval",
+    "file": "main.gno",
+    "line": 17,
+    "function": "fib",
+    "stack": 6,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpEval",
+    "file": "main.gno",
+    "line": 17,
+    "function": "fib",
+    "stack": 6,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpEval",
+    "file": "main.gno",
+    "line": 17,
+    "function": "fib",
+    "stack": 6,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpEval",
+    "file": "main.gno",
+    "line": 17,
+    "function": "fib",
+    "stack": 6,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpEval",
+    "file": "main.gno",
+    "line": 17,
+    "function": "fib",
+    "stack": 6,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpEval",
+    "file": "main.gno",
+    "line": 17,
+    "function": "fib",
+    "stack": 7,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpEval",
+    "file": "main.gno",
+    "line": 17,
+    "function": "fib",
+    "stack": 7,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpEval",
+    "file": "main.gno",
+    "line": 17,
+    "function": "fib",
+    "stack": 7,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpEval",
+    "file": "main.gno",
+    "line": 17,
+    "function": "fib",
+    "stack": 7,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpEval",
+    "file": "main.gno",
+    "line": 17,
+    "function": "fib",
+    "stack": 8,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpEval",
+    "file": "main.gno",
+    "line": 17,
+    "function": "fib",
+    "stack": 8,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpSub",
+    "file": "main.gno",
+    "line": 17,
+    "function": "fib",
+    "stack": 9,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpSub",
+    "file": "main.gno",
+    "line": 17,
+    "function": "fib",
+    "stack": 9,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpPrecall",
+    "file": "main.gno",
+    "line": 17,
+    "function": "fib",
+    "stack": 8,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpPrecall",
+    "file": "main.gno",
+    "line": 17,
+    "function": "fib",
+    "stack": 8,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpCall",
+    "file": "main.gno",
+    "line": 17,
+    "function": "fib",
+    "stack": 8,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpCall",
+    "file": "main.gno",
+    "line": 17,
+    "function": "fib",
+    "stack": 8,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpBody",
+    "file": "main.gno",
+    "line": 17,
+    "function": "fib",
+    "stack": 7,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpBody",
+    "file": "main.gno",
+    "line": 17,
+    "function": "fib",
+    "stack": 7,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpEval",
+    "file": "main.gno",
+    "line": 14,
+    "function": "fib",
+    "stack": 7,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpEval",
+    "file": "main.gno",
+    "line": 14,
+    "function": "fib",
+    "stack": 7,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpEval",
+    "file": "main.gno",
+    "line": 14,
+    "function": "fib",
+    "stack": 7,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpEval",
+    "file": "main.gno",
+    "line": 14,
+    "function": "fib",
+    "stack": 7,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpEval",
+    "file": "main.gno",
+    "line": 14,
+    "function": "fib",
+    "stack": 8,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpEval",
+    "file": "main.gno",
+    "line": 14,
+    "function": "fib",
+    "stack": 8,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpLss",
+    "file": "main.gno",
+    "line": 14,
+    "function": "fib",
+    "stack": 9,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpLss",
+    "file": "main.gno",
+    "line": 14,
+    "function": "fib",
+    "stack": 9,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpIfCond",
+    "file": "main.gno",
+    "line": 17,
+    "function": "fib",
+    "stack": 8,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpIfCond",
+    "file": "main.gno",
+    "line": 17,
+    "function": "fib",
+    "stack": 8,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpPopBlock",
+    "file": "main.gno",
+    "line": 17,
+    "function": "fib",
+    "stack": 7,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpPopBlock",
+    "file": "main.gno",
+    "line": 17,
+    "function": "fib",
+    "stack": 7,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpBody",
+    "file": "main.gno",
+    "line": 17,
+    "function": "fib",
+    "stack": 7,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpBody",
+    "file": "main.gno",
+    "line": 17,
+    "function": "fib",
+    "stack": 7,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpEval",
+    "file": "main.gno",
+    "line": 17,
+    "function": "fib",
+    "stack": 7,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpEval",
+    "file": "main.gno",
+    "line": 17,
+    "function": "fib",
+    "stack": 7,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpEval",
+    "file": "main.gno",
+    "line": 17,
+    "function": "fib",
+    "stack": 7,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpEval",
+    "file": "main.gno",
+    "line": 17,
+    "function": "fib",
+    "stack": 7,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpEval",
+    "file": "main.gno",
+    "line": 17,
+    "function": "fib",
+    "stack": 7,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpEval",
+    "file": "main.gno",
+    "line": 17,
+    "function": "fib",
+    "stack": 7,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpEval",
+    "file": "main.gno",
+    "line": 17,
+    "function": "fib",
+    "stack": 8,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpEval",
+    "file": "main.gno",
+    "line": 17,
+    "function": "fib",
+    "stack": 8,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpEval",
+    "file": "main.gno",
+    "line": 17,
+    "function": "fib",
+    "stack": 8,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpEval",
+    "file": "main.gno",
+    "line": 17,
+    "function": "fib",
+    "stack": 8,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpEval",
+    "file": "main.gno",
+    "line": 17,
+    "function": "fib",
+    "stack": 9,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpEval",
+    "file": "main.gno",
+    "line": 17,
+    "function": "fib",
+    "stack": 9,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpSub",
+    "file": "main.gno",
+    "line": 17,
+    "function": "fib",
+    "stack": 10,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpSub",
+    "file": "main.gno",
+    "line": 17,
+    "function": "fib",
+    "stack": 10,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpPrecall",
+    "file": "main.gno",
+    "line": 17,
+    "function": "fib",
+    "stack": 9,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpPrecall",
+    "file": "main.gno",
+    "line": 17,
+    "function": "fib",
+    "stack": 9,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpCall",
+    "file": "main.gno",
+    "line": 17,
+    "function": "fib",
+    "stack": 9,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpCall",
+    "file": "main.gno",
+    "line": 17,
+    "function": "fib",
+    "stack": 9,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpBody",
+    "file": "main.gno",
+    "line": 17,
+    "function": "fib",
+    "stack": 8,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpBody",
+    "file": "main.gno",
+    "line": 17,
+    "function": "fib",
+    "stack": 8,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpEval",
+    "file": "main.gno",
+    "line": 14,
+    "function": "fib",
+    "stack": 8,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpEval",
+    "file": "main.gno",
+    "line": 14,
+    "function": "fib",
+    "stack": 8,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpEval",
+    "file": "main.gno",
+    "line": 14,
+    "function": "fib",
+    "stack": 8,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpEval",
+    "file": "main.gno",
+    "line": 14,
+    "function": "fib",
+    "stack": 8,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpEval",
+    "file": "main.gno",
+    "line": 14,
+    "function": "fib",
+    "stack": 9,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpEval",
+    "file": "main.gno",
+    "line": 14,
+    "function": "fib",
+    "stack": 9,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpLss",
+    "file": "main.gno",
+    "line": 14,
+    "function": "fib",
+    "stack": 10,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpLss",
+    "file": "main.gno",
+    "line": 14,
+    "function": "fib",
+    "stack": 10,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpIfCond",
+    "file": "main.gno",
+    "line": 17,
+    "function": "fib",
+    "stack": 9,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpIfCond",
+    "file": "main.gno",
+    "line": 17,
+    "function": "fib",
+    "stack": 9,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpBody",
+    "file": "main.gno",
+    "line": 17,
+    "function": "fib",
+    "stack": 8,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpBody",
+    "file": "main.gno",
+    "line": 17,
+    "function": "fib",
+    "stack": 8,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpEval",
+    "file": "main.gno",
+    "line": 15,
+    "function": "fib",
+    "stack": 8,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpEval",
+    "file": "main.gno",
+    "line": 15,
+    "function": "fib",
+    "stack": 8,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpReturn",
+    "file": "main.gno",
+    "line": 17,
+    "function": "fib",
+    "stack": 9,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpReturn",
+    "file": "main.gno",
+    "line": 17,
+    "function": "fib",
+    "stack": 9,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpEval",
+    "file": "main.gno",
+    "line": 17,
+    "function": "fib",
+    "stack": 8,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpEval",
+    "file": "main.gno",
+    "line": 17,
+    "function": "fib",
+    "stack": 8,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpEval",
+    "file": "main.gno",
+    "line": 17,
+    "function": "fib",
+    "stack": 8,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpEval",
+    "file": "main.gno",
+    "line": 17,
+    "function": "fib",
+    "stack": 8,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpEval",
+    "file": "main.gno",
+    "line": 17,
+    "function": "fib",
+    "stack": 9,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpEval",
+    "file": "main.gno",
+    "line": 17,
+    "function": "fib",
+    "stack": 9,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpEval",
+    "file": "main.gno",
+    "line": 17,
+    "function": "fib",
+    "stack": 9,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpEval",
+    "file": "main.gno",
+    "line": 17,
+    "function": "fib",
+    "stack": 9,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpEval",
+    "file": "main.gno",
+    "line": 17,
+    "function": "fib",
+    "stack": 10,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpEval",
+    "file": "main.gno",
+    "line": 17,
+    "function": "fib",
+    "stack": 10,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpSub",
+    "file": "main.gno",
+    "line": 17,
+    "function": "fib",
+    "stack": 11,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpSub",
+    "file": "main.gno",
+    "line": 17,
+    "function": "fib",
+    "stack": 11,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpPrecall",
+    "file": "main.gno",
+    "line": 17,
+    "function": "fib",
+    "stack": 10,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpPrecall",
+    "file": "main.gno",
+    "line": 17,
+    "function": "fib",
+    "stack": 10,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpCall",
+    "file": "main.gno",
+    "line": 17,
+    "function": "fib",
+    "stack": 10,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpCall",
+    "file": "main.gno",
+    "line": 17,
+    "function": "fib",
+    "stack": 10,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpBody",
+    "file": "main.gno",
+    "line": 17,
+    "function": "fib",
+    "stack": 9,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpBody",
+    "file": "main.gno",
+    "line": 17,
+    "function": "fib",
+    "stack": 9,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpEval",
+    "file": "main.gno",
+    "line": 14,
+    "function": "fib",
+    "stack": 9,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpEval",
+    "file": "main.gno",
+    "line": 14,
+    "function": "fib",
+    "stack": 9,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpEval",
+    "file": "main.gno",
+    "line": 14,
+    "function": "fib",
+    "stack": 9,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpEval",
+    "file": "main.gno",
+    "line": 14,
+    "function": "fib",
+    "stack": 9,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpEval",
+    "file": "main.gno",
+    "line": 14,
+    "function": "fib",
+    "stack": 10,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpEval",
+    "file": "main.gno",
+    "line": 14,
+    "function": "fib",
+    "stack": 10,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpLss",
+    "file": "main.gno",
+    "line": 14,
+    "function": "fib",
+    "stack": 11,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpLss",
+    "file": "main.gno",
+    "line": 14,
+    "function": "fib",
+    "stack": 11,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpIfCond",
+    "file": "main.gno",
+    "line": 17,
+    "function": "fib",
+    "stack": 10,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpIfCond",
+    "file": "main.gno",
+    "line": 17,
+    "function": "fib",
+    "stack": 10,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpBody",
+    "file": "main.gno",
+    "line": 17,
+    "function": "fib",
+    "stack": 9,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpBody",
+    "file": "main.gno",
+    "line": 17,
+    "function": "fib",
+    "stack": 9,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpEval",
+    "file": "main.gno",
+    "line": 15,
+    "function": "fib",
+    "stack": 9,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpEval",
+    "file": "main.gno",
+    "line": 15,
+    "function": "fib",
+    "stack": 9,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpReturn",
+    "file": "main.gno",
+    "line": 17,
+    "function": "fib",
+    "stack": 10,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpReturn",
+    "file": "main.gno",
+    "line": 17,
+    "function": "fib",
+    "stack": 10,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpAdd",
+    "file": "main.gno",
+    "line": 17,
+    "function": "fib",
+    "stack": 9,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpAdd",
+    "file": "main.gno",
+    "line": 17,
+    "function": "fib",
+    "stack": 9,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpReturn",
+    "file": "main.gno",
+    "line": 17,
+    "function": "fib",
+    "stack": 8,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpReturn",
+    "file": "main.gno",
+    "line": 17,
+    "function": "fib",
+    "stack": 8,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpEval",
+    "file": "main.gno",
+    "line": 17,
+    "function": "fib",
+    "stack": 7,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpEval",
+    "file": "main.gno",
+    "line": 17,
+    "function": "fib",
+    "stack": 7,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpEval",
+    "file": "main.gno",
+    "line": 17,
+    "function": "fib",
+    "stack": 7,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpEval",
+    "file": "main.gno",
+    "line": 17,
+    "function": "fib",
+    "stack": 7,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpEval",
+    "file": "main.gno",
+    "line": 17,
+    "function": "fib",
+    "stack": 8,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpEval",
+    "file": "main.gno",
+    "line": 17,
+    "function": "fib",
+    "stack": 8,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpEval",
+    "file": "main.gno",
+    "line": 17,
+    "function": "fib",
+    "stack": 8,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpEval",
+    "file": "main.gno",
+    "line": 17,
+    "function": "fib",
+    "stack": 8,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpEval",
+    "file": "main.gno",
+    "line": 17,
+    "function": "fib",
+    "stack": 9,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpEval",
+    "file": "main.gno",
+    "line": 17,
+    "function": "fib",
+    "stack": 9,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpSub",
+    "file": "main.gno",
+    "line": 17,
+    "function": "fib",
+    "stack": 10,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpSub",
+    "file": "main.gno",
+    "line": 17,
+    "function": "fib",
+    "stack": 10,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpPrecall",
+    "file": "main.gno",
+    "line": 17,
+    "function": "fib",
+    "stack": 9,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpPrecall",
+    "file": "main.gno",
+    "line": 17,
+    "function": "fib",
+    "stack": 9,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpCall",
+    "file": "main.gno",
+    "line": 17,
+    "function": "fib",
+    "stack": 9,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpCall",
+    "file": "main.gno",
+    "line": 17,
+    "function": "fib",
+    "stack": 9,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpBody",
+    "file": "main.gno",
+    "line": 17,
+    "function": "fib",
+    "stack": 8,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpBody",
+    "file": "main.gno",
+    "line": 17,
+    "function": "fib",
+    "stack": 8,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpEval",
+    "file": "main.gno",
+    "line": 14,
+    "function": "fib",
+    "stack": 8,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpEval",
+    "file": "main.gno",
+    "line": 14,
+    "function": "fib",
+    "stack": 8,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpEval",
+    "file": "main.gno",
+    "line": 14,
+    "function": "fib",
+    "stack": 8,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpEval",
+    "file": "main.gno",
+    "line": 14,
+    "function": "fib",
+    "stack": 8,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpEval",
+    "file": "main.gno",
+    "line": 14,
+    "function": "fib",
+    "stack": 9,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpEval",
+    "file": "main.gno",
+    "line": 14,
+    "function": "fib",
+    "stack": 9,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpLss",
+    "file": "main.gno",
+    "line": 14,
+    "function": "fib",
+    "stack": 10,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpLss",
+    "file": "main.gno",
+    "line": 14,
+    "function": "fib",
+    "stack": 10,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpIfCond",
+    "file": "main.gno",
+    "line": 17,
+    "function": "fib",
+    "stack": 9,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpIfCond",
+    "file": "main.gno",
+    "line": 17,
+    "function": "fib",
+    "stack": 9,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpBody",
+    "file": "main.gno",
+    "line": 17,
+    "function": "fib",
+    "stack": 8,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpBody",
+    "file": "main.gno",
+    "line": 17,
+    "function": "fib",
+    "stack": 8,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpEval",
+    "file": "main.gno",
+    "line": 15,
+    "function": "fib",
+    "stack": 8,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpEval",
+    "file": "main.gno",
+    "line": 15,
+    "function": "fib",
+    "stack": 8,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpReturn",
+    "file": "main.gno",
+    "line": 17,
+    "function": "fib",
+    "stack": 9,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpReturn",
+    "file": "main.gno",
+    "line": 17,
+    "function": "fib",
+    "stack": 9,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpAdd",
+    "file": "main.gno",
+    "line": 17,
+    "function": "fib",
+    "stack": 8,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpAdd",
+    "file": "main.gno",
+    "line": 17,
+    "function": "fib",
+    "stack": 8,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpReturn",
+    "file": "main.gno",
+    "line": 17,
+    "function": "fib",
+    "stack": 7,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpReturn",
+    "file": "main.gno",
+    "line": 17,
+    "function": "fib",
+    "stack": 7,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpAdd",
+    "file": "main.gno",
+    "line": 17,
+    "function": "fib",
+    "stack": 6,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpAdd",
+    "file": "main.gno",
+    "line": 17,
+    "function": "fib",
+    "stack": 6,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpReturn",
+    "file": "main.gno",
+    "line": 22,
+    "function": "fib",
+    "stack": 5,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpReturn",
+    "file": "main.gno",
+    "line": 22,
+    "function": "fib",
+    "stack": 5,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpPrecall",
+    "file": "main.gno",
+    "line": 22,
+    "function": "main",
+    "stack": 4,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpPrecall",
+    "file": "main.gno",
+    "line": 22,
+    "function": "main",
+    "stack": 4,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpCall",
+    "file": "main.gno",
+    "line": 20,
+    "function": "println",
+    "stack": 4,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpCall",
+    "file": "main.gno",
+    "line": 20,
+    "function": "println",
+    "stack": 4,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpPopResults",
+    "file": "main.gno",
+    "line": 20,
+    "function": "main",
+    "stack": 1,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpPopResults",
+    "file": "main.gno",
+    "line": 20,
+    "function": "main",
+    "stack": 1,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpBody",
+    "file": "main.gno",
+    "line": 20,
+    "function": "main",
+    "stack": 1,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpBody",
+    "file": "main.gno",
+    "line": 20,
+    "function": "main",
+    "stack": 1,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpExec",
+    "file": "main.gno",
+    "line": 20,
+    "function": "main",
+    "stack": 1,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpExec",
+    "file": "main.gno",
+    "line": 20,
+    "function": "main",
+    "stack": 1,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpReturnFromBlock",
+    "file": "main.gno",
+    "line": 20,
+    "function": "main",
+    "stack": 1,
+    "gas": 0
+  },
+  {
+    "instruction": 0,
+    "op": "OpReturnFromBlock",
+    "file": "main.gno",
+    "line": 20,
+    "function": "main",
+    "stack": 1,
+    "gas": 0
+  }
+]
