@@ -45,10 +45,12 @@ async function runEngine(dir: string, a: string, b: string): Promise<string> {
     } catch (fallbackError) {
       if ((fallbackError as NodeJS.ErrnoException).code !== 'ENOENT') throw fallbackError
       // A hosted build has no Go toolchain. Say what is missing instead of
-      // returning a spawn error.
-      throw new Error(
+      // returning a spawn error, and keep the missing-engine status.
+      const missing = new Error(
         'Comparison runs the local Go engine (gnolens diff). This hosted build has no Go toolchain, so run the app from the repository to compare two runs.',
-      )
+      ) as NodeJS.ErrnoException
+      missing.code = 'ENOENT'
+      throw missing
     }
   }
 }
@@ -111,9 +113,12 @@ export async function GET(request: Request) {
   } catch (error) {
     const err = error as NodeJS.ErrnoException & { stderr?: string; killed?: boolean }
     if (err.code === 'ENOENT') {
+      const hosted = err.message?.startsWith('Comparison runs the local Go engine')
       return NextResponse.json(
         {
-          error: 'The comparison engine is not installed. Set GNOLENS_BIN or put gnolens on PATH.',
+          error: hosted
+            ? err.message
+            : 'The comparison engine is not installed. Set GNOLENS_BIN or put gnolens on PATH.',
           code: 'engine-missing',
         },
         { status: 503 },
