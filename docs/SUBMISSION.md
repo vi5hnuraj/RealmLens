@@ -1,6 +1,6 @@
 # Hackathon submission checklist
 
-Deadline: **2026-12-18 01:00 UTC**. A mainnet deployment is required.
+Deadline: **2026-12-18 01:00 UTC**. Mainnet deployment is done and live.
 
 RealmLens is an original Gno.land transaction debugger and execution
 inspector. Every source file in this repository was written for this project.
@@ -19,8 +19,8 @@ It uses one MIT license (`LICENSE`) and carries no third-party notices.
 | Demo video | **Done, narrated** | YouTube: <https://youtu.be/r_mnQVI9FHc>; local copy `docs/demo-video.mp4`, 1:50, 1080p, subtitles in `docs/demo-video.srt` |
 | Clean install | Verified | fresh copy, `npm ci`, `npm run build`, Go build, server on 127.0.0.1:3122 |
 | Testnet deployment | **Live** | `gno.land/r/g18es7vkw75yg7ykyfvfk7junjl8d7rzs9wp49wn/realmlens`, `Count()` = 1 |
-| Mainnet deployment | **Not done, blocking** | needs mainnet GNOT and the same key; steps in `docs/MAINNET-DEPLOY.md` |
-| Tests | Pass | 113 frontend, 30 Go, 6 Gno, lint and build clean |
+| Mainnet deployment | **Live** | `gno.land/r/g18es7vkw75yg7ykyfvfk7junjl8d7rzs9wp49wn/realmlens`, GPAS `pass`, `Count()` = 1, report tx `1YSxmUamSYf+n4XD5pg7R7pXYP7KWbnrrMtsiWKjFdU=` |
+| Tests | Pass | Vitest 120 pass + 8 skipped, 48 Go, 9 Gno (2026-12-16); lint and build clean |
 
 
 The project name "RealmLens" does not use the "Gno" prefix.
@@ -37,6 +37,17 @@ The project name "RealmLens" does not use the "Gno" prefix.
 - Publish tx: `5Plz5xskRwu9DZM7aktmIn9lbxibVTQO4dDwifgCFLY=` (height 1852675, gas 2,290,835, +1,209 bytes)
 - `vm/qrender`: registry page, "* Reports: **1** / 200", entry for `gno.land/r/demo/counter`
 
+### Mainnet (measured 2026-12-16)
+
+- Path: `gno.land/r/g18es7vkw75yg7ykyfvfk7junjl8d7rzs9wp49wn/realmlens`
+- Deploy tx: `mxmNJnd4ePbP6Pc0RjECMEyGi7xUsoZAIpx3lCQ3OSs=` (height 2326570, gas 14,223,174)
+- GPAS: `pass`, enabled at 2026-12-16T14:23:10Z
+- Report tx: `1YSxmUamSYf+n4XD5pg7R7pXYP7KWbnrrMtsiWKjFdU=` (height 2329913, gas 2,446,848, +1,462 bytes)
+- `vm/qeval` `Count()`: `(1 int)`
+- gnoweb page returns 200 and shows "Reports: 1 / 200" with the report
+- Report: realm path `gno.land/r/g18es7vkw75yg7ykyfvfk7junjl8d7rzs9wp49wn/realmlens`, function `Publish`, gas 100, storage 10, error `none`, note `mainnet verification report`
+- Mainnet path is permanent. Do not redeploy.
+
 Onyx runs `code_submission_policy = "inert"`. The chain stores a new package
 parked, and an approver (`pkg_approvers`, usually the gpao oracle) must send
 `MsgEnablePackage`. Until that happens, `vm/qrender` answers "package not found"
@@ -49,7 +60,7 @@ wait. Plan for a delay between deploy and first call.
 Do not redeploy over the path while a package is parked. A redeploy replaces
 the submission and restarts the wait.
 
-## 1c. GPAS and GNOT schedule (checked 2026-12-14 10:45 UTC)
+## 1c. GPAS and GNOT schedule (checked 2026-12-14; completed 2026-12-16)
 
 - GPAS result: `{"status":"pass","line":"passed","at":"2026-12-13T19:13:36Z","first_seen":"2026-12-13T19:05:05Z"}`
   (lookup: `https://gpas.onyx.testnets.gno.land/api/packages?path=<realm path>`)
@@ -58,6 +69,8 @@ the submission and restarts the wait.
   screening by 2026-12-16 01:00 UTC. This build passed GPAS on 2026-12-13 19:13 UTC.
 - After GNOT arrives: deploy mainnet with the same key, then add to the DoraHacks build
   Details: "Mainnet deployment link: <gnoweb URL>" and "Mainnet realm or package path: gno.land/r/<addr>/realmlens".
+- Done 2026-12-16: 50 GNOT received on mainnet, realm deployed, GPAS `pass`, live at 14:23:10 UTC,
+  one report published. The two mainnet lines are at the top of the DoraHacks Details.
 
 ## 2. Deploy runbook
 
@@ -119,7 +132,7 @@ gnokey query vm/qpkg_json -remote https://rpc.gno.land:443 \
 ## 3. Details text for DoraHacks
 
 Put these two lines at the top of **My BUIDLs → Gnome Tavern build → Edit →
-Details**, after the deployment succeeds:
+Details** (done and saved on DoraHacks):
 
 ```
 Mainnet deployment link: https://gno.land/r/<your-g1-address>/realmlens
