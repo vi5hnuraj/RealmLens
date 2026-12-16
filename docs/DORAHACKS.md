@@ -1,7 +1,7 @@
 # DoraHacks build text — Gnome Tavern Hackathon
 
-Copy each block into the matching field. Fill the two `<...>` mainnet lines
-after the mainnet deploy.
+Copy each block into the matching field. The mainnet lines are filled and live
+on DoraHacks.
 
 Repo: https://github.com/vi5hnuraj/RealmLens
 Video: https://youtu.be/r_mnQVI9FHc
@@ -28,11 +28,12 @@ registry realm.
 # RealmLens — see how a Gno transaction really runs
 
 **Gno.land transaction debugger and execution inspector.** One MIT license.
-Original code. Live on Onyx testnet.
+Original code. Live on Onyx testnet and mainnet.
 
 - Repo: https://github.com/vi5hnuraj/RealmLens
 - Video (1:50, narrated): https://youtu.be/r_mnQVI9FHc
 - Testnet realm: https://onyx.testnets.gno.land/r/g18es7vkw75yg7ykyfvfk7junjl8d7rzs9wp49wn/realmlens
+- Mainnet realm: https://gno.land/r/g18es7vkw75yg7ykyfvfk7junjl8d7rzs9wp49wn/realmlens
 
 ## The problem
 
@@ -217,9 +218,9 @@ Open `/trace/demomain`. Then open `/compare` and put two ids side by side.
 
 | Check | Result |
 | --- | --- |
-| Frontend tests | 113 pass, 8 skipped |
-| Go tests | `go test ./...` pass in `trace` and `vm` |
-| Realm tests | `gno test .` pass |
+| Frontend tests (2026-12-16) | 120 pass, 8 skipped |
+| Go tests (2026-12-16) | 48 pass |
+| Realm tests (2026-12-16) | 9 pass |
 | Types, lint, format | `tsc`, ESLint, `gofmt`, `go vet` clean |
 | Build | `npm run build` pass |
 | Live checks | pages and API tested against `rpc.gno.land` |
@@ -233,8 +234,8 @@ Open `/trace/demomain`. Then open `/compare` and put two ids side by side.
 | Genuine Gno component | registry realm, live on Onyx testnet |
 | README with usage | `README.md`, `docs/` |
 | Testnet deployment | live, `Count()` = 1 |
-| Mainnet deployment | `<mainnet gnoweb link>` |
-| Mainnet package path | `gno.land/r/<your-g1-address>/realmlens` |
+| Mainnet deployment | https://gno.land/r/g18es7vkw75yg7ykyfvfk7junjl8d7rzs9wp49wn/realmlens (live, GPAS pass) |
+| Mainnet package path | `gno.land/r/g18es7vkw75yg7ykyfvfk7junjl8d7rzs9wp49wn/realmlens` |
 | Name without "Gno" prefix | RealmLens |
 | License | MIT |
 

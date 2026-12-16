@@ -1,18 +1,25 @@
 # Mainnet deployment
 
-RealmLens is live on Onyx testnet. The hackathon rules also require a mainnet
-deployment before the deadline. This page gives the exact steps. The author
-must run them: the key and the GNOT belong to the deployer.
+RealmLens is live on Onyx testnet and on Gno.land mainnet.
 
-## What is already done
+## Deployed
 
 | Item | Value |
 | --- | --- |
+| Deployer address | `g18es7vkw75yg7ykyfvfk7junjl8d7rzs9wp49wn` |
 | Testnet realm | `gno.land/r/g18es7vkw75yg7ykyfvfk7junjl8d7rzs9wp49wn/realmlens` |
-| Testnet status | live, `Count()` returns 1 |
-| Mainnet realm | not deployed yet |
+| Testnet URL | https://onyx.testnets.gno.land/r/g18es7vkw75yg7ykyfvfk7junjl8d7rzs9wp49wn/realmlens |
+| Testnet status | live, `Count()` returns 1, GPAS `pass` |
+| Mainnet realm | `gno.land/r/g18es7vkw75yg7ykyfvfk7junjl8d7rzs9wp49wn/realmlens` |
+| Mainnet URL | https://gno.land/r/g18es7vkw75yg7ykyfvfk7junjl8d7rzs9wp49wn/realmlens |
+| Mainnet tx hash | `mxmNJnd4ePbP6Pc0RjECMEyGi7xUsoZAIpx3lCQ3OSs=` |
+| Mainnet height | 2326570 |
+| Mainnet GPAS | `pass`, enabled at 2026-12-16T14:23:10Z |
+| Mainnet status | live, realm page loads, no report yet |
 
-## Steps
+The mainnet path is permanent. Do not redeploy.
+
+## Original steps (for reference)
 
 1. Check that the deployer key holds mainnet GNOT:
 
@@ -34,8 +41,15 @@ must run them: the key and the GNOT belong to the deployer.
    It does not send anything until you confirm the prompt.
 
 3. Wait for the realm to become live. Mainnet uses the inert code-submission
-   policy, so a new package can stay parked until an approver enables it. The
-   script polls the status and prints `live` or `parked`.
+   policy, so a new package is parked for about one hour until it is enabled.
+   Check the status with GPAS:
+
+   ```bash
+   curl 'https://gpas.gno.land/api/packages?path=gno.land/r/g18es7vkw75yg7ykyfvfk7junjl8d7rzs9wp49wn/realmlens'
+   ```
+
+   A `pass` status means the package is approved. The realm page loads after
+   `enable_at`.
 
 4. Restore the repository module path after deployment, because `gnomod.toml`
    is tracked:
@@ -57,4 +71,4 @@ must run them: the key and the GNOT belong to the deployer.
 ## Cost
 
 Deployment pays gas plus a storage deposit. The exact amount is set by the
-chain. Do not deploy with a key that cannot cover both.
+chain. The mainnet deploy used 14,223,174 gas of the 20,000,000 limit.
