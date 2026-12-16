@@ -8,8 +8,11 @@ the balance change per address, and the realm state behind it. Run a realm
 locally and see the real VM call tree, line by line, with the values that each
 frame produced.
 
-Live on Onyx testnet:
+Live on Gno.land testnet:
 [`gno.land/r/g18es7vkw75yg7ykyfvfk7junjl8d7rzs9wp49wn/realmlens`](https://onyx.testnets.gno.land/r/g18es7vkw75yg7ykyfvfk7junjl8d7rzs9wp49wn/realmlens)
+
+Live web app: [realmlens.vercel.app](https://realmlens.vercel.app) ·
+Mainnet realm: [`gno.land/r/g18es7vkw75yg7ykyfvfk7junjl8d7rzs9wp49wn/realmlens`](https://gno.land/r/g18es7vkw75yg7ykyfvfk7junjl8d7rzs9wp49wn/realmlens)
 
 ![Transaction view](docs/images/transaction-page.png)
 ![Execution trace](docs/images/trace-page.png)
@@ -91,9 +94,16 @@ The tracer records:
 - Realm named values, render output, and a realm page at `/realm/<path>`.
 - Local VM traces: nested calls, recursion, cross-realm calls, logs, recovered
   panic, runtime error, and a state dump for failing runs.
+- Call record: every function entry and exit, with depth, realm, caller file and
+  line.
+- Frame locals as a bounded value tree: structs, maps, slices, arrays, pointers.
+  Rendering never runs guest code.
+- Per-operation gas readings, stack depth and source location.
+- State diff of package values, plus a SHA-256 manifest of every run file.
 - Source viewer that resolves a trace step to the right file in the right package.
 - Error explanation with a model (optional) or rule-based hints (always).
-- Trace comparison in the web app at `/compare`: two local runs, side by side.
+- Trace comparison in the web app at `/compare`: two runs, side by side. Exact
+  LCS to 120M cells, windowed above, digest only above 300k operations.
 - MCP server with 13 read-only tools.
 - A companion registry realm for verified debug reports.
 
@@ -117,8 +127,8 @@ Full detail: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
 ## 7. Installation
 
 ```bash
-git clone <your-fork>
-cd realmlens
+git clone https://github.com/vi5hnuraj/RealmLens.git
+cd RealmLens
 npm ci
 cp .env.example .env.local     # optional keys
 npm run dev                    # http://127.0.0.1:3000
@@ -158,14 +168,14 @@ Then open `/trace/demoTx`. Detail: [docs/DEVELOPMENT.md](docs/DEVELOPMENT.md).
 
 ## 9. Tests
 
-| Check | Command | Result (2026-12-14) |
+| Check | Command | Result (2026-12-16) |
 | --- | --- | --- |
 | Go format | `gofmt -l gnolens` | no output |
 | Go vet | `cd gnolens && go vet ./...` | clean |
-| Go tests | `cd gnolens && go test ./...` | 19 pass |
-| Realm tests | `gno test ./gno/realmlens` | 6 pass, `gno lint` clean |
+| Go tests | `cd gnolens && go test ./...` | 48 pass |
+| Realm tests | `cd gno/realmlens && gno test .` | 9 pass, `gno lint` clean |
 | Type check | `npx tsc --noEmit` | pass |
-| Unit tests | `npx vitest run` | 103 pass, 8 skipped |
+| Unit tests | `npx vitest run` | 120 pass, 8 skipped |
 | Lint | `npm run lint` | clean |
 | Build | `npm run build` | pass |
 | Live tests | `npm run test:integration` | 8 tests against `rpc.gno.land` |
@@ -210,16 +220,21 @@ put `gnolens` on `PATH`, or keep the Go toolchain available for `go run`.
 The command line gives the same report:
 `gnolens diff -dir realmlens-traces before after`
 
-## 11. Onyx testnet deployment
+## 11. Deployments
 
-The registry realm is deployed and live:
+Onyx testnet and mainnet both run the same realm at the same path:
 
 | Item | Value |
 | --- | --- |
 | Path | `gno.land/r/g18es7vkw75yg7ykyfvfk7junjl8d7rzs9wp49wn/realmlens` |
-| Deploy tx | `jyPKJeRfnsekg0dTDyzjgdO8woScKlbpCG5aGllwMrw=` (height 1837209) |
-| First report tx | `5Plz5xskRwu9DZM7aktmIn9lbxibVTQO4dDwifgCFLY=` (height 1852675) |
-| Status | `live`, page renders, `Count()` returns 1 |
+| Testnet | live, GPAS `pass`, page renders, `Count()` returns 1 |
+| Testnet deploy tx | `jyPKJeRfnsekg0dTDyzjgdO8woScKlbpCG5aGllwMrw=` (height 1837209) |
+| Testnet first report tx | `5Plz5xskRwu9DZM7aktmIn9lbxibVTQO4dDwifgCFLY=` (height 1852675) |
+| Mainnet | deployed 2026-12-16, GPAS `pass` |
+| Mainnet deploy tx | `mxmNJnd4ePbP6Pc0RjECMEyGi7xUsoZAIpx3lCQ3OSs=` (height 2326570) |
+
+The chain parks every new package as `inert` until an approver enables it.
+On mainnet the enable happened at 14:23:10 UTC on 2026-12-16.
 
 Mainnet deployment steps are in [docs/MAINNET-DEPLOY.md](docs/MAINNET-DEPLOY.md).
 
@@ -233,8 +248,6 @@ cd gno
 The chain parks every new package as `inert` until an approver enables it. Plan
 for a delay after `addpkg`. Runbook: [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md)
 and [gno/README.md](gno/README.md).
-
-Mainnet deployment is **not done**: the address holds no mainnet GNOT yet.
 
 ## 12. Known limitations
 
@@ -254,7 +267,8 @@ Mainnet deployment is **not done**: the address holds no mainnet GNOT yet.
 7. **Trace locals have limits.** Structs, arrays, slices, maps and pointers
    expand in an interactive tree, up to depth 4, 40 items per container and 400
    nodes per local. A value that is not read safely shows why.
-8. **Mainnet not deployed yet.** Testnet is live and holds one published report.
+8. **Mainnet enable delay.** Mainnet keeps a new package `inert` for about one
+   hour. The realm was deployed on 2026-12-16 and GPAS returned `pass`.
 
 ## 13. Project layout
 
