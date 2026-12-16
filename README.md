@@ -8,11 +8,12 @@ the balance change per address, and the realm state behind it. Run a realm
 locally and see the real VM call tree, line by line, with the values that each
 frame produced.
 
-Live on Gno.land testnet:
-[`gno.land/r/g18es7vkw75yg7ykyfvfk7junjl8d7rzs9wp49wn/realmlens`](https://onyx.testnets.gno.land/r/g18es7vkw75yg7ykyfvfk7junjl8d7rzs9wp49wn/realmlens)
+Live on Gno.land testnet and mainnet:
 
-Live web app: [realmlens.vercel.app](https://realmlens.vercel.app) ·
-Mainnet realm: [`gno.land/r/g18es7vkw75yg7ykyfvfk7junjl8d7rzs9wp49wn/realmlens`](https://gno.land/r/g18es7vkw75yg7ykyfvfk7junjl8d7rzs9wp49wn/realmlens)
+- Testnet: [`gno.land/r/g18es7vkw75yg7ykyfvfk7junjl8d7rzs9wp49wn/realmlens`](https://onyx.testnets.gno.land/r/g18es7vkw75yg7ykyfvfk7junjl8d7rzs9wp49wn/realmlens)
+- Mainnet: [`gno.land/r/g18es7vkw75yg7ykyfvfk7junjl8d7rzs9wp49wn/realmlens`](https://gno.land/r/g18es7vkw75yg7ykyfvfk7junjl8d7rzs9wp49wn/realmlens)
+
+Live web app: [realmlens.vercel.app](https://realmlens.vercel.app)
 
 ![Transaction view](docs/images/transaction-page.png)
 ![Execution trace](docs/images/trace-page.png)
@@ -230,8 +231,9 @@ Onyx testnet and mainnet both run the same realm at the same path:
 | Testnet | live, GPAS `pass`, page renders, `Count()` returns 1 |
 | Testnet deploy tx | `jyPKJeRfnsekg0dTDyzjgdO8woScKlbpCG5aGllwMrw=` (height 1837209) |
 | Testnet first report tx | `5Plz5xskRwu9DZM7aktmIn9lbxibVTQO4dDwifgCFLY=` (height 1852675) |
-| Mainnet | deployed 2026-12-16, GPAS `pass` |
+| Mainnet | live, GPAS `pass`, page renders, `Count()` returns 1 |
 | Mainnet deploy tx | `mxmNJnd4ePbP6Pc0RjECMEyGi7xUsoZAIpx3lCQ3OSs=` (height 2326570) |
+| Mainnet report tx | `1YSxmUamSYf+n4XD5pg7R7pXYP7KWbnrrMtsiWKjFdU=` (height 2329913) |
 
 The chain parks every new package as `inert` until an approver enables it.
 On mainnet the enable happened at 14:23:10 UTC on 2026-12-16.
@@ -268,7 +270,8 @@ and [gno/README.md](gno/README.md).
    expand in an interactive tree, up to depth 4, 40 items per container and 400
    nodes per local. A value that is not read safely shows why.
 8. **Mainnet enable delay.** Mainnet keeps a new package `inert` for about one
-   hour. The realm was deployed on 2026-12-16 and GPAS returned `pass`.
+   hour. The realm was deployed on 2026-12-16, enabled at 14:23:10 UTC, and
+   GPAS returned `pass`.
 
 ## 13. Project layout
 
