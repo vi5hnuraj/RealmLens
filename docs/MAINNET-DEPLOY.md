@@ -15,7 +15,8 @@ RealmLens is live on Onyx testnet and on Gno.land mainnet.
 | Mainnet tx hash | `mxmNJnd4ePbP6Pc0RjECMEyGi7xUsoZAIpx3lCQ3OSs=` |
 | Mainnet height | 2326570 |
 | Mainnet GPAS | `pass`, enabled at 2026-12-16T14:23:10Z |
-| Mainnet status | live, realm page loads, no report yet |
+| Mainnet status | live, `Count()` returns 1 |
+| Mainnet report tx | `1YSxmUamSYf+n4XD5pg7R7pXYP7KWbnrrMtsiWKjFdU=`, height 2329913 |
 
 The mainnet path is permanent. Do not redeploy.
 
