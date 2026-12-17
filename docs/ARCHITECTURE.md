@@ -166,6 +166,37 @@ The report sets `digestOnly: true`; counts and the first divergence stay exact,
 but no row table exists for that pair. Large fixtures and their numbers are in
 `docs/ENGINE-AUDIT.md`.
 
+## Analysis UI and hosted engine (Phase 3)
+
+```
+/trace/<id>?tab=gas|state|security|diagnosis
+  │  active tab only, so the page does not fetch reports the user did not open
+  ├─ /api/trace/<id>                 trace tree, calls, operations, run metadata
+  └─ /api/analysis/{gas,state,security,diagnosis,suggest-fix}
+                                      └─ shared handler → gnolens analyze → JSON
+/compare?a=&b=
+  ├─ /api/trace-compare              operation diff (Go trace engine)
+  └─ /api/analysis/{compare-calls,compare-state,gas}
+```
+
+All numbers come from the Go engine. TypeScript only filters, sorts, formats
+and groups returned rows (`src/lib/analysis/report.ts`). Gas projection helpers
+show deltas only when both reports are metered. The gas flame graph sizes blocks
+from the measured realm and function shares; it does not split gas by call path
+because that split is not recorded. State call-boundary snapshots link to the
+call event's recorded source line, not an exact write operation.
+
+Local and hosted engines:
+
+| Environment | Engine path | Behaviour |
+| --- | --- | --- |
+| Local dev / local production | `GNOLENS_BIN`, `gnolens` on PATH, or `go run ./cmd/gnolens` | Analysis tabs work; engine only reads trace files, never runs user code |
+| Hosted build without Go | none | Routes return `503 engine-missing`; analysis tabs show an explicit unavailable panel; trace overview and execution still work |
+| Separate analysis service (not implemented) | would need a container with the binary, HTTPS auth, rate limits, timeouts, health check and bounded trace transfer | The web app does not call a remote engine yet |
+
+`/api/analysis/**` is included in Next output file tracing so a deployment that
+chooses to bundle traces has them; this does not add a Go runtime.
+
 ## Node-tree comparison
 
 Source execution trees can be compared, but not at the same precision as the

@@ -103,16 +103,21 @@ The tracer records:
 - State diff of package values, plus a SHA-256 manifest of every run file.
 - Source viewer that resolves a trace step to the right file in the right package.
 - Error explanation with a model (optional) or rule-based hints (always).
-- Trace comparison in the web app at `/compare`: two runs, side by side. Exact
-  LCS to 120M cells, windowed above, digest only above 300k operations.
+- Trace workspace at `/trace/<id>` with tabs: Overview, Execution, Gas
+  Profiler, State Inspector, Call Graph, Comparison, Security and Diagnosis.
+- Advanced comparison at `/compare`: operation differences, function-call
+  comparison, state-diff comparison and metered gas delta. Exact LCS to 120M
+  cells, windowed above, digest only above 300k operations. See
+  [docs/PHASE-3.md](docs/PHASE-3.md) and `docs/images/phase3/`.
 - MCP server with 18 read-only tools (13 trace/chain tools + 5 analysis tools).
 - A companion registry realm for verified debug reports.
 - Go analysis layer (`gnolens/analysis`): gas breakdown by function, realm and
   top operations; call-boundary state grouping (`-callstates`); call and
   state-diff comparison; static and trace-based security rules; evidence-backed
   failure diagnosis and suggestions. Exposed through `gnolens analyze`,
-  `/api/analysis/*` routes and 5 MCP tools. See
-  [docs/ANALYSIS.md](docs/ANALYSIS.md). No frontend page uses it yet.
+  `/api/analysis/*` routes, 5 MCP tools and the trace workspace tabs in the web
+  app. See [docs/ANALYSIS.md](docs/ANALYSIS.md) and
+  [docs/PHASE-3.md](docs/PHASE-3.md).
 
 ## 6. Architecture
 
@@ -184,9 +189,10 @@ Then open `/trace/demoTx`. Detail: [docs/DEVELOPMENT.md](docs/DEVELOPMENT.md).
 | Go tests | `cd gnolens && go test ./...` | 117 pass (trace 25, vm 23, analysis 56, cmd/gnolens 13) |
 | Realm tests | `cd gno/realmlens && gno test .` | 9 pass, `gno lint` clean |
 | Type check | `npx tsc --noEmit` | pass |
-| Unit tests | `npx vitest run` | 137 pass, 8 skipped |
+| Unit tests | `npx vitest run` | 150 pass, 8 skipped |
 | Lint | `npm run lint` | clean |
 | Build | `npm run build` | pass |
+| Browser audit (Chrome, desktop + 390 px mobile) | trace and compare pages | 34 page states, 0 overflow, 0 console errors |
 | Live tests | `npm run test:integration` | 8 tests against `rpc.gno.land` |
 
 Measured deployment evidence is in [docs/TEST-REPORT.md](docs/TEST-REPORT.md).
@@ -232,8 +238,11 @@ Example: `GET /api/analysis/diagnosis?traceId=demoerr` returns the recorded
 panic `campaign vault is short by 10` for the old demo trace and cites the
 trace error node as its evidence. Each response has `evidence`,
 `evidenceTotal` and `evidenceTruncated`. The same reports are available from
-the CLI with `gnolens analyze -kind ...`; detail and the evidence model are in
-[docs/ANALYSIS.md](docs/ANALYSIS.md).
+the CLI with `gnolens analyze -kind ...`; the web UI calls the routes from the
+trace tabs (`?tab=gas`, `state`, `calls`, `compare`, `security`, `diagnosis`)
+and the `/compare` page. Detail and the evidence model are in
+[docs/ANALYSIS.md](docs/ANALYSIS.md); the UI and hosted-engine behaviour are in
+[docs/PHASE-3.md](docs/PHASE-3.md).
 
 ## 10a. Compare two recorded runs
 
@@ -305,6 +314,11 @@ and [gno/README.md](gno/README.md).
    record; call-boundary state grouping needs `gnolens -callstates`; security
    source rules are heuristic patterns and can be wrong. Old traces still load
    but have no realm field on operations. See [docs/ANALYSIS.md](docs/ANALYSIS.md).
+10. **Analysis tabs need the local Go engine.** A hosted build without Go shows
+    an explicit unavailable state on analysis tabs; overview, execution and call
+    graph still work. The flame graph shows measured realm and function totals,
+    not a per-call gas split, and state snapshots link to the recorded call
+    event source line, not an exact write opcode. See [docs/PHASE-3.md](docs/PHASE-3.md).
 
 ## 13. Project layout
 

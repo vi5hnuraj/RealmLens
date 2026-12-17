@@ -57,6 +57,43 @@
         }
       ]
     },
+    "rlnew": {
+      "traceId": "rlnew",
+      "instruction": 0,
+      "formatVersion": 2,
+      "files": [
+        {
+          "name": "rlnew_0_gno.land~r~demo~rlmain_0.json",
+          "kind": "trace",
+          "sha256": "21e60b8fb8f94dcc9a51dd476b8d2211745f93cea10aea2fe4b6d41419c62292"
+        },
+        {
+          "name": "rlnew_0_gno.land~r~demo~rlmain_calls.json",
+          "kind": "trace",
+          "sha256": "b8d5d850bd63db3d9642de205882af702fd6d9a78772f1b0c9db5c03dfc0c48e"
+        },
+        {
+          "name": "rlnew_0_gno.land~r~demo~rlmain_callstates.json",
+          "kind": "trace",
+          "sha256": "a038c2c1096ea72eb60c2acb89e3f046c8d3944f3fd02da2716adc0996f04fea"
+        },
+        {
+          "name": "rlnew_0_gno.land~r~demo~rlmain_ops.json",
+          "kind": "ops",
+          "sha256": "8ac4d30032559c40be2685ec371badbe56b2e575489700a98d9c7928a478bd1e"
+        },
+        {
+          "name": "rlnew_0_gno.land~r~demo~rlmain_run.json",
+          "kind": "trace",
+          "sha256": "93dd099bd9721855f474c3f328149241a54e73019f2066a992fdc0da8f8b32dc"
+        },
+        {
+          "name": "rlnew_0_gno.land~r~demo~rlbank_diff.json",
+          "kind": "diff",
+          "sha256": "3baa364648d1a7d8efce271874826f3b87e45fe80c440fe2a4a1d455f326ca3a"
+        }
+      ]
+    },
     "statedemo": {
       "traceId": "statedemo",
       "instruction": 0,
@@ -74,6 +111,43 @@
         },
         {
           "name": "statedemo_0_gno.land~r~demo~state_diff.json",
+          "kind": "diff",
+          "sha256": "641ba2f9ca6fe568359e4130fd37d272191262540e98ce60a4161821eeb237b7"
+        }
+      ]
+    },
+    "statemeter": {
+      "traceId": "statemeter",
+      "instruction": 0,
+      "formatVersion": 2,
+      "files": [
+        {
+          "name": "statemeter_0_gno.land~r~demo~state_0.json",
+          "kind": "trace",
+          "sha256": "ecb1c1fea9eef0941230e1c3f5fe1e77ab43e6503d14092f2a54ca13555933d9"
+        },
+        {
+          "name": "statemeter_0_gno.land~r~demo~state_calls.json",
+          "kind": "trace",
+          "sha256": "6153672062dc61ba41906b7b97238f57a207c0ee3956cfd1dff55e9923e0c7b3"
+        },
+        {
+          "name": "statemeter_0_gno.land~r~demo~state_callstates.json",
+          "kind": "trace",
+          "sha256": "19bccd20601768326a5c2cbfb1c96295eefdfd88a1de8433c715aade299f082f"
+        },
+        {
+          "name": "statemeter_0_gno.land~r~demo~state_ops.json",
+          "kind": "ops",
+          "sha256": "d3a6955d48fa07b76f1d80d5efd31e3368214e7fcac5f0a38fa8b217e6f702e6"
+        },
+        {
+          "name": "statemeter_0_gno.land~r~demo~state_run.json",
+          "kind": "trace",
+          "sha256": "bf48a9464a5dc00801c46668702397e228f727d8b25f9fb9715183307bae6377"
+        },
+        {
+          "name": "statemeter_0_gno.land~r~demo~state_diff.json",
           "kind": "diff",
           "sha256": "641ba2f9ca6fe568359e4130fd37d272191262540e98ce60a4161821eeb237b7"
         }

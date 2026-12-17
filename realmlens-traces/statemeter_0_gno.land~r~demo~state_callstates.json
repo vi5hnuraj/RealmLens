@@ -1,0 +1,225 @@
+{
+  "snapshots": [
+    {
+      "instruction": 0,
+      "seq": -1,
+      "kind": "baseline",
+      "depth": 0,
+      "packages": {
+        "gno.land/r/demo/state": {
+          "Counter": "0",
+          "Total": "0",
+          "bump": "\u003cfunc(int)\u003e",
+          "main": "\u003cfunc()\u003e",
+          "safe": "\u003cfunc() string\u003e"
+        }
+      }
+    },
+    {
+      "instruction": 0,
+      "seq": 0,
+      "kind": "enter",
+      "depth": 0,
+      "function": "main",
+      "realm": "gno.land/r/demo/state",
+      "file": "main.gno",
+      "line": 26,
+      "packages": {
+        "gno.land/r/demo/state": {
+          "Counter": "0",
+          "Total": "0",
+          "bump": "\u003cfunc(int)\u003e",
+          "main": "\u003cfunc()\u003e",
+          "safe": "\u003cfunc() string\u003e"
+        }
+      }
+    },
+    {
+      "instruction": 0,
+      "seq": 1,
+      "kind": "enter",
+      "depth": 1,
+      "function": "bump",
+      "realm": "gno.land/r/demo/state",
+      "file": "main.gno",
+      "line": 8,
+      "packages": {
+        "gno.land/r/demo/state": {
+          "Counter": "0",
+          "Total": "0",
+          "bump": "\u003cfunc(int)\u003e",
+          "main": "\u003cfunc()\u003e",
+          "safe": "\u003cfunc() string\u003e"
+        }
+      }
+    },
+    {
+      "instruction": 0,
+      "seq": 2,
+      "kind": "exit",
+      "depth": 1,
+      "function": "bump",
+      "realm": "gno.land/r/demo/state",
+      "file": "main.gno",
+      "line": 8,
+      "packages": {
+        "gno.land/r/demo/state": {
+          "Counter": "1",
+          "Total": "1",
+          "bump": "\u003cfunc(int)\u003e",
+          "main": "\u003cfunc()\u003e",
+          "safe": "\u003cfunc() string\u003e"
+        }
+      }
+    },
+    {
+      "instruction": 0,
+      "seq": 3,
+      "kind": "enter",
+      "depth": 1,
+      "function": "bump",
+      "realm": "gno.land/r/demo/state",
+      "file": "main.gno",
+      "line": 8,
+      "packages": {
+        "gno.land/r/demo/state": {
+          "Counter": "1",
+          "Total": "1",
+          "bump": "\u003cfunc(int)\u003e",
+          "main": "\u003cfunc()\u003e",
+          "safe": "\u003cfunc() string\u003e"
+        }
+      }
+    },
+    {
+      "instruction": 0,
+      "seq": 4,
+      "kind": "exit",
+      "depth": 1,
+      "function": "bump",
+      "realm": "gno.land/r/demo/state",
+      "file": "main.gno",
+      "line": 8,
+      "packages": {
+        "gno.land/r/demo/state": {
+          "Counter": "3",
+          "Total": "3",
+          "bump": "\u003cfunc(int)\u003e",
+          "main": "\u003cfunc()\u003e",
+          "safe": "\u003cfunc() string\u003e"
+        }
+      }
+    },
+    {
+      "instruction": 0,
+      "seq": 5,
+      "kind": "enter",
+      "depth": 1,
+      "function": "safe",
+      "realm": "gno.land/r/demo/state",
+      "file": "main.gno",
+      "line": 13,
+      "packages": {
+        "gno.land/r/demo/state": {
+          "Counter": "3",
+          "Total": "3",
+          "bump": "\u003cfunc(int)\u003e",
+          "main": "\u003cfunc()\u003e",
+          "safe": "\u003cfunc() string\u003e"
+        }
+      }
+    },
+    {
+      "instruction": 0,
+      "seq": 6,
+      "kind": "enter",
+      "depth": 2,
+      "realm": "gno.land/r/demo/state",
+      "file": "main.gno",
+      "line": 15,
+      "packages": {
+        "gno.land/r/demo/state": {
+          "Counter": "3",
+          "Total": "3",
+          "bump": "\u003cfunc(int)\u003e",
+          "main": "\u003cfunc()\u003e",
+          "safe": "\u003cfunc() string\u003e"
+        }
+      }
+    },
+    {
+      "instruction": 0,
+      "seq": 7,
+      "kind": "enter",
+      "depth": 3,
+      "realm": "gno.land/r/demo/state",
+      "file": "main.gno",
+      "line": 16,
+      "packages": {
+        "gno.land/r/demo/state": {
+          "Counter": "3",
+          "Total": "3",
+          "bump": "\u003cfunc(int)\u003e",
+          "main": "\u003cfunc()\u003e",
+          "safe": "\u003cfunc() string\u003e"
+        }
+      }
+    },
+    {
+      "instruction": 0,
+      "seq": 8,
+      "kind": "exit",
+      "depth": 3,
+      "realm": "gno.land/r/demo/state",
+      "file": "main.gno",
+      "line": 16,
+      "packages": {
+        "gno.land/r/demo/state": {
+          "Counter": "3",
+          "Total": "3",
+          "bump": "\u003cfunc(int)\u003e",
+          "main": "\u003cfunc()\u003e",
+          "safe": "\u003cfunc() string\u003e"
+        }
+      }
+    },
+    {
+      "instruction": 0,
+      "seq": 9,
+      "kind": "exit",
+      "depth": 2,
+      "realm": "gno.land/r/demo/state",
+      "file": "main.gno",
+      "line": 15,
+      "packages": {
+        "gno.land/r/demo/state": {
+          "Counter": "3",
+          "Total": "3",
+          "bump": "\u003cfunc(int)\u003e",
+          "main": "\u003cfunc()\u003e",
+          "safe": "\u003cfunc() string\u003e"
+        }
+      }
+    },
+    {
+      "instruction": 0,
+      "seq": 10,
+      "kind": "exit",
+      "depth": 1,
+      "function": "safe",
+      "realm": "gno.land/r/demo/state",
+      "file": "main.gno",
+      "line": 13,
+      "packages": {
+        "gno.land/r/demo/state": {
+          "Counter": "3",
+          "Total": "3",
+          "bump": "\u003cfunc(int)\u003e",
+          "main": "\u003cfunc()\u003e",
+          "safe": "\u003cfunc() string\u003e"
+        }
+      }
+    }
+  ],
+  "note": "package state read from the VM store at each call boundary"
+}

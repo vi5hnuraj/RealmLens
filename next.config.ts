@@ -6,6 +6,7 @@ const nextConfig: NextConfig = {
   outputFileTracingIncludes: {
     "/api/trace/**": ["./realmlens-traces/**"],
     "/api/trace-compare/**": ["./realmlens-traces/**"],
+    "/api/analysis/**": ["./realmlens-traces/**"],
     "/trace/**": ["./realmlens-traces/**"],
     "/compare/**": ["./realmlens-traces/**"],
   },

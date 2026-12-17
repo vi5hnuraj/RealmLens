@@ -1,0 +1,169 @@
+{
+  "snapshots": [
+    {
+      "instruction": 0,
+      "seq": -1,
+      "kind": "baseline",
+      "depth": 0,
+      "packages": {
+        "gno.land/r/demo/rlbank": {
+          "Balance": "\u003cfunc(.uverse.realm) int\u003e",
+          "Deposit": "\u003cfunc(.uverse.realm, int) int\u003e",
+          "Total": "0"
+        },
+        "gno.land/r/demo/rlmain": {
+          "depositTwice": "\u003cfunc(.uverse.realm, int) int\u003e",
+          "main": "\u003cfunc(.uverse.realm)\u003e"
+        }
+      }
+    },
+    {
+      "instruction": 0,
+      "seq": 0,
+      "kind": "enter",
+      "depth": 0,
+      "function": "main",
+      "realm": "gno.land/r/demo/rlmain",
+      "file": "main.gno",
+      "line": 14,
+      "packages": {
+        "gno.land/r/demo/rlbank": {
+          "Balance": "\u003cfunc(.uverse.realm) int\u003e",
+          "Deposit": "\u003cfunc(.uverse.realm, int) int\u003e",
+          "Total": "0"
+        },
+        "gno.land/r/demo/rlmain": {
+          "depositTwice": "\u003cfunc(.uverse.realm, int) int\u003e",
+          "main": "\u003cfunc(.uverse.realm)\u003e"
+        }
+      }
+    },
+    {
+      "instruction": 0,
+      "seq": 1,
+      "kind": "enter",
+      "depth": 1,
+      "function": "depositTwice",
+      "realm": "gno.land/r/demo/rlmain",
+      "file": "main.gno",
+      "line": 8,
+      "packages": {
+        "gno.land/r/demo/rlbank": {
+          "Balance": "\u003cfunc(.uverse.realm) int\u003e",
+          "Deposit": "\u003cfunc(.uverse.realm, int) int\u003e",
+          "Total": "0"
+        },
+        "gno.land/r/demo/rlmain": {
+          "depositTwice": "\u003cfunc(.uverse.realm, int) int\u003e",
+          "main": "\u003cfunc(.uverse.realm)\u003e"
+        }
+      }
+    },
+    {
+      "instruction": 0,
+      "seq": 2,
+      "kind": "enter",
+      "depth": 2,
+      "function": "Deposit",
+      "realm": "gno.land/r/demo/rlbank",
+      "file": "main.gno",
+      "line": 8,
+      "packages": {
+        "gno.land/r/demo/rlbank": {
+          "Balance": "\u003cfunc(.uverse.realm) int\u003e",
+          "Deposit": "\u003cfunc(.uverse.realm, int) int\u003e",
+          "Total": "0"
+        },
+        "gno.land/r/demo/rlmain": {
+          "depositTwice": "\u003cfunc(.uverse.realm, int) int\u003e",
+          "main": "\u003cfunc(.uverse.realm)\u003e"
+        }
+      }
+    },
+    {
+      "instruction": 0,
+      "seq": 3,
+      "kind": "exit",
+      "depth": 2,
+      "function": "Deposit",
+      "realm": "gno.land/r/demo/rlbank",
+      "file": "main.gno",
+      "line": 8,
+      "packages": {
+        "gno.land/r/demo/rlbank": {
+          "Balance": "\u003cfunc(.uverse.realm) int\u003e",
+          "Deposit": "\u003cfunc(.uverse.realm, int) int\u003e",
+          "Total": "5"
+        },
+        "gno.land/r/demo/rlmain": {
+          "depositTwice": "\u003cfunc(.uverse.realm, int) int\u003e",
+          "main": "\u003cfunc(.uverse.realm)\u003e"
+        }
+      }
+    },
+    {
+      "instruction": 0,
+      "seq": 4,
+      "kind": "enter",
+      "depth": 2,
+      "function": "Deposit",
+      "realm": "gno.land/r/demo/rlbank",
+      "file": "main.gno",
+      "line": 8,
+      "packages": {
+        "gno.land/r/demo/rlbank": {
+          "Balance": "\u003cfunc(.uverse.realm) int\u003e",
+          "Deposit": "\u003cfunc(.uverse.realm, int) int\u003e",
+          "Total": "5"
+        },
+        "gno.land/r/demo/rlmain": {
+          "depositTwice": "\u003cfunc(.uverse.realm, int) int\u003e",
+          "main": "\u003cfunc(.uverse.realm)\u003e"
+        }
+      }
+    },
+    {
+      "instruction": 0,
+      "seq": 5,
+      "kind": "exit",
+      "depth": 2,
+      "function": "Deposit",
+      "realm": "gno.land/r/demo/rlbank",
+      "file": "main.gno",
+      "line": 8,
+      "packages": {
+        "gno.land/r/demo/rlbank": {
+          "Balance": "\u003cfunc(.uverse.realm) int\u003e",
+          "Deposit": "\u003cfunc(.uverse.realm, int) int\u003e",
+          "Total": "10"
+        },
+        "gno.land/r/demo/rlmain": {
+          "depositTwice": "\u003cfunc(.uverse.realm, int) int\u003e",
+          "main": "\u003cfunc(.uverse.realm)\u003e"
+        }
+      }
+    },
+    {
+      "instruction": 0,
+      "seq": 6,
+      "kind": "exit",
+      "depth": 1,
+      "function": "depositTwice",
+      "realm": "gno.land/r/demo/rlmain",
+      "file": "main.gno",
+      "line": 8,
+      "packages": {
+        "gno.land/r/demo/rlbank": {
+          "Balance": "\u003cfunc(.uverse.realm) int\u003e",
+          "Deposit": "\u003cfunc(.uverse.realm, int) int\u003e",
+          "Total": "10"
+        },
+        "gno.land/r/demo/rlmain": {
+          "depositTwice": "\u003cfunc(.uverse.realm, int) int\u003e",
+          "main": "\u003cfunc(.uverse.realm)\u003e"
+        }
+      }
+    }
+  ],
+  "note": "package state read from the VM store at each call boundary"
+}

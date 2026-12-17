@@ -1,0 +1,2578 @@
+[
+  {
+    "instruction": 0,
+    "op": "OpBody",
+    "file": "main.gno",
+    "line": 26,
+    "function": "main",
+    "realm": "gno.land/r/demo/state",
+    "stack": 1,
+    "gas": 3592
+  },
+  {
+    "instruction": 0,
+    "op": "OpEval",
+    "file": "main.gno",
+    "line": 27,
+    "function": "main",
+    "realm": "gno.land/r/demo/state",
+    "stack": 1,
+    "gas": 3665
+  },
+  {
+    "instruction": 0,
+    "op": "OpEval",
+    "file": "main.gno",
+    "line": 27,
+    "function": "main",
+    "realm": "gno.land/r/demo/state",
+    "stack": 1,
+    "gas": 3665
+  },
+  {
+    "instruction": 0,
+    "op": "OpEval",
+    "file": "main.gno",
+    "line": 27,
+    "function": "main",
+    "realm": "gno.land/r/demo/state",
+    "stack": 1,
+    "gas": 3747
+  },
+  {
+    "instruction": 0,
+    "op": "OpEval",
+    "file": "main.gno",
+    "line": 27,
+    "function": "main",
+    "realm": "gno.land/r/demo/state",
+    "stack": 1,
+    "gas": 3747
+  },
+  {
+    "instruction": 0,
+    "op": "OpEval",
+    "file": "main.gno",
+    "line": 27,
+    "function": "main",
+    "realm": "gno.land/r/demo/state",
+    "stack": 2,
+    "gas": 3841
+  },
+  {
+    "instruction": 0,
+    "op": "OpEval",
+    "file": "main.gno",
+    "line": 27,
+    "function": "main",
+    "realm": "gno.land/r/demo/state",
+    "stack": 2,
+    "gas": 3841
+  },
+  {
+    "instruction": 0,
+    "op": "OpPrecall",
+    "file": "main.gno",
+    "line": 27,
+    "function": "main",
+    "realm": "gno.land/r/demo/state",
+    "stack": 3,
+    "gas": 3923
+  },
+  {
+    "instruction": 0,
+    "op": "OpPrecall",
+    "file": "main.gno",
+    "line": 27,
+    "function": "main",
+    "realm": "gno.land/r/demo/state",
+    "stack": 3,
+    "gas": 3923
+  },
+  {
+    "instruction": 0,
+    "op": "OpCall",
+    "file": "main.gno",
+    "line": 26,
+    "function": "bump",
+    "realm": "gno.land/r/demo/state",
+    "stack": 3,
+    "gas": 4101
+  },
+  {
+    "instruction": 0,
+    "op": "OpCall",
+    "file": "main.gno",
+    "line": 26,
+    "function": "bump",
+    "realm": "gno.land/r/demo/state",
+    "stack": 3,
+    "gas": 4101
+  },
+  {
+    "instruction": 0,
+    "op": "OpBody",
+    "file": "main.gno",
+    "line": 8,
+    "function": "bump",
+    "realm": "gno.land/r/demo/state",
+    "stack": 2,
+    "gas": 4557
+  },
+  {
+    "instruction": 0,
+    "op": "OpBody",
+    "file": "main.gno",
+    "line": 8,
+    "function": "bump",
+    "realm": "gno.land/r/demo/state",
+    "stack": 2,
+    "gas": 4557
+  },
+  {
+    "instruction": 0,
+    "op": "OpEval",
+    "file": "main.gno",
+    "line": 9,
+    "function": "bump",
+    "realm": "gno.land/r/demo/state",
+    "stack": 2,
+    "gas": 4630
+  },
+  {
+    "instruction": 0,
+    "op": "OpEval",
+    "file": "main.gno",
+    "line": 9,
+    "function": "bump",
+    "realm": "gno.land/r/demo/state",
+    "stack": 2,
+    "gas": 4630
+  },
+  {
+    "instruction": 0,
+    "op": "OpEval",
+    "file": "main.gno",
+    "line": 9,
+    "function": "bump",
+    "realm": "gno.land/r/demo/state",
+    "stack": 2,
+    "gas": 4712
+  },
+  {
+    "instruction": 0,
+    "op": "OpEval",
+    "file": "main.gno",
+    "line": 9,
+    "function": "bump",
+    "realm": "gno.land/r/demo/state",
+    "stack": 2,
+    "gas": 4712
+  },
+  {
+    "instruction": 0,
+    "op": "OpEval",
+    "file": "main.gno",
+    "line": 9,
+    "function": "bump",
+    "realm": "gno.land/r/demo/state",
+    "stack": 3,
+    "gas": 4806
+  },
+  {
+    "instruction": 0,
+    "op": "OpEval",
+    "file": "main.gno",
+    "line": 9,
+    "function": "bump",
+    "realm": "gno.land/r/demo/state",
+    "stack": 3,
+    "gas": 4806
+  },
+  {
+    "instruction": 0,
+    "op": "OpAdd",
+    "file": "main.gno",
+    "line": 9,
+    "function": "bump",
+    "realm": "gno.land/r/demo/state",
+    "stack": 4,
+    "gas": 4892
+  },
+  {
+    "instruction": 0,
+    "op": "OpAdd",
+    "file": "main.gno",
+    "line": 9,
+    "function": "bump",
+    "realm": "gno.land/r/demo/state",
+    "stack": 4,
+    "gas": 4892
+  },
+  {
+    "instruction": 0,
+    "op": "OpAssign",
+    "file": "main.gno",
+    "line": 9,
+    "function": "bump",
+    "realm": "gno.land/r/demo/state",
+    "stack": 3,
+    "gas": 4973
+  },
+  {
+    "instruction": 0,
+    "op": "OpAssign",
+    "file": "main.gno",
+    "line": 9,
+    "function": "bump",
+    "realm": "gno.land/r/demo/state",
+    "stack": 3,
+    "gas": 4973
+  },
+  {
+    "instruction": 0,
+    "op": "OpBody",
+    "file": "main.gno",
+    "line": 8,
+    "function": "bump",
+    "realm": "gno.land/r/demo/state",
+    "stack": 2,
+    "gas": 5148
+  },
+  {
+    "instruction": 0,
+    "op": "OpBody",
+    "file": "main.gno",
+    "line": 8,
+    "function": "bump",
+    "realm": "gno.land/r/demo/state",
+    "stack": 2,
+    "gas": 5148
+  },
+  {
+    "instruction": 0,
+    "op": "OpEval",
+    "file": "main.gno",
+    "line": 10,
+    "function": "bump",
+    "realm": "gno.land/r/demo/state",
+    "stack": 2,
+    "gas": 5221
+  },
+  {
+    "instruction": 0,
+    "op": "OpEval",
+    "file": "main.gno",
+    "line": 10,
+    "function": "bump",
+    "realm": "gno.land/r/demo/state",
+    "stack": 2,
+    "gas": 5221
+  },
+  {
+    "instruction": 0,
+    "op": "OpEval",
+    "file": "main.gno",
+    "line": 10,
+    "function": "bump",
+    "realm": "gno.land/r/demo/state",
+    "stack": 2,
+    "gas": 5303
+  },
+  {
+    "instruction": 0,
+    "op": "OpEval",
+    "file": "main.gno",
+    "line": 10,
+    "function": "bump",
+    "realm": "gno.land/r/demo/state",
+    "stack": 2,
+    "gas": 5303
+  },
+  {
+    "instruction": 0,
+    "op": "OpEval",
+    "file": "main.gno",
+    "line": 10,
+    "function": "bump",
+    "realm": "gno.land/r/demo/state",
+    "stack": 3,
+    "gas": 5397
+  },
+  {
+    "instruction": 0,
+    "op": "OpEval",
+    "file": "main.gno",
+    "line": 10,
+    "function": "bump",
+    "realm": "gno.land/r/demo/state",
+    "stack": 3,
+    "gas": 5397
+  },
+  {
+    "instruction": 0,
+    "op": "OpAdd",
+    "file": "main.gno",
+    "line": 10,
+    "function": "bump",
+    "realm": "gno.land/r/demo/state",
+    "stack": 4,
+    "gas": 5483
+  },
+  {
+    "instruction": 0,
+    "op": "OpAdd",
+    "file": "main.gno",
+    "line": 10,
+    "function": "bump",
+    "realm": "gno.land/r/demo/state",
+    "stack": 4,
+    "gas": 5483
+  },
+  {
+    "instruction": 0,
+    "op": "OpAssign",
+    "file": "main.gno",
+    "line": 10,
+    "function": "bump",
+    "realm": "gno.land/r/demo/state",
+    "stack": 3,
+    "gas": 5564
+  },
+  {
+    "instruction": 0,
+    "op": "OpAssign",
+    "file": "main.gno",
+    "line": 10,
+    "function": "bump",
+    "realm": "gno.land/r/demo/state",
+    "stack": 3,
+    "gas": 5564
+  },
+  {
+    "instruction": 0,
+    "op": "OpBody",
+    "file": "main.gno",
+    "line": 8,
+    "function": "bump",
+    "realm": "gno.land/r/demo/state",
+    "stack": 2,
+    "gas": 5739
+  },
+  {
+    "instruction": 0,
+    "op": "OpBody",
+    "file": "main.gno",
+    "line": 8,
+    "function": "bump",
+    "realm": "gno.land/r/demo/state",
+    "stack": 2,
+    "gas": 5739
+  },
+  {
+    "instruction": 0,
+    "op": "OpExec",
+    "file": "main.gno",
+    "line": 8,
+    "function": "bump",
+    "realm": "gno.land/r/demo/state",
+    "stack": 2,
+    "gas": 5812
+  },
+  {
+    "instruction": 0,
+    "op": "OpExec",
+    "file": "main.gno",
+    "line": 8,
+    "function": "bump",
+    "realm": "gno.land/r/demo/state",
+    "stack": 2,
+    "gas": 5812
+  },
+  {
+    "instruction": 0,
+    "op": "OpReturnFromBlock",
+    "file": "main.gno",
+    "line": 8,
+    "function": "bump",
+    "realm": "gno.land/r/demo/state",
+    "stack": 2,
+    "gas": 5942
+  },
+  {
+    "instruction": 0,
+    "op": "OpReturnFromBlock",
+    "file": "main.gno",
+    "line": 8,
+    "function": "bump",
+    "realm": "gno.land/r/demo/state",
+    "stack": 2,
+    "gas": 5942
+  },
+  {
+    "instruction": 0,
+    "op": "OpPopResults",
+    "file": "main.gno",
+    "line": 26,
+    "function": "main",
+    "realm": "gno.land/r/demo/state",
+    "stack": 1,
+    "gas": 6109
+  },
+  {
+    "instruction": 0,
+    "op": "OpPopResults",
+    "file": "main.gno",
+    "line": 26,
+    "function": "main",
+    "realm": "gno.land/r/demo/state",
+    "stack": 1,
+    "gas": 6109
+  },
+  {
+    "instruction": 0,
+    "op": "OpBody",
+    "file": "main.gno",
+    "line": 26,
+    "function": "main",
+    "realm": "gno.land/r/demo/state",
+    "stack": 1,
+    "gas": 6110
+  },
+  {
+    "instruction": 0,
+    "op": "OpBody",
+    "file": "main.gno",
+    "line": 26,
+    "function": "main",
+    "realm": "gno.land/r/demo/state",
+    "stack": 1,
+    "gas": 6110
+  },
+  {
+    "instruction": 0,
+    "op": "OpEval",
+    "file": "main.gno",
+    "line": 28,
+    "function": "main",
+    "realm": "gno.land/r/demo/state",
+    "stack": 1,
+    "gas": 6183
+  },
+  {
+    "instruction": 0,
+    "op": "OpEval",
+    "file": "main.gno",
+    "line": 28,
+    "function": "main",
+    "realm": "gno.land/r/demo/state",
+    "stack": 1,
+    "gas": 6183
+  },
+  {
+    "instruction": 0,
+    "op": "OpEval",
+    "file": "main.gno",
+    "line": 28,
+    "function": "main",
+    "realm": "gno.land/r/demo/state",
+    "stack": 1,
+    "gas": 6265
+  },
+  {
+    "instruction": 0,
+    "op": "OpEval",
+    "file": "main.gno",
+    "line": 28,
+    "function": "main",
+    "realm": "gno.land/r/demo/state",
+    "stack": 1,
+    "gas": 6265
+  },
+  {
+    "instruction": 0,
+    "op": "OpEval",
+    "file": "main.gno",
+    "line": 28,
+    "function": "main",
+    "realm": "gno.land/r/demo/state",
+    "stack": 2,
+    "gas": 6347
+  },
+  {
+    "instruction": 0,
+    "op": "OpEval",
+    "file": "main.gno",
+    "line": 28,
+    "function": "main",
+    "realm": "gno.land/r/demo/state",
+    "stack": 2,
+    "gas": 6347
+  },
+  {
+    "instruction": 0,
+    "op": "OpEval",
+    "file": "main.gno",
+    "line": 28,
+    "function": "main",
+    "realm": "gno.land/r/demo/state",
+    "stack": 3,
+    "gas": 6429
+  },
+  {
+    "instruction": 0,
+    "op": "OpEval",
+    "file": "main.gno",
+    "line": 28,
+    "function": "main",
+    "realm": "gno.land/r/demo/state",
+    "stack": 3,
+    "gas": 6429
+  },
+  {
+    "instruction": 0,
+    "op": "OpPrecall",
+    "file": "main.gno",
+    "line": 28,
+    "function": "main",
+    "realm": "gno.land/r/demo/state",
+    "stack": 4,
+    "gas": 6523
+  },
+  {
+    "instruction": 0,
+    "op": "OpPrecall",
+    "file": "main.gno",
+    "line": 28,
+    "function": "main",
+    "realm": "gno.land/r/demo/state",
+    "stack": 4,
+    "gas": 6523
+  },
+  {
+    "instruction": 0,
+    "op": "OpCall",
+    "file": "main.gno",
+    "line": 26,
+    "function": "println",
+    "realm": "gno.land/r/demo/state",
+    "stack": 4,
+    "gas": 6701
+  },
+  {
+    "instruction": 0,
+    "op": "OpCall",
+    "file": "main.gno",
+    "line": 26,
+    "function": "println",
+    "realm": "gno.land/r/demo/state",
+    "stack": 4,
+    "gas": 6701
+  },
+  {
+    "instruction": 0,
+    "op": "OpPopResults",
+    "file": "main.gno",
+    "line": 26,
+    "function": "main",
+    "realm": "gno.land/r/demo/state",
+    "stack": 1,
+    "gas": 12217
+  },
+  {
+    "instruction": 0,
+    "op": "OpPopResults",
+    "file": "main.gno",
+    "line": 26,
+    "function": "main",
+    "realm": "gno.land/r/demo/state",
+    "stack": 1,
+    "gas": 12217
+  },
+  {
+    "instruction": 0,
+    "op": "OpBody",
+    "file": "main.gno",
+    "line": 26,
+    "function": "main",
+    "realm": "gno.land/r/demo/state",
+    "stack": 1,
+    "gas": 12218
+  },
+  {
+    "instruction": 0,
+    "op": "OpBody",
+    "file": "main.gno",
+    "line": 26,
+    "function": "main",
+    "realm": "gno.land/r/demo/state",
+    "stack": 1,
+    "gas": 12218
+  },
+  {
+    "instruction": 0,
+    "op": "OpEval",
+    "file": "main.gno",
+    "line": 29,
+    "function": "main",
+    "realm": "gno.land/r/demo/state",
+    "stack": 1,
+    "gas": 12291
+  },
+  {
+    "instruction": 0,
+    "op": "OpEval",
+    "file": "main.gno",
+    "line": 29,
+    "function": "main",
+    "realm": "gno.land/r/demo/state",
+    "stack": 1,
+    "gas": 12291
+  },
+  {
+    "instruction": 0,
+    "op": "OpEval",
+    "file": "main.gno",
+    "line": 29,
+    "function": "main",
+    "realm": "gno.land/r/demo/state",
+    "stack": 1,
+    "gas": 12373
+  },
+  {
+    "instruction": 0,
+    "op": "OpEval",
+    "file": "main.gno",
+    "line": 29,
+    "function": "main",
+    "realm": "gno.land/r/demo/state",
+    "stack": 1,
+    "gas": 12373
+  },
+  {
+    "instruction": 0,
+    "op": "OpEval",
+    "file": "main.gno",
+    "line": 29,
+    "function": "main",
+    "realm": "gno.land/r/demo/state",
+    "stack": 2,
+    "gas": 12467
+  },
+  {
+    "instruction": 0,
+    "op": "OpEval",
+    "file": "main.gno",
+    "line": 29,
+    "function": "main",
+    "realm": "gno.land/r/demo/state",
+    "stack": 2,
+    "gas": 12467
+  },
+  {
+    "instruction": 0,
+    "op": "OpPrecall",
+    "file": "main.gno",
+    "line": 29,
+    "function": "main",
+    "realm": "gno.land/r/demo/state",
+    "stack": 3,
+    "gas": 12549
+  },
+  {
+    "instruction": 0,
+    "op": "OpPrecall",
+    "file": "main.gno",
+    "line": 29,
+    "function": "main",
+    "realm": "gno.land/r/demo/state",
+    "stack": 3,
+    "gas": 12549
+  },
+  {
+    "instruction": 0,
+    "op": "OpCall",
+    "file": "main.gno",
+    "line": 26,
+    "function": "bump",
+    "realm": "gno.land/r/demo/state",
+    "stack": 3,
+    "gas": 12727
+  },
+  {
+    "instruction": 0,
+    "op": "OpCall",
+    "file": "main.gno",
+    "line": 26,
+    "function": "bump",
+    "realm": "gno.land/r/demo/state",
+    "stack": 3,
+    "gas": 12727
+  },
+  {
+    "instruction": 0,
+    "op": "OpBody",
+    "file": "main.gno",
+    "line": 8,
+    "function": "bump",
+    "realm": "gno.land/r/demo/state",
+    "stack": 2,
+    "gas": 12920
+  },
+  {
+    "instruction": 0,
+    "op": "OpBody",
+    "file": "main.gno",
+    "line": 8,
+    "function": "bump",
+    "realm": "gno.land/r/demo/state",
+    "stack": 2,
+    "gas": 12920
+  },
+  {
+    "instruction": 0,
+    "op": "OpEval",
+    "file": "main.gno",
+    "line": 9,
+    "function": "bump",
+    "realm": "gno.land/r/demo/state",
+    "stack": 2,
+    "gas": 12993
+  },
+  {
+    "instruction": 0,
+    "op": "OpEval",
+    "file": "main.gno",
+    "line": 9,
+    "function": "bump",
+    "realm": "gno.land/r/demo/state",
+    "stack": 2,
+    "gas": 12993
+  },
+  {
+    "instruction": 0,
+    "op": "OpEval",
+    "file": "main.gno",
+    "line": 9,
+    "function": "bump",
+    "realm": "gno.land/r/demo/state",
+    "stack": 2,
+    "gas": 13075
+  },
+  {
+    "instruction": 0,
+    "op": "OpEval",
+    "file": "main.gno",
+    "line": 9,
+    "function": "bump",
+    "realm": "gno.land/r/demo/state",
+    "stack": 2,
+    "gas": 13075
+  },
+  {
+    "instruction": 0,
+    "op": "OpEval",
+    "file": "main.gno",
+    "line": 9,
+    "function": "bump",
+    "realm": "gno.land/r/demo/state",
+    "stack": 3,
+    "gas": 13169
+  },
+  {
+    "instruction": 0,
+    "op": "OpEval",
+    "file": "main.gno",
+    "line": 9,
+    "function": "bump",
+    "realm": "gno.land/r/demo/state",
+    "stack": 3,
+    "gas": 13169
+  },
+  {
+    "instruction": 0,
+    "op": "OpAdd",
+    "file": "main.gno",
+    "line": 9,
+    "function": "bump",
+    "realm": "gno.land/r/demo/state",
+    "stack": 4,
+    "gas": 13255
+  },
+  {
+    "instruction": 0,
+    "op": "OpAdd",
+    "file": "main.gno",
+    "line": 9,
+    "function": "bump",
+    "realm": "gno.land/r/demo/state",
+    "stack": 4,
+    "gas": 13255
+  },
+  {
+    "instruction": 0,
+    "op": "OpAssign",
+    "file": "main.gno",
+    "line": 9,
+    "function": "bump",
+    "realm": "gno.land/r/demo/state",
+    "stack": 3,
+    "gas": 13336
+  },
+  {
+    "instruction": 0,
+    "op": "OpAssign",
+    "file": "main.gno",
+    "line": 9,
+    "function": "bump",
+    "realm": "gno.land/r/demo/state",
+    "stack": 3,
+    "gas": 13336
+  },
+  {
+    "instruction": 0,
+    "op": "OpBody",
+    "file": "main.gno",
+    "line": 8,
+    "function": "bump",
+    "realm": "gno.land/r/demo/state",
+    "stack": 2,
+    "gas": 13511
+  },
+  {
+    "instruction": 0,
+    "op": "OpBody",
+    "file": "main.gno",
+    "line": 8,
+    "function": "bump",
+    "realm": "gno.land/r/demo/state",
+    "stack": 2,
+    "gas": 13511
+  },
+  {
+    "instruction": 0,
+    "op": "OpEval",
+    "file": "main.gno",
+    "line": 10,
+    "function": "bump",
+    "realm": "gno.land/r/demo/state",
+    "stack": 2,
+    "gas": 13584
+  },
+  {
+    "instruction": 0,
+    "op": "OpEval",
+    "file": "main.gno",
+    "line": 10,
+    "function": "bump",
+    "realm": "gno.land/r/demo/state",
+    "stack": 2,
+    "gas": 13584
+  },
+  {
+    "instruction": 0,
+    "op": "OpEval",
+    "file": "main.gno",
+    "line": 10,
+    "function": "bump",
+    "realm": "gno.land/r/demo/state",
+    "stack": 2,
+    "gas": 13666
+  },
+  {
+    "instruction": 0,
+    "op": "OpEval",
+    "file": "main.gno",
+    "line": 10,
+    "function": "bump",
+    "realm": "gno.land/r/demo/state",
+    "stack": 2,
+    "gas": 13666
+  },
+  {
+    "instruction": 0,
+    "op": "OpEval",
+    "file": "main.gno",
+    "line": 10,
+    "function": "bump",
+    "realm": "gno.land/r/demo/state",
+    "stack": 3,
+    "gas": 13760
+  },
+  {
+    "instruction": 0,
+    "op": "OpEval",
+    "file": "main.gno",
+    "line": 10,
+    "function": "bump",
+    "realm": "gno.land/r/demo/state",
+    "stack": 3,
+    "gas": 13760
+  },
+  {
+    "instruction": 0,
+    "op": "OpAdd",
+    "file": "main.gno",
+    "line": 10,
+    "function": "bump",
+    "realm": "gno.land/r/demo/state",
+    "stack": 4,
+    "gas": 13846
+  },
+  {
+    "instruction": 0,
+    "op": "OpAdd",
+    "file": "main.gno",
+    "line": 10,
+    "function": "bump",
+    "realm": "gno.land/r/demo/state",
+    "stack": 4,
+    "gas": 13846
+  },
+  {
+    "instruction": 0,
+    "op": "OpAssign",
+    "file": "main.gno",
+    "line": 10,
+    "function": "bump",
+    "realm": "gno.land/r/demo/state",
+    "stack": 3,
+    "gas": 13927
+  },
+  {
+    "instruction": 0,
+    "op": "OpAssign",
+    "file": "main.gno",
+    "line": 10,
+    "function": "bump",
+    "realm": "gno.land/r/demo/state",
+    "stack": 3,
+    "gas": 13927
+  },
+  {
+    "instruction": 0,
+    "op": "OpBody",
+    "file": "main.gno",
+    "line": 8,
+    "function": "bump",
+    "realm": "gno.land/r/demo/state",
+    "stack": 2,
+    "gas": 14102
+  },
+  {
+    "instruction": 0,
+    "op": "OpBody",
+    "file": "main.gno",
+    "line": 8,
+    "function": "bump",
+    "realm": "gno.land/r/demo/state",
+    "stack": 2,
+    "gas": 14102
+  },
+  {
+    "instruction": 0,
+    "op": "OpExec",
+    "file": "main.gno",
+    "line": 8,
+    "function": "bump",
+    "realm": "gno.land/r/demo/state",
+    "stack": 2,
+    "gas": 14175
+  },
+  {
+    "instruction": 0,
+    "op": "OpExec",
+    "file": "main.gno",
+    "line": 8,
+    "function": "bump",
+    "realm": "gno.land/r/demo/state",
+    "stack": 2,
+    "gas": 14175
+  },
+  {
+    "instruction": 0,
+    "op": "OpReturnFromBlock",
+    "file": "main.gno",
+    "line": 8,
+    "function": "bump",
+    "realm": "gno.land/r/demo/state",
+    "stack": 2,
+    "gas": 14305
+  },
+  {
+    "instruction": 0,
+    "op": "OpReturnFromBlock",
+    "file": "main.gno",
+    "line": 8,
+    "function": "bump",
+    "realm": "gno.land/r/demo/state",
+    "stack": 2,
+    "gas": 14305
+  },
+  {
+    "instruction": 0,
+    "op": "OpPopResults",
+    "file": "main.gno",
+    "line": 26,
+    "function": "main",
+    "realm": "gno.land/r/demo/state",
+    "stack": 1,
+    "gas": 14472
+  },
+  {
+    "instruction": 0,
+    "op": "OpPopResults",
+    "file": "main.gno",
+    "line": 26,
+    "function": "main",
+    "realm": "gno.land/r/demo/state",
+    "stack": 1,
+    "gas": 14472
+  },
+  {
+    "instruction": 0,
+    "op": "OpBody",
+    "file": "main.gno",
+    "line": 26,
+    "function": "main",
+    "realm": "gno.land/r/demo/state",
+    "stack": 1,
+    "gas": 14473
+  },
+  {
+    "instruction": 0,
+    "op": "OpBody",
+    "file": "main.gno",
+    "line": 26,
+    "function": "main",
+    "realm": "gno.land/r/demo/state",
+    "stack": 1,
+    "gas": 14473
+  },
+  {
+    "instruction": 0,
+    "op": "OpEval",
+    "file": "main.gno",
+    "line": 30,
+    "function": "main",
+    "realm": "gno.land/r/demo/state",
+    "stack": 1,
+    "gas": 14546
+  },
+  {
+    "instruction": 0,
+    "op": "OpEval",
+    "file": "main.gno",
+    "line": 30,
+    "function": "main",
+    "realm": "gno.land/r/demo/state",
+    "stack": 1,
+    "gas": 14546
+  },
+  {
+    "instruction": 0,
+    "op": "OpEval",
+    "file": "main.gno",
+    "line": 30,
+    "function": "main",
+    "realm": "gno.land/r/demo/state",
+    "stack": 1,
+    "gas": 14628
+  },
+  {
+    "instruction": 0,
+    "op": "OpEval",
+    "file": "main.gno",
+    "line": 30,
+    "function": "main",
+    "realm": "gno.land/r/demo/state",
+    "stack": 1,
+    "gas": 14628
+  },
+  {
+    "instruction": 0,
+    "op": "OpEval",
+    "file": "main.gno",
+    "line": 30,
+    "function": "main",
+    "realm": "gno.land/r/demo/state",
+    "stack": 2,
+    "gas": 14710
+  },
+  {
+    "instruction": 0,
+    "op": "OpEval",
+    "file": "main.gno",
+    "line": 30,
+    "function": "main",
+    "realm": "gno.land/r/demo/state",
+    "stack": 2,
+    "gas": 14710
+  },
+  {
+    "instruction": 0,
+    "op": "OpEval",
+    "file": "main.gno",
+    "line": 30,
+    "function": "main",
+    "realm": "gno.land/r/demo/state",
+    "stack": 3,
+    "gas": 14792
+  },
+  {
+    "instruction": 0,
+    "op": "OpEval",
+    "file": "main.gno",
+    "line": 30,
+    "function": "main",
+    "realm": "gno.land/r/demo/state",
+    "stack": 3,
+    "gas": 14792
+  },
+  {
+    "instruction": 0,
+    "op": "OpEval",
+    "file": "main.gno",
+    "line": 30,
+    "function": "main",
+    "realm": "gno.land/r/demo/state",
+    "stack": 4,
+    "gas": 14886
+  },
+  {
+    "instruction": 0,
+    "op": "OpEval",
+    "file": "main.gno",
+    "line": 30,
+    "function": "main",
+    "realm": "gno.land/r/demo/state",
+    "stack": 4,
+    "gas": 14886
+  },
+  {
+    "instruction": 0,
+    "op": "OpPrecall",
+    "file": "main.gno",
+    "line": 30,
+    "function": "main",
+    "realm": "gno.land/r/demo/state",
+    "stack": 5,
+    "gas": 14980
+  },
+  {
+    "instruction": 0,
+    "op": "OpPrecall",
+    "file": "main.gno",
+    "line": 30,
+    "function": "main",
+    "realm": "gno.land/r/demo/state",
+    "stack": 5,
+    "gas": 14980
+  },
+  {
+    "instruction": 0,
+    "op": "OpCall",
+    "file": "main.gno",
+    "line": 26,
+    "function": "println",
+    "realm": "gno.land/r/demo/state",
+    "stack": 5,
+    "gas": 15158
+  },
+  {
+    "instruction": 0,
+    "op": "OpCall",
+    "file": "main.gno",
+    "line": 26,
+    "function": "println",
+    "realm": "gno.land/r/demo/state",
+    "stack": 5,
+    "gas": 15158
+  },
+  {
+    "instruction": 0,
+    "op": "OpPopResults",
+    "file": "main.gno",
+    "line": 26,
+    "function": "main",
+    "realm": "gno.land/r/demo/state",
+    "stack": 1,
+    "gas": 21410
+  },
+  {
+    "instruction": 0,
+    "op": "OpPopResults",
+    "file": "main.gno",
+    "line": 26,
+    "function": "main",
+    "realm": "gno.land/r/demo/state",
+    "stack": 1,
+    "gas": 21410
+  },
+  {
+    "instruction": 0,
+    "op": "OpBody",
+    "file": "main.gno",
+    "line": 26,
+    "function": "main",
+    "realm": "gno.land/r/demo/state",
+    "stack": 1,
+    "gas": 21411
+  },
+  {
+    "instruction": 0,
+    "op": "OpBody",
+    "file": "main.gno",
+    "line": 26,
+    "function": "main",
+    "realm": "gno.land/r/demo/state",
+    "stack": 1,
+    "gas": 21411
+  },
+  {
+    "instruction": 0,
+    "op": "OpEval",
+    "file": "main.gno",
+    "line": 31,
+    "function": "main",
+    "realm": "gno.land/r/demo/state",
+    "stack": 1,
+    "gas": 21484
+  },
+  {
+    "instruction": 0,
+    "op": "OpEval",
+    "file": "main.gno",
+    "line": 31,
+    "function": "main",
+    "realm": "gno.land/r/demo/state",
+    "stack": 1,
+    "gas": 21484
+  },
+  {
+    "instruction": 0,
+    "op": "OpEval",
+    "file": "main.gno",
+    "line": 31,
+    "function": "main",
+    "realm": "gno.land/r/demo/state",
+    "stack": 1,
+    "gas": 21566
+  },
+  {
+    "instruction": 0,
+    "op": "OpEval",
+    "file": "main.gno",
+    "line": 31,
+    "function": "main",
+    "realm": "gno.land/r/demo/state",
+    "stack": 1,
+    "gas": 21566
+  },
+  {
+    "instruction": 0,
+    "op": "OpPrecall",
+    "file": "main.gno",
+    "line": 31,
+    "function": "main",
+    "realm": "gno.land/r/demo/state",
+    "stack": 2,
+    "gas": 21660
+  },
+  {
+    "instruction": 0,
+    "op": "OpPrecall",
+    "file": "main.gno",
+    "line": 31,
+    "function": "main",
+    "realm": "gno.land/r/demo/state",
+    "stack": 2,
+    "gas": 21660
+  },
+  {
+    "instruction": 0,
+    "op": "OpCall",
+    "file": "main.gno",
+    "line": 31,
+    "function": "safe",
+    "realm": "gno.land/r/demo/state",
+    "stack": 2,
+    "gas": 21838
+  },
+  {
+    "instruction": 0,
+    "op": "OpCall",
+    "file": "main.gno",
+    "line": 31,
+    "function": "safe",
+    "realm": "gno.land/r/demo/state",
+    "stack": 2,
+    "gas": 21838
+  },
+  {
+    "instruction": 0,
+    "op": "OpBody",
+    "file": "main.gno",
+    "line": 13,
+    "function": "safe",
+    "realm": "gno.land/r/demo/state",
+    "stack": 2,
+    "gas": 22052
+  },
+  {
+    "instruction": 0,
+    "op": "OpBody",
+    "file": "main.gno",
+    "line": 13,
+    "function": "safe",
+    "realm": "gno.land/r/demo/state",
+    "stack": 2,
+    "gas": 22052
+  },
+  {
+    "instruction": 0,
+    "op": "OpEval",
+    "file": "main.gno",
+    "line": 14,
+    "function": "safe",
+    "realm": "gno.land/r/demo/state",
+    "stack": 2,
+    "gas": 22125
+  },
+  {
+    "instruction": 0,
+    "op": "OpEval",
+    "file": "main.gno",
+    "line": 14,
+    "function": "safe",
+    "realm": "gno.land/r/demo/state",
+    "stack": 2,
+    "gas": 22125
+  },
+  {
+    "instruction": 0,
+    "op": "OpDefine",
+    "file": "main.gno",
+    "line": 14,
+    "function": "safe",
+    "realm": "gno.land/r/demo/state",
+    "stack": 3,
+    "gas": 22207
+  },
+  {
+    "instruction": 0,
+    "op": "OpDefine",
+    "file": "main.gno",
+    "line": 14,
+    "function": "safe",
+    "realm": "gno.land/r/demo/state",
+    "stack": 3,
+    "gas": 22207
+  },
+  {
+    "instruction": 0,
+    "op": "OpBody",
+    "file": "main.gno",
+    "line": 13,
+    "function": "safe",
+    "realm": "gno.land/r/demo/state",
+    "stack": 2,
+    "gas": 22400
+  },
+  {
+    "instruction": 0,
+    "op": "OpBody",
+    "file": "main.gno",
+    "line": 13,
+    "function": "safe",
+    "realm": "gno.land/r/demo/state",
+    "stack": 2,
+    "gas": 22400
+  },
+  {
+    "instruction": 0,
+    "op": "OpEval",
+    "file": "main.gno",
+    "line": 15,
+    "function": "safe",
+    "realm": "gno.land/r/demo/state",
+    "stack": 2,
+    "gas": 22473
+  },
+  {
+    "instruction": 0,
+    "op": "OpEval",
+    "file": "main.gno",
+    "line": 15,
+    "function": "safe",
+    "realm": "gno.land/r/demo/state",
+    "stack": 2,
+    "gas": 22473
+  },
+  {
+    "instruction": 0,
+    "op": "OpEval",
+    "file": "main.gno",
+    "line": 15,
+    "function": "safe",
+    "realm": "gno.land/r/demo/state",
+    "stack": 2,
+    "gas": 22555
+  },
+  {
+    "instruction": 0,
+    "op": "OpEval",
+    "file": "main.gno",
+    "line": 15,
+    "function": "safe",
+    "realm": "gno.land/r/demo/state",
+    "stack": 2,
+    "gas": 22555
+  },
+  {
+    "instruction": 0,
+    "op": "OpEval",
+    "file": "main.gno",
+    "line": 15,
+    "function": "safe",
+    "realm": "gno.land/r/demo/state",
+    "stack": 2,
+    "gas": 22637
+  },
+  {
+    "instruction": 0,
+    "op": "OpEval",
+    "file": "main.gno",
+    "line": 15,
+    "function": "safe",
+    "realm": "gno.land/r/demo/state",
+    "stack": 2,
+    "gas": 22637
+  },
+  {
+    "instruction": 0,
+    "op": "OpFuncType",
+    "file": "main.gno",
+    "line": 15,
+    "function": "safe",
+    "realm": "gno.land/r/demo/state",
+    "stack": 2,
+    "gas": 22719
+  },
+  {
+    "instruction": 0,
+    "op": "OpFuncType",
+    "file": "main.gno",
+    "line": 15,
+    "function": "safe",
+    "realm": "gno.land/r/demo/state",
+    "stack": 2,
+    "gas": 22719
+  },
+  {
+    "instruction": 0,
+    "op": "OpFuncLit",
+    "file": "main.gno",
+    "line": 15,
+    "function": "safe",
+    "realm": "gno.land/r/demo/state",
+    "stack": 3,
+    "gas": 23002
+  },
+  {
+    "instruction": 0,
+    "op": "OpFuncLit",
+    "file": "main.gno",
+    "line": 15,
+    "function": "safe",
+    "realm": "gno.land/r/demo/state",
+    "stack": 3,
+    "gas": 23002
+  },
+  {
+    "instruction": 0,
+    "op": "OpPrecall",
+    "file": "main.gno",
+    "line": 15,
+    "function": "safe",
+    "realm": "gno.land/r/demo/state",
+    "stack": 3,
+    "gas": 23418
+  },
+  {
+    "instruction": 0,
+    "op": "OpPrecall",
+    "file": "main.gno",
+    "line": 15,
+    "function": "safe",
+    "realm": "gno.land/r/demo/state",
+    "stack": 3,
+    "gas": 23418
+  },
+  {
+    "instruction": 0,
+    "op": "OpCall",
+    "file": "main.gno",
+    "line": 13,
+    "realm": "gno.land/r/demo/state",
+    "stack": 3,
+    "gas": 23596
+  },
+  {
+    "instruction": 0,
+    "op": "OpCall",
+    "file": "main.gno",
+    "line": 13,
+    "realm": "gno.land/r/demo/state",
+    "stack": 3,
+    "gas": 23596
+  },
+  {
+    "instruction": 0,
+    "op": "OpBody",
+    "file": "main.gno",
+    "line": 15,
+    "realm": "gno.land/r/demo/state",
+    "stack": 3,
+    "gas": 24033
+  },
+  {
+    "instruction": 0,
+    "op": "OpBody",
+    "file": "main.gno",
+    "line": 15,
+    "realm": "gno.land/r/demo/state",
+    "stack": 3,
+    "gas": 24033
+  },
+  {
+    "instruction": 0,
+    "op": "OpEval",
+    "file": "main.gno",
+    "line": 16,
+    "realm": "gno.land/r/demo/state",
+    "stack": 3,
+    "gas": 24106
+  },
+  {
+    "instruction": 0,
+    "op": "OpEval",
+    "file": "main.gno",
+    "line": 16,
+    "realm": "gno.land/r/demo/state",
+    "stack": 3,
+    "gas": 24106
+  },
+  {
+    "instruction": 0,
+    "op": "OpEval",
+    "file": "main.gno",
+    "line": 16,
+    "realm": "gno.land/r/demo/state",
+    "stack": 3,
+    "gas": 24188
+  },
+  {
+    "instruction": 0,
+    "op": "OpEval",
+    "file": "main.gno",
+    "line": 16,
+    "realm": "gno.land/r/demo/state",
+    "stack": 3,
+    "gas": 24188
+  },
+  {
+    "instruction": 0,
+    "op": "OpFuncType",
+    "file": "main.gno",
+    "line": 16,
+    "realm": "gno.land/r/demo/state",
+    "stack": 3,
+    "gas": 24270
+  },
+  {
+    "instruction": 0,
+    "op": "OpFuncType",
+    "file": "main.gno",
+    "line": 16,
+    "realm": "gno.land/r/demo/state",
+    "stack": 3,
+    "gas": 24270
+  },
+  {
+    "instruction": 0,
+    "op": "OpFuncLit",
+    "file": "main.gno",
+    "line": 16,
+    "realm": "gno.land/r/demo/state",
+    "stack": 4,
+    "gas": 24553
+  },
+  {
+    "instruction": 0,
+    "op": "OpFuncLit",
+    "file": "main.gno",
+    "line": 16,
+    "realm": "gno.land/r/demo/state",
+    "stack": 4,
+    "gas": 24553
+  },
+  {
+    "instruction": 0,
+    "op": "OpDefer",
+    "file": "main.gno",
+    "line": 16,
+    "realm": "gno.land/r/demo/state",
+    "stack": 4,
+    "gas": 24969
+  },
+  {
+    "instruction": 0,
+    "op": "OpDefer",
+    "file": "main.gno",
+    "line": 16,
+    "realm": "gno.land/r/demo/state",
+    "stack": 4,
+    "gas": 24969
+  },
+  {
+    "instruction": 0,
+    "op": "OpBody",
+    "file": "main.gno",
+    "line": 15,
+    "realm": "gno.land/r/demo/state",
+    "stack": 3,
+    "gas": 25080
+  },
+  {
+    "instruction": 0,
+    "op": "OpBody",
+    "file": "main.gno",
+    "line": 15,
+    "realm": "gno.land/r/demo/state",
+    "stack": 3,
+    "gas": 25080
+  },
+  {
+    "instruction": 0,
+    "op": "OpEval",
+    "file": "main.gno",
+    "line": 21,
+    "realm": "gno.land/r/demo/state",
+    "stack": 3,
+    "gas": 25153
+  },
+  {
+    "instruction": 0,
+    "op": "OpEval",
+    "file": "main.gno",
+    "line": 21,
+    "realm": "gno.land/r/demo/state",
+    "stack": 3,
+    "gas": 25153
+  },
+  {
+    "instruction": 0,
+    "op": "OpEval",
+    "file": "main.gno",
+    "line": 21,
+    "realm": "gno.land/r/demo/state",
+    "stack": 3,
+    "gas": 25235
+  },
+  {
+    "instruction": 0,
+    "op": "OpEval",
+    "file": "main.gno",
+    "line": 21,
+    "realm": "gno.land/r/demo/state",
+    "stack": 3,
+    "gas": 25235
+  },
+  {
+    "instruction": 0,
+    "op": "OpEval",
+    "file": "main.gno",
+    "line": 21,
+    "realm": "gno.land/r/demo/state",
+    "stack": 4,
+    "gas": 25317
+  },
+  {
+    "instruction": 0,
+    "op": "OpEval",
+    "file": "main.gno",
+    "line": 21,
+    "realm": "gno.land/r/demo/state",
+    "stack": 4,
+    "gas": 25317
+  },
+  {
+    "instruction": 0,
+    "op": "OpPrecall",
+    "file": "main.gno",
+    "line": 21,
+    "realm": "gno.land/r/demo/state",
+    "stack": 5,
+    "gas": 25399
+  },
+  {
+    "instruction": 0,
+    "op": "OpPrecall",
+    "file": "main.gno",
+    "line": 21,
+    "realm": "gno.land/r/demo/state",
+    "stack": 5,
+    "gas": 25399
+  },
+  {
+    "instruction": 0,
+    "op": "OpCall",
+    "file": "main.gno",
+    "line": 15,
+    "function": "panic",
+    "realm": "gno.land/r/demo/state",
+    "stack": 5,
+    "gas": 25577
+  },
+  {
+    "instruction": 0,
+    "op": "OpCall",
+    "file": "main.gno",
+    "line": 15,
+    "function": "panic",
+    "realm": "gno.land/r/demo/state",
+    "stack": 5,
+    "gas": 25577
+  },
+  {
+    "instruction": 0,
+    "op": "OpBody",
+    "file": "main.gno",
+    "line": 16,
+    "realm": "gno.land/r/demo/state",
+    "stack": 4,
+    "gas": 29132
+  },
+  {
+    "instruction": 0,
+    "op": "OpBody",
+    "file": "main.gno",
+    "line": 16,
+    "realm": "gno.land/r/demo/state",
+    "stack": 4,
+    "gas": 29132
+  },
+  {
+    "instruction": 0,
+    "op": "OpExec",
+    "file": "main.gno",
+    "line": 17,
+    "realm": "gno.land/r/demo/state",
+    "stack": 4,
+    "gas": 29568
+  },
+  {
+    "instruction": 0,
+    "op": "OpExec",
+    "file": "main.gno",
+    "line": 17,
+    "realm": "gno.land/r/demo/state",
+    "stack": 4,
+    "gas": 29568
+  },
+  {
+    "instruction": 0,
+    "op": "OpEval",
+    "file": "main.gno",
+    "line": 17,
+    "realm": "gno.land/r/demo/state",
+    "stack": 4,
+    "gas": 29698
+  },
+  {
+    "instruction": 0,
+    "op": "OpEval",
+    "file": "main.gno",
+    "line": 17,
+    "realm": "gno.land/r/demo/state",
+    "stack": 4,
+    "gas": 29698
+  },
+  {
+    "instruction": 0,
+    "op": "OpEval",
+    "file": "main.gno",
+    "line": 17,
+    "realm": "gno.land/r/demo/state",
+    "stack": 4,
+    "gas": 29780
+  },
+  {
+    "instruction": 0,
+    "op": "OpEval",
+    "file": "main.gno",
+    "line": 17,
+    "realm": "gno.land/r/demo/state",
+    "stack": 4,
+    "gas": 29780
+  },
+  {
+    "instruction": 0,
+    "op": "OpPrecall",
+    "file": "main.gno",
+    "line": 17,
+    "realm": "gno.land/r/demo/state",
+    "stack": 5,
+    "gas": 29862
+  },
+  {
+    "instruction": 0,
+    "op": "OpPrecall",
+    "file": "main.gno",
+    "line": 17,
+    "realm": "gno.land/r/demo/state",
+    "stack": 5,
+    "gas": 29862
+  },
+  {
+    "instruction": 0,
+    "op": "OpCall",
+    "file": "main.gno",
+    "line": 17,
+    "function": "recover",
+    "realm": "gno.land/r/demo/state",
+    "stack": 5,
+    "gas": 30040
+  },
+  {
+    "instruction": 0,
+    "op": "OpCall",
+    "file": "main.gno",
+    "line": 17,
+    "function": "recover",
+    "realm": "gno.land/r/demo/state",
+    "stack": 5,
+    "gas": 30040
+  },
+  {
+    "instruction": 0,
+    "op": "OpCallNativeBody",
+    "file": "",
+    "line": 17,
+    "function": "recover",
+    "realm": "gno.land/r/demo/state",
+    "stack": 5,
+    "gas": 30443
+  },
+  {
+    "instruction": 0,
+    "op": "OpCallNativeBody",
+    "file": "",
+    "line": 17,
+    "function": "recover",
+    "realm": "gno.land/r/demo/state",
+    "stack": 5,
+    "gas": 30443
+  },
+  {
+    "instruction": 0,
+    "op": "OpReturn",
+    "file": "",
+    "line": 17,
+    "function": "recover",
+    "realm": "gno.land/r/demo/state",
+    "stack": 6,
+    "gas": 32648
+  },
+  {
+    "instruction": 0,
+    "op": "OpReturn",
+    "file": "",
+    "line": 17,
+    "function": "recover",
+    "realm": "gno.land/r/demo/state",
+    "stack": 6,
+    "gas": 32648
+  },
+  {
+    "instruction": 0,
+    "op": "OpDefine",
+    "file": "main.gno",
+    "line": 17,
+    "realm": "gno.land/r/demo/state",
+    "stack": 5,
+    "gas": 32785
+  },
+  {
+    "instruction": 0,
+    "op": "OpDefine",
+    "file": "main.gno",
+    "line": 17,
+    "realm": "gno.land/r/demo/state",
+    "stack": 5,
+    "gas": 32785
+  },
+  {
+    "instruction": 0,
+    "op": "OpEval",
+    "file": "main.gno",
+    "line": 17,
+    "realm": "gno.land/r/demo/state",
+    "stack": 4,
+    "gas": 32978
+  },
+  {
+    "instruction": 0,
+    "op": "OpEval",
+    "file": "main.gno",
+    "line": 17,
+    "realm": "gno.land/r/demo/state",
+    "stack": 4,
+    "gas": 32978
+  },
+  {
+    "instruction": 0,
+    "op": "OpEval",
+    "file": "main.gno",
+    "line": 17,
+    "realm": "gno.land/r/demo/state",
+    "stack": 4,
+    "gas": 33060
+  },
+  {
+    "instruction": 0,
+    "op": "OpEval",
+    "file": "main.gno",
+    "line": 17,
+    "realm": "gno.land/r/demo/state",
+    "stack": 4,
+    "gas": 33060
+  },
+  {
+    "instruction": 0,
+    "op": "OpEval",
+    "file": "main.gno",
+    "line": 17,
+    "realm": "gno.land/r/demo/state",
+    "stack": 5,
+    "gas": 33146
+  },
+  {
+    "instruction": 0,
+    "op": "OpEval",
+    "file": "main.gno",
+    "line": 17,
+    "realm": "gno.land/r/demo/state",
+    "stack": 5,
+    "gas": 33146
+  },
+  {
+    "instruction": 0,
+    "op": "OpNeq",
+    "file": "main.gno",
+    "line": 17,
+    "realm": "gno.land/r/demo/state",
+    "stack": 6,
+    "gas": 33228
+  },
+  {
+    "instruction": 0,
+    "op": "OpNeq",
+    "file": "main.gno",
+    "line": 17,
+    "realm": "gno.land/r/demo/state",
+    "stack": 6,
+    "gas": 33228
+  },
+  {
+    "instruction": 0,
+    "op": "OpIfCond",
+    "file": "main.gno",
+    "line": 17,
+    "realm": "gno.land/r/demo/state",
+    "stack": 5,
+    "gas": 33311
+  },
+  {
+    "instruction": 0,
+    "op": "OpIfCond",
+    "file": "main.gno",
+    "line": 17,
+    "realm": "gno.land/r/demo/state",
+    "stack": 5,
+    "gas": 33311
+  },
+  {
+    "instruction": 0,
+    "op": "OpBody",
+    "file": "main.gno",
+    "line": 17,
+    "realm": "gno.land/r/demo/state",
+    "stack": 4,
+    "gas": 33398
+  },
+  {
+    "instruction": 0,
+    "op": "OpBody",
+    "file": "main.gno",
+    "line": 17,
+    "realm": "gno.land/r/demo/state",
+    "stack": 4,
+    "gas": 33398
+  },
+  {
+    "instruction": 0,
+    "op": "OpEval",
+    "file": "main.gno",
+    "line": 18,
+    "realm": "gno.land/r/demo/state",
+    "stack": 4,
+    "gas": 33471
+  },
+  {
+    "instruction": 0,
+    "op": "OpEval",
+    "file": "main.gno",
+    "line": 18,
+    "realm": "gno.land/r/demo/state",
+    "stack": 4,
+    "gas": 33471
+  },
+  {
+    "instruction": 0,
+    "op": "OpEval",
+    "file": "main.gno",
+    "line": 18,
+    "realm": "gno.land/r/demo/state",
+    "stack": 4,
+    "gas": 33553
+  },
+  {
+    "instruction": 0,
+    "op": "OpEval",
+    "file": "main.gno",
+    "line": 18,
+    "realm": "gno.land/r/demo/state",
+    "stack": 4,
+    "gas": 33553
+  },
+  {
+    "instruction": 0,
+    "op": "OpEval",
+    "file": "main.gno",
+    "line": 18,
+    "realm": "gno.land/r/demo/state",
+    "stack": 5,
+    "gas": 33635
+  },
+  {
+    "instruction": 0,
+    "op": "OpEval",
+    "file": "main.gno",
+    "line": 18,
+    "realm": "gno.land/r/demo/state",
+    "stack": 5,
+    "gas": 33635
+  },
+  {
+    "instruction": 0,
+    "op": "OpEval",
+    "file": "main.gno",
+    "line": 18,
+    "realm": "gno.land/r/demo/state",
+    "stack": 5,
+    "gas": 33717
+  },
+  {
+    "instruction": 0,
+    "op": "OpEval",
+    "file": "main.gno",
+    "line": 18,
+    "realm": "gno.land/r/demo/state",
+    "stack": 5,
+    "gas": 33717
+  },
+  {
+    "instruction": 0,
+    "op": "OpEval",
+    "file": "main.gno",
+    "line": 18,
+    "realm": "gno.land/r/demo/state",
+    "stack": 6,
+    "gas": 33803
+  },
+  {
+    "instruction": 0,
+    "op": "OpEval",
+    "file": "main.gno",
+    "line": 18,
+    "realm": "gno.land/r/demo/state",
+    "stack": 6,
+    "gas": 33803
+  },
+  {
+    "instruction": 0,
+    "op": "OpTypeAssert1",
+    "file": "main.gno",
+    "line": 18,
+    "realm": "gno.land/r/demo/state",
+    "stack": 7,
+    "gas": 33885
+  },
+  {
+    "instruction": 0,
+    "op": "OpTypeAssert1",
+    "file": "main.gno",
+    "line": 18,
+    "realm": "gno.land/r/demo/state",
+    "stack": 7,
+    "gas": 33885
+  },
+  {
+    "instruction": 0,
+    "op": "OpAdd",
+    "file": "main.gno",
+    "line": 18,
+    "realm": "gno.land/r/demo/state",
+    "stack": 6,
+    "gas": 33968
+  },
+  {
+    "instruction": 0,
+    "op": "OpAdd",
+    "file": "main.gno",
+    "line": 18,
+    "realm": "gno.land/r/demo/state",
+    "stack": 6,
+    "gas": 33968
+  },
+  {
+    "instruction": 0,
+    "op": "OpAssign",
+    "file": "main.gno",
+    "line": 18,
+    "realm": "gno.land/r/demo/state",
+    "stack": 5,
+    "gas": 34191
+  },
+  {
+    "instruction": 0,
+    "op": "OpAssign",
+    "file": "main.gno",
+    "line": 18,
+    "realm": "gno.land/r/demo/state",
+    "stack": 5,
+    "gas": 34191
+  },
+  {
+    "instruction": 0,
+    "op": "OpBody",
+    "file": "main.gno",
+    "line": 17,
+    "realm": "gno.land/r/demo/state",
+    "stack": 4,
+    "gas": 34366
+  },
+  {
+    "instruction": 0,
+    "op": "OpBody",
+    "file": "main.gno",
+    "line": 17,
+    "realm": "gno.land/r/demo/state",
+    "stack": 4,
+    "gas": 34366
+  },
+  {
+    "instruction": 0,
+    "op": "OpPopBlock",
+    "file": "main.gno",
+    "line": 17,
+    "realm": "gno.land/r/demo/state",
+    "stack": 4,
+    "gas": 34439
+  },
+  {
+    "instruction": 0,
+    "op": "OpPopBlock",
+    "file": "main.gno",
+    "line": 17,
+    "realm": "gno.land/r/demo/state",
+    "stack": 4,
+    "gas": 34439
+  },
+  {
+    "instruction": 0,
+    "op": "OpBody",
+    "file": "main.gno",
+    "line": 16,
+    "realm": "gno.land/r/demo/state",
+    "stack": 4,
+    "gas": 34455
+  },
+  {
+    "instruction": 0,
+    "op": "OpBody",
+    "file": "main.gno",
+    "line": 16,
+    "realm": "gno.land/r/demo/state",
+    "stack": 4,
+    "gas": 34455
+  },
+  {
+    "instruction": 0,
+    "op": "OpExec",
+    "file": "main.gno",
+    "line": 16,
+    "realm": "gno.land/r/demo/state",
+    "stack": 4,
+    "gas": 34528
+  },
+  {
+    "instruction": 0,
+    "op": "OpExec",
+    "file": "main.gno",
+    "line": 16,
+    "realm": "gno.land/r/demo/state",
+    "stack": 4,
+    "gas": 34528
+  },
+  {
+    "instruction": 0,
+    "op": "OpReturnFromBlock",
+    "file": "main.gno",
+    "line": 16,
+    "realm": "gno.land/r/demo/state",
+    "stack": 4,
+    "gas": 34658
+  },
+  {
+    "instruction": 0,
+    "op": "OpReturnFromBlock",
+    "file": "main.gno",
+    "line": 16,
+    "realm": "gno.land/r/demo/state",
+    "stack": 4,
+    "gas": 34658
+  },
+  {
+    "instruction": 0,
+    "op": "OpPopResults",
+    "file": "main.gno",
+    "line": 13,
+    "function": "safe",
+    "realm": "gno.land/r/demo/state",
+    "stack": 2,
+    "gas": 35207
+  },
+  {
+    "instruction": 0,
+    "op": "OpPopResults",
+    "file": "main.gno",
+    "line": 13,
+    "function": "safe",
+    "realm": "gno.land/r/demo/state",
+    "stack": 2,
+    "gas": 35207
+  },
+  {
+    "instruction": 0,
+    "op": "OpBody",
+    "file": "main.gno",
+    "line": 13,
+    "function": "safe",
+    "realm": "gno.land/r/demo/state",
+    "stack": 2,
+    "gas": 35208
+  },
+  {
+    "instruction": 0,
+    "op": "OpBody",
+    "file": "main.gno",
+    "line": 13,
+    "function": "safe",
+    "realm": "gno.land/r/demo/state",
+    "stack": 2,
+    "gas": 35208
+  },
+  {
+    "instruction": 0,
+    "op": "OpEval",
+    "file": "main.gno",
+    "line": 23,
+    "function": "safe",
+    "realm": "gno.land/r/demo/state",
+    "stack": 2,
+    "gas": 35281
+  },
+  {
+    "instruction": 0,
+    "op": "OpEval",
+    "file": "main.gno",
+    "line": 23,
+    "function": "safe",
+    "realm": "gno.land/r/demo/state",
+    "stack": 2,
+    "gas": 35281
+  },
+  {
+    "instruction": 0,
+    "op": "OpReturn",
+    "file": "main.gno",
+    "line": 13,
+    "function": "safe",
+    "realm": "gno.land/r/demo/state",
+    "stack": 3,
+    "gas": 35367
+  },
+  {
+    "instruction": 0,
+    "op": "OpReturn",
+    "file": "main.gno",
+    "line": 13,
+    "function": "safe",
+    "realm": "gno.land/r/demo/state",
+    "stack": 3,
+    "gas": 35367
+  },
+  {
+    "instruction": 0,
+    "op": "OpDefine",
+    "file": "main.gno",
+    "line": 31,
+    "function": "main",
+    "realm": "gno.land/r/demo/state",
+    "stack": 2,
+    "gas": 35504
+  },
+  {
+    "instruction": 0,
+    "op": "OpDefine",
+    "file": "main.gno",
+    "line": 31,
+    "function": "main",
+    "realm": "gno.land/r/demo/state",
+    "stack": 2,
+    "gas": 35504
+  },
+  {
+    "instruction": 0,
+    "op": "OpBody",
+    "file": "main.gno",
+    "line": 26,
+    "function": "main",
+    "realm": "gno.land/r/demo/state",
+    "stack": 1,
+    "gas": 35697
+  },
+  {
+    "instruction": 0,
+    "op": "OpBody",
+    "file": "main.gno",
+    "line": 26,
+    "function": "main",
+    "realm": "gno.land/r/demo/state",
+    "stack": 1,
+    "gas": 35697
+  },
+  {
+    "instruction": 0,
+    "op": "OpEval",
+    "file": "main.gno",
+    "line": 32,
+    "function": "main",
+    "realm": "gno.land/r/demo/state",
+    "stack": 1,
+    "gas": 35770
+  },
+  {
+    "instruction": 0,
+    "op": "OpEval",
+    "file": "main.gno",
+    "line": 32,
+    "function": "main",
+    "realm": "gno.land/r/demo/state",
+    "stack": 1,
+    "gas": 35770
+  },
+  {
+    "instruction": 0,
+    "op": "OpEval",
+    "file": "main.gno",
+    "line": 32,
+    "function": "main",
+    "realm": "gno.land/r/demo/state",
+    "stack": 1,
+    "gas": 35852
+  },
+  {
+    "instruction": 0,
+    "op": "OpEval",
+    "file": "main.gno",
+    "line": 32,
+    "function": "main",
+    "realm": "gno.land/r/demo/state",
+    "stack": 1,
+    "gas": 35852
+  },
+  {
+    "instruction": 0,
+    "op": "OpEval",
+    "file": "main.gno",
+    "line": 32,
+    "function": "main",
+    "realm": "gno.land/r/demo/state",
+    "stack": 2,
+    "gas": 35934
+  },
+  {
+    "instruction": 0,
+    "op": "OpEval",
+    "file": "main.gno",
+    "line": 32,
+    "function": "main",
+    "realm": "gno.land/r/demo/state",
+    "stack": 2,
+    "gas": 35934
+  },
+  {
+    "instruction": 0,
+    "op": "OpEval",
+    "file": "main.gno",
+    "line": 32,
+    "function": "main",
+    "realm": "gno.land/r/demo/state",
+    "stack": 3,
+    "gas": 36020
+  },
+  {
+    "instruction": 0,
+    "op": "OpEval",
+    "file": "main.gno",
+    "line": 32,
+    "function": "main",
+    "realm": "gno.land/r/demo/state",
+    "stack": 3,
+    "gas": 36020
+  },
+  {
+    "instruction": 0,
+    "op": "OpPrecall",
+    "file": "main.gno",
+    "line": 32,
+    "function": "main",
+    "realm": "gno.land/r/demo/state",
+    "stack": 4,
+    "gas": 36114
+  },
+  {
+    "instruction": 0,
+    "op": "OpPrecall",
+    "file": "main.gno",
+    "line": 32,
+    "function": "main",
+    "realm": "gno.land/r/demo/state",
+    "stack": 4,
+    "gas": 36114
+  },
+  {
+    "instruction": 0,
+    "op": "OpCall",
+    "file": "main.gno",
+    "line": 26,
+    "function": "println",
+    "realm": "gno.land/r/demo/state",
+    "stack": 4,
+    "gas": 36292
+  },
+  {
+    "instruction": 0,
+    "op": "OpCall",
+    "file": "main.gno",
+    "line": 26,
+    "function": "println",
+    "realm": "gno.land/r/demo/state",
+    "stack": 4,
+    "gas": 36292
+  },
+  {
+    "instruction": 0,
+    "op": "OpPopResults",
+    "file": "main.gno",
+    "line": 26,
+    "function": "main",
+    "realm": "gno.land/r/demo/state",
+    "stack": 1,
+    "gas": 41852
+  },
+  {
+    "instruction": 0,
+    "op": "OpPopResults",
+    "file": "main.gno",
+    "line": 26,
+    "function": "main",
+    "realm": "gno.land/r/demo/state",
+    "stack": 1,
+    "gas": 41852
+  },
+  {
+    "instruction": 0,
+    "op": "OpBody",
+    "file": "main.gno",
+    "line": 26,
+    "function": "main",
+    "realm": "gno.land/r/demo/state",
+    "stack": 1,
+    "gas": 41853
+  },
+  {
+    "instruction": 0,
+    "op": "OpBody",
+    "file": "main.gno",
+    "line": 26,
+    "function": "main",
+    "realm": "gno.land/r/demo/state",
+    "stack": 1,
+    "gas": 41853
+  },
+  {
+    "instruction": 0,
+    "op": "OpExec",
+    "file": "main.gno",
+    "line": 26,
+    "function": "main",
+    "realm": "gno.land/r/demo/state",
+    "stack": 1,
+    "gas": 41926
+  },
+  {
+    "instruction": 0,
+    "op": "OpExec",
+    "file": "main.gno",
+    "line": 26,
+    "function": "main",
+    "realm": "gno.land/r/demo/state",
+    "stack": 1,
+    "gas": 41926
+  },
+  {
+    "instruction": 0,
+    "op": "OpReturnFromBlock",
+    "file": "main.gno",
+    "line": 26,
+    "function": "main",
+    "realm": "gno.land/r/demo/state",
+    "stack": 1,
+    "gas": 42056
+  },
+  {
+    "instruction": 0,
+    "op": "OpReturnFromBlock",
+    "file": "main.gno",
+    "line": 26,
+    "function": "main",
+    "realm": "gno.land/r/demo/state",
+    "stack": 1,
+    "gas": 42056
+  }
+]

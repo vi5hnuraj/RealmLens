@@ -1,0 +1,13 @@
+{
+  "formatVersion": 1,
+  "traceId": "statemeter",
+  "package": "gno.land/r/demo/state",
+  "instruction": 0,
+  "metered": true,
+  "gasLimit": 50000000,
+  "gasUsed": 42225,
+  "steps": 47,
+  "sections": 1,
+  "engine": "gnolens",
+  "version": "3.0"
+}

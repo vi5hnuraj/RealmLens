@@ -1,11 +1,7 @@
 [
   {
-    "realm": "gno.land/r/demo/values",
-    "dir": "/Users/admin/.config/freebuff-desktop/local-projects/3daf115e-0c4c-4ecf-a9f2-f842eaaa3402/realmlens/gnolens/testdata/values"
-  },
-  {
-    "realm": "gno.land/r/demo/execclean",
-    "dir": "/Users/admin/.config/freebuff-desktop/local-projects/3daf115e-0c4c-4ecf-a9f2-f842eaaa3402/realmlens/gnolens/testdata/execclean"
+    "realm": "gno.land/r/demo/state",
+    "dir": "/Users/admin/.config/freebuff-desktop/local-projects/3daf115e-0c4c-4ecf-a9f2-f842eaaa3402/realmlens/gnolens/testdata/state"
   },
   {
     "realm": "gno.land/r/demo/rlmain",
@@ -16,8 +12,12 @@
     "dir": "/Users/admin/.config/freebuff-desktop/local-projects/3daf115e-0c4c-4ecf-a9f2-f842eaaa3402/realmlens/gnolens/testdata/rlbank"
   },
   {
-    "realm": "gno.land/r/demo/state",
-    "dir": "/Users/admin/.config/freebuff-desktop/local-projects/3daf115e-0c4c-4ecf-a9f2-f842eaaa3402/realmlens/gnolens/testdata/state"
+    "realm": "gno.land/r/demo/values",
+    "dir": "/Users/admin/.config/freebuff-desktop/local-projects/3daf115e-0c4c-4ecf-a9f2-f842eaaa3402/realmlens/gnolens/testdata/values"
+  },
+  {
+    "realm": "gno.land/r/demo/execclean",
+    "dir": "/Users/admin/.config/freebuff-desktop/local-projects/3daf115e-0c4c-4ecf-a9f2-f842eaaa3402/realmlens/gnolens/testdata/execclean"
   },
   {
     "realm": "gno.land/r/demo/recursion",

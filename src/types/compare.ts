@@ -34,6 +34,7 @@ export interface CompareOpsReport {
   firstChange?: { index: number; a: CompareStep; b: CompareStep; fields: string[] }
   rows: CompareRow[]
   truncated: boolean
+  strategy?: string
   digestOnly?: boolean
 }
 

@@ -5,7 +5,9 @@ trace files and does not re-run anything. Every report says where its numbers
 come from, and a missing measurement is reported as missing.
 
 The package is exposed through the `gnolens analyze` CLI subcommand, the
-`/api/analysis/*` routes and five MCP tools. No frontend page uses it yet.
+`/api/analysis/*` routes, five MCP tools and the web trace workspace tabs and
+`/compare` page. Phase 3 UI details, screenshots and hosted-engine behaviour are
+in [PHASE-3.md](PHASE-3.md).
 
 ## CLI
 
@@ -187,7 +189,11 @@ A parse error in `CheckSource` is returned as an error, not as a finding.
   `mcp/__tests__/server.test.ts` (5 tests) spawns the real MCP server against a
   fake API and checks all 18 tools, the 5 new calls, old tools, bad input and
   a malformed JSON-RPC line. `callstates.test.ts` (2 tests) checks the new
-  trace suffix and optional `realm` parsing.
+  trace suffix and optional `realm` parsing. Phase 3 added
+  `src/lib/analysis/__tests__/report.test.ts` (13 tests) for formatting,
+  filtering, gas comparability and evidence grouping; the full suite is now
+  150 pass and 8 skipped. Chrome browser checks are recorded in
+  [PHASE-3.md](PHASE-3.md).
 
 ## Benchmarks (Apple M1, Go 1.25)
 
