@@ -296,8 +296,11 @@ type OpStep struct {
 	File        string `json:"file"`
 	Line        uint64 `json:"line"`
 	Function    string `json:"function,omitempty"`
-	Stack       int    `json:"stack"`
-	Gas         int64  `json:"gas"`
+	// Realm is the package path of the innermost frame. Old traces do not
+	// carry it; readers must treat an empty value as unknown.
+	Realm string `json:"realm,omitempty"`
+	Stack int    `json:"stack"`
+	Gas   int64  `json:"gas"`
 }
 
 // FileName ports the trace file name from `_wrap_steps`:

@@ -39,6 +39,10 @@ type Options struct {
 	Metered bool
 	// GasLimit caps the meter in gas units. 0 means the meter has no limit.
 	GasLimit int64
+	// CallStates records package-level state at every call boundary (enter
+	// and exit). It is off by default, so runs without it write exactly the
+	// same files as before. The snapshots are real store reads.
+	CallStates bool
 	// Stdout receives VM output. Logs are still captured for the trace.
 	Stdout io.Writer
 	// Deps are packages imported by the traced package. They must be loaded
@@ -77,7 +81,11 @@ type section struct {
 	ops         []trace.OpStep
 	logs        []trace.LineLog
 	calls       []trace.CallEvent
-	state       map[string]trace.Value
+	// callStates are the package snapshots at each call event, in event
+	// order. One baseline snapshot with Seq -1 comes first.
+	callStates          []trace.CallStateSnapshot
+	callStatesTruncated bool
+	state               map[string]trace.Value
 }
 
 // Tracer records the real machine state at every operation.
@@ -105,10 +113,18 @@ type Tracer struct {
 	errText       string
 	stepBudgetHit bool
 	stateDiffs    []trace.StateDiff
+	// statePaths are the packages read at call boundaries, and baselineState
+	// is their state before the traced run started.
+	statePaths    []string
+	baselineState map[string]map[string]string
 	// inObserve guards against re-entry. Printing a value can run Gno code
 	// (Eval), and that code calls Machine.Debug, which calls back here.
 	inObserve bool
 }
+
+// maxCallStateSnapshots bounds the memory a long run can spend on call-boundary
+// state. When the cap is reached the file says it was truncated.
+const maxCallStateSnapshots = 5000
 
 func newTracer(m *gno.Machine, idx *SourceIndex, opts Options) *Tracer {
 	if opts.Instruction == 0 {
@@ -250,13 +266,31 @@ func (t *Tracer) recordOp(loc gno.Location, line uint64) {
 		gas = int64(t.m.GasMeter.GasConsumed())
 	}
 
-	sec := t.ensureSection(t.currentPkg(loc))
+	// The innermost frame names the realm that ran this operation; the
+	// outermost frame names the section, as observe uses. Both come from the
+	// live frame stack.
+	frames := t.frames()
+	pkg := t.opts.PkgPath
+	realm := ""
+	if len(frames) > 0 {
+		pkg = frames[0].PkgPath
+		realm = frames[len(frames)-1].PkgPath
+	}
+	if pkg == "" {
+		pkg = loc.PkgPath
+	}
+	if realm == "" {
+		realm = loc.PkgPath
+	}
+
+	sec := t.ensureSection(pkg)
 	sec.ops = append(sec.ops, trace.OpStep{
 		Instruction: sec.instruction,
 		Op:          op.String(),
 		File:        loc.File,
 		Line:        line,
 		Function:    funcName,
+		Realm:       realm,
 		Stack:       len(t.m.Values),
 		Gas:         gas,
 	})
@@ -461,10 +495,12 @@ func (t *Tracer) trackCalls(frames []frameInfo, sec *section) {
 		common++
 	}
 
+	emitted := make([]trace.CallEvent, 0, len(frames))
+
 	// The deepest frames that are gone have returned.
 	for i := len(t.frameStack) - 1; i >= common; i-- {
 		fr := t.frameStack[i]
-		t.appendCall(sec, trace.CallEvent{
+		ev := t.appendCall(sec, trace.CallEvent{
 			Kind:     "exit",
 			Depth:    i,
 			Function: fr.Name,
@@ -473,6 +509,7 @@ func (t *Tracer) trackCalls(frames []frameInfo, sec *section) {
 			Line:     fr.DeclLine,
 			Native:   fr.IsNative,
 		})
+		emitted = append(emitted, ev)
 	}
 
 	// The new frames have been entered, outermost first.
@@ -495,9 +532,64 @@ func (t *Tracer) trackCalls(frames []frameInfo, sec *section) {
 			ev.CrossRealm = caller.PkgPath != "" && fr.PkgPath != "" &&
 				caller.PkgPath != fr.PkgPath
 		}
-		t.appendCall(sec, ev)
+		ev = t.appendCall(sec, ev)
+		emitted = append(emitted, ev)
 	}
 	t.frameStack = frames
+
+	// Record the package state at every call boundary that was just emitted.
+	// This is a real store read taken at the pause, not a reconstruction.
+	if t.opts.CallStates && len(t.statePaths) > 0 {
+		if len(sec.callStates) == 0 && t.baselineState != nil {
+			sec.callStates = append(sec.callStates, trace.CallStateSnapshot{
+				Instruction: sec.instruction,
+				Seq:         -1,
+				Kind:        "baseline",
+				Packages:    copyPackages(t.baselineState),
+			})
+		}
+		for _, ev := range emitted {
+			if len(sec.callStates) >= maxCallStateSnapshots {
+				sec.callStatesTruncated = true
+				break
+			}
+			snap := trace.CallStateSnapshot{
+				Instruction: sec.instruction,
+				Seq:         ev.Seq,
+				Kind:        ev.Kind,
+				Depth:       ev.Depth,
+				Function:    ev.Function,
+				Realm:       ev.Realm,
+				File:        ev.File,
+				Line:        ev.Line,
+				Packages:    snapshotPackages(t.m, t.statePaths),
+			}
+			sec.callStates = append(sec.callStates, snap)
+		}
+	}
+}
+
+// copyPackages copies the two map levels so later reads cannot change a stored
+// baseline.
+func copyPackages(in map[string]map[string]string) map[string]map[string]string {
+	out := make(map[string]map[string]string, len(in))
+	for pkg, values := range in {
+		inner := make(map[string]string, len(values))
+		for name, value := range values {
+			inner[name] = value
+		}
+		out[pkg] = inner
+	}
+	return out
+}
+
+// SetCallStateBase tells the tracer which packages to snapshot at call
+// boundaries and what their state was before the run.
+func (t *Tracer) SetCallStateBase(paths []string, baseline map[string]map[string]string) {
+	t.mu.Lock()
+	defer t.mu.Unlock()
+	t.statePaths = append([]string(nil), paths...)
+	t.baselineState = copyPackages(baseline)
 }
 
 // frameKey identifies a frame for the stack comparison.
@@ -506,10 +598,11 @@ func frameKey(fr frameInfo) string {
 		fmt.Sprint(fr.DeclLine)
 }
 
-func (t *Tracer) appendCall(sec *section, ev trace.CallEvent) {
+func (t *Tracer) appendCall(sec *section, ev trace.CallEvent) trace.CallEvent {
 	ev.Instruction = sec.instruction
 	ev.Seq = len(sec.calls)
 	sec.calls = append(sec.calls, ev)
+	return ev
 }
 
 // buildRunMeta reads the machine's gas meter, so a metered run reports the
@@ -651,6 +744,20 @@ func (t *Tracer) Finish() ([]string, error) {
 				return written, err
 			}
 			written = append(written, callsPath)
+		}
+
+		if t.opts.CallStates && len(sec.callStates) > 0 {
+			statesPath := filepath.Join(t.opts.OutDir,
+				trace.CallStatesFileName(t.opts.TxID, t.opts.Instruction, safeProgram(sec.pkg)))
+			doc := trace.CallStatesFile{
+				Snapshots: sec.callStates,
+				Truncated: sec.callStatesTruncated,
+				Note:      "package state read from the VM store at each call boundary",
+			}
+			if err := trace.SaveCallStates(doc, statesPath); err != nil {
+				return written, err
+			}
+			written = append(written, statesPath)
 		}
 
 		if t.opts.Ops && len(sec.ops) > 0 {

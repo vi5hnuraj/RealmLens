@@ -107,6 +107,10 @@ The tracer records:
   LCS to 120M cells, windowed above, digest only above 300k operations.
 - MCP server with 13 read-only tools.
 - A companion registry realm for verified debug reports.
+- Go analysis layer (`gnolens/analysis`): gas breakdown by function, realm and
+  top operations; call-boundary state grouping (`-callstates`); call and
+  state-diff comparison; static and trace-based security rules. See
+  [docs/ANALYSIS.md](docs/ANALYSIS.md). Go layer only; no UI or API yet.
 
 ## 6. Architecture
 
@@ -119,6 +123,7 @@ The tracer records:
 | API | `src/app/api/*` | Validation, cache, rate limit, HTTP errors |
 | UI | `src/app/*`, `src/components/*` | Presentation only |
 | VM tracer | `gnolens/vm`, `gnolens/trace` | Real GnoVM execution: frames, opcodes, stack, state diff |
+| Analysis | `gnolens/analysis` | Derived reports from recorded traces: gas, state grouping, call/state compare, security rules |
 | CLI | `gnolens/cmd/gnolens` | Runs a package, writes trace files and, with `-ops`, every VM operation; `diff` compares two runs |
 | MCP | `mcp/server.mjs` | Thin client over the HTTP API |
 | Realm | `gno/realmlens` | Registry of published debug reports |
@@ -173,7 +178,7 @@ Then open `/trace/demoTx`. Detail: [docs/DEVELOPMENT.md](docs/DEVELOPMENT.md).
 | --- | --- | --- |
 | Go format | `gofmt -l gnolens` | no output |
 | Go vet | `cd gnolens && go vet ./...` | clean |
-| Go tests | `cd gnolens && go test ./...` | 48 pass |
+| Go tests | `cd gnolens && go test ./...` | 81 pass (48 existing + 33 analysis) |
 | Realm tests | `cd gno/realmlens && gno test .` | 9 pass, `gno lint` clean |
 | Type check | `npx tsc --noEmit` | pass |
 | Unit tests | `npx vitest run` | 120 pass, 8 skipped |
@@ -272,6 +277,10 @@ and [gno/README.md](gno/README.md).
 8. **Mainnet enable delay.** Mainnet keeps a new package `inert` for about one
    hour. The realm was deployed on 2026-12-16, enabled at 14:23:10 UTC, and
    GPAS returned `pass`.
+9. **Analysis needs recorded data.** Gas breakdown needs a metered operation
+   record; call-boundary state grouping needs `gnolens -callstates`; security
+   source rules are heuristic patterns and can be wrong. Old traces still load
+   but have no realm field on operations. See [docs/ANALYSIS.md](docs/ANALYSIS.md).
 
 ## 13. Project layout
 

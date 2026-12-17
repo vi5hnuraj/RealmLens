@@ -31,6 +31,7 @@ func main() {
 	ops := flag.Bool("ops", false, "record every VM operation (opcode, line, stack, gas)")
 	meter := flag.Bool("meter", false, "install a real gas meter, so gas readings are measured")
 	gasLimit := flag.Int64("gas-limit", 0, "gas limit for -meter (0 means no limit)")
+	callStates := flag.Bool("callstates", false, "record package state at every call boundary")
 	var deps depList
 	flag.Var(&deps, "dep", "dependency as pkgpath=dir (repeatable)")
 	flag.Parse()
@@ -62,6 +63,7 @@ func main() {
 		Ops:         *ops,
 		Metered:     *meter,
 		GasLimit:    *gasLimit,
+		CallStates:  *callStates,
 		Stdout:      os.Stdout,
 		Deps:        deps,
 	})

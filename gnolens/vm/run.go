@@ -120,6 +120,7 @@ func Run(opts Options) (*Result, error) {
 		statePaths = append(statePaths, dep.PkgPath)
 	}
 	stateBefore := snapshotPackages(m, statePaths)
+	tracer.SetCallStateBase(statePaths, stateBefore)
 
 	m.Debugger.Enable(tracer, tracer, idx.File)
 
