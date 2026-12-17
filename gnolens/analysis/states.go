@@ -17,6 +17,11 @@ type StateChangeAt struct {
 	Event     string `json:"event"` // enter or exit
 	Function  string `json:"function,omitempty"`
 	CallRealm string `json:"callRealm,omitempty"`
+	// File and Line are the call event's source location as recorded in the
+	// snapshot. They are omitted when the snapshot has none (for example the
+	// baseline or an exit without a declaration location).
+	File string `json:"file,omitempty"`
+	Line uint64 `json:"line,omitempty"`
 }
 
 // StateGroup is the set of state changes that happened while one call was the
@@ -98,6 +103,8 @@ func GroupCallStates(doc trace.CallStatesFile) StateGroups {
 					changes[ci].Event = snap.Kind
 					changes[ci].Function = owner.function
 					changes[ci].CallRealm = owner.realm
+					changes[ci].File = snap.File
+					changes[ci].Line = snap.Line
 				}
 				out.Groups = append(out.Groups, StateGroup{
 					Seq:      snap.Seq,

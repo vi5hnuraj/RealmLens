@@ -94,10 +94,14 @@ export function parseOpSteps(value: unknown): OpStep[] | null {
       stack: entry.stack,
       gas: entry.gas,
     }
-    if (typeof entry.function === 'string' && entry.function !== '') {
-      step.function = entry.function
-    }
-    out.push(step)
+    		if (typeof entry.function === 'string' && entry.function !== '') {
+			step.function = entry.function
+		}
+		// Optional extension: innermost frame's package path. Old traces omit it.
+		if (typeof entry.realm === 'string' && entry.realm !== '') {
+			step.realm = entry.realm
+		}
+		out.push(step)
   }
   return out
 }
@@ -305,15 +309,19 @@ export async function loadTraceBundle(
       continue
     }
 
-    if (parsed.isRun) {
-      const meta = parseRunMeta(json)
-      if (!meta) {
-        warnings.push(`Skipped ${filename}: does not match the run metadata schema.`)
-        continue
-      }
-      runMeta = meta
-      continue
-    }
+    		if (parsed.isRun) {
+			const meta = parseRunMeta(json)
+			if (!meta) {
+				warnings.push(`Skipped ${filename}: does not match the run metadata schema.`)
+				continue
+			}
+			runMeta = meta
+			continue
+		}
+
+		// Call-boundary snapshots are read by the Go analysis engine. They are
+		// ignored here, not reported as an unknown file.
+		if (parsed.isCallStates) continue
 
     if (parsed.isErrorState) {
       if (isRecord(json)) {

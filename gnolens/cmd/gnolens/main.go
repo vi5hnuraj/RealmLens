@@ -20,6 +20,12 @@ func main() {
 		diffCommand(os.Args[2:])
 		return
 	}
+	if len(os.Args) > 1 && os.Args[1] == "analyze" {
+		if err := analyzeCommand(os.Args[2:], os.Stdout); err != nil {
+			fail(err)
+		}
+		return
+	}
 
 	pkgDir := flag.String("pkg", ".", "Gno package directory")
 	pkgPath := flag.String("pkgpath", "", "Gno package path (default: gno.land/r/demo/<dir>)")

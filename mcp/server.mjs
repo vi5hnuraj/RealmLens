@@ -182,6 +182,68 @@ const TOOLS = [
       required: ['traceId'],
     },
   },
+  {
+    name: 'explain_failure',
+    description:
+      'Evidence-backed diagnosis of a recorded local trace: did it fail, by panic or out of gas, which operations and state changes support that, and what gas was measured. Deterministic; no model is called. Every observation cites trace evidence.',
+    inputSchema: {
+      type: 'object',
+      properties: {
+        traceId: { type: 'string', description: 'Trace id of the local recording.' },
+      },
+      required: ['traceId'],
+    },
+  },
+  {
+    name: 'gas_hotspots',
+    description:
+      'Gas breakdown of a metered local trace: gas by function, by realm and the most expensive operations. An unmetered trace says so and claims no cost.',
+    inputSchema: {
+      type: 'object',
+      properties: {
+        traceId: { type: 'string', description: 'Trace id of the local recording.' },
+        top: { type: 'integer', minimum: 1, maximum: 100, description: 'How many expensive operations to list (default 10).' },
+      },
+      required: ['traceId'],
+    },
+  },
+  {
+    name: 'state_changes_detailed',
+    description:
+      'Package state changes grouped by the call that owned them, from call-boundary store snapshots (gnolens -callstates). When snapshots are absent it says so and falls back to the recorded before/after diffs.',
+    inputSchema: {
+      type: 'object',
+      properties: {
+        traceId: { type: 'string', description: 'Trace id of the local recording.' },
+      },
+      required: ['traceId'],
+    },
+  },
+  {
+    name: 'security_findings',
+    description:
+      'Security findings for a local trace: confirmed observations from the recorded run (for example a cross-realm call or state changed before failure) and heuristic warnings from static rules on local .gno source. Each finding is classified confirmed or heuristic with file, line and function.',
+    inputSchema: {
+      type: 'object',
+      properties: {
+        traceId: { type: 'string', description: 'Trace id of the local recording.' },
+        realm: { type: 'string', description: 'Optional gno.land package path to restrict source rules to one realm.' },
+      },
+      required: ['traceId'],
+    },
+  },
+  {
+    name: 'suggest_fix',
+    description:
+      'Recommendations grounded in the recorded trace and local source: panic location, out-of-gas cause, cross-realm review, heuristic source warnings and the highest gas operation. Each suggestion is labelled a recommendation, not a verified fix, and cites the evidence it is based on.',
+    inputSchema: {
+      type: 'object',
+      properties: {
+        traceId: { type: 'string', description: 'Trace id of the local recording.' },
+      },
+      required: ['traceId'],
+    },
+  },
 ]
 
 async function api(path, options = {}) {
@@ -558,6 +620,40 @@ async function callTool(name, args) {
           'Edges come from the call tree, which merges repeated identical steps. Exact invocation counts are on the web page, counted from the opcode record.',
       }
     }
+    case 'explain_failure': {
+      const traceId = requireTraceId(args)
+      return api(`/api/analysis/diagnosis?traceId=${encodeURIComponent(traceId)}`)
+    }
+    case 'gas_hotspots': {
+      const traceId = requireTraceId(args)
+      const query = new URLSearchParams({ traceId })
+      if (args?.top !== undefined) {
+        if (!Number.isInteger(args.top) || args.top < 1 || args.top > 100) {
+          throw new Error('top must be a whole number from 1 to 100.')
+        }
+        query.set('top', String(args.top))
+      }
+      return api(`/api/analysis/gas?${query.toString()}`)
+    }
+    case 'state_changes_detailed': {
+      const traceId = requireTraceId(args)
+      return api(`/api/analysis/state?traceId=${encodeURIComponent(traceId)}`)
+    }
+    case 'security_findings': {
+      const traceId = requireTraceId(args)
+      const query = new URLSearchParams({ traceId })
+      if (args?.realm !== undefined) {
+        if (typeof args.realm !== 'string' || !/^[A-Za-z0-9_][A-Za-z0-9_./~-]{0,199}$/.test(args.realm.trim())) {
+          throw new Error('realm must be a gno.land package path.')
+        }
+        query.set('realm', args.realm.trim())
+      }
+      return api(`/api/analysis/security?${query.toString()}`)
+    }
+    case 'suggest_fix': {
+      const traceId = requireTraceId(args)
+      return api(`/api/analysis/suggest-fix?traceId=${encodeURIComponent(traceId)}`)
+    }
     default:
       throw new Error(`Unknown tool: ${name}`)
   }
@@ -584,7 +680,7 @@ async function handle(request) {
       capabilities: { tools: {} },
       serverInfo: SERVER_INFO,
       instructions:
-        'Read-only Gno.land tools. Use inspect_transaction for node data, get_execution_trace only for locally captured VM traces, get_execution_logs for both log sources, inspect_state_changes for balances and the failing-frame dump, and inspect_realm for packages. diagnose_transaction is labelled inference.',
+        'Read-only Gno.land tools. Use inspect_transaction for node data, get_execution_trace only for locally captured VM traces, get_execution_logs for both log sources, inspect_state_changes for balances and the failing-frame dump, and inspect_realm for packages. diagnose_transaction is labelled inference. For local traces, explain_failure, gas_hotspots, state_changes_detailed, security_findings and suggest_fix return deterministic results with structured evidence; suggest_fix results are recommendations, not verified fixes.',
     })
   }
 

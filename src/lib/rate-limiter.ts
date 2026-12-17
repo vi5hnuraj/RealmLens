@@ -1,6 +1,6 @@
 import { Redis } from '@upstash/redis'
 
-type Action = 'transaction' | 'diagnosis' | 'realm' | 'compare'
+type Action = 'transaction' | 'diagnosis' | 'realm' | 'compare' | 'analysis'
 
 const LIMITS: Record<Action, { guest: number; windowSeconds: number }> = {
   transaction: { guest: 20, windowSeconds: 60 },
@@ -8,6 +8,8 @@ const LIMITS: Record<Action, { guest: number; windowSeconds: number }> = {
   realm: { guest: 20, windowSeconds: 60 },
   // One comparison spawns the Go engine, so it gets a lower budget.
   compare: { guest: 10, windowSeconds: 60 },
+  // Analysis also spawns the local Go engine, so it shares the lower budget.
+  analysis: { guest: 10, windowSeconds: 60 },
 }
 
 /**

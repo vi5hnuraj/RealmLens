@@ -17,8 +17,10 @@ export interface ParsedTraceName {
   isDiff: boolean
   /** True for the `_calls.json` call record. Omitted on other files. */
   isCalls?: boolean
-  /** True for the `_run.json` run metadata. Omitted on other files. */
-  isRun?: boolean
+  	/** True for the `_run.json` run metadata. Omitted on other files. */
+	isRun?: boolean
+	/** True for the `_callstates.json` call-boundary snapshots. Omitted on other files. */
+	isCallStates?: boolean
 }
 
 const ID_RE = /^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$/
@@ -98,18 +100,30 @@ export function parseTraceFileName(filename: string): ParsedTraceName | null {
       isCalls: true,
     }
   }
-  if (last === 'run') {
-    return {
-      traceId,
-      instructionNumber,
-      program: parts.slice(2, -1).join('_'),
-      depth: 0,
-      isErrorState: false,
-      isOps: false,
-      isDiff: false,
-      isRun: true,
-    }
-  }
+  	if (last === 'run') {
+		return {
+			traceId,
+			instructionNumber,
+			program: parts.slice(2, -1).join('_'),
+			depth: 0,
+			isErrorState: false,
+			isOps: false,
+			isDiff: false,
+			isRun: true,
+		}
+	}
+	if (last === 'callstates') {
+		return {
+			traceId,
+			instructionNumber,
+			program: parts.slice(2, -1).join('_'),
+			depth: 0,
+			isErrorState: false,
+			isOps: false,
+			isDiff: false,
+			isCallStates: true,
+		}
+	}
 
   const depth = Number.parseInt(last ?? '', 10)
   if (!Number.isInteger(depth) || depth < 0) return null

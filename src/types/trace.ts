@@ -117,13 +117,15 @@ export interface ValueNode {
  * meter reading at the step; a local run with no gas meter reports 0.
  */
 export interface OpStep {
-  instruction: number
-  op: string
-  file: string
-  line: number
-  function?: string
-  stack: number
-  gas: number
+	instruction: number
+	op: string
+	file: string
+	line: number
+	function?: string
+	/** Optional (newer traces): innermost frame's package path. */
+	realm?: string
+	stack: number
+	gas: number
 }
 
 /** All operations of one program run, in execution order. */

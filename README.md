@@ -105,12 +105,14 @@ The tracer records:
 - Error explanation with a model (optional) or rule-based hints (always).
 - Trace comparison in the web app at `/compare`: two runs, side by side. Exact
   LCS to 120M cells, windowed above, digest only above 300k operations.
-- MCP server with 13 read-only tools.
+- MCP server with 18 read-only tools (13 trace/chain tools + 5 analysis tools).
 - A companion registry realm for verified debug reports.
 - Go analysis layer (`gnolens/analysis`): gas breakdown by function, realm and
   top operations; call-boundary state grouping (`-callstates`); call and
-  state-diff comparison; static and trace-based security rules. See
-  [docs/ANALYSIS.md](docs/ANALYSIS.md). Go layer only; no UI or API yet.
+  state-diff comparison; static and trace-based security rules; evidence-backed
+  failure diagnosis and suggestions. Exposed through `gnolens analyze`,
+  `/api/analysis/*` routes and 5 MCP tools. See
+  [docs/ANALYSIS.md](docs/ANALYSIS.md). No frontend page uses it yet.
 
 ## 6. Architecture
 
@@ -123,7 +125,8 @@ The tracer records:
 | API | `src/app/api/*` | Validation, cache, rate limit, HTTP errors |
 | UI | `src/app/*`, `src/components/*` | Presentation only |
 | VM tracer | `gnolens/vm`, `gnolens/trace` | Real GnoVM execution: frames, opcodes, stack, state diff |
-| Analysis | `gnolens/analysis` | Derived reports from recorded traces: gas, state grouping, call/state compare, security rules |
+| Analysis | `gnolens/analysis` | Derived reports from recorded traces: gas, state grouping, call/state compare, security rules, diagnosis, suggestions |
+| Analysis API | `src/lib/analysis/engine.ts`, `src/app/api/analysis/*` | Validates requests, runs `gnolens analyze`, returns JSON with evidence |
 | CLI | `gnolens/cmd/gnolens` | Runs a package, writes trace files and, with `-ops`, every VM operation; `diff` compares two runs |
 | MCP | `mcp/server.mjs` | Thin client over the HTTP API |
 | Realm | `gno/realmlens` | Registry of published debug reports |
@@ -174,14 +177,14 @@ Then open `/trace/demoTx`. Detail: [docs/DEVELOPMENT.md](docs/DEVELOPMENT.md).
 
 ## 9. Tests
 
-| Check | Command | Result (2026-12-16) |
+| Check | Command | Result (2026-12-17) |
 | --- | --- | --- |
 | Go format | `gofmt -l gnolens` | no output |
 | Go vet | `cd gnolens && go vet ./...` | clean |
-| Go tests | `cd gnolens && go test ./...` | 81 pass (48 existing + 33 analysis) |
+| Go tests | `cd gnolens && go test ./...` | 117 pass (trace 25, vm 23, analysis 56, cmd/gnolens 13) |
 | Realm tests | `cd gno/realmlens && gno test .` | 9 pass, `gno lint` clean |
 | Type check | `npx tsc --noEmit` | pass |
-| Unit tests | `npx vitest run` | 120 pass, 8 skipped |
+| Unit tests | `npx vitest run` | 137 pass, 8 skipped |
 | Lint | `npm run lint` | clean |
 | Build | `npm run build` | pass |
 | Live tests | `npm run test:integration` | 8 tests against `rpc.gno.land` |
@@ -209,7 +212,28 @@ Required tools: `inspect_transaction`, `get_execution_trace`, `inspect_realm`,
 `get_execution_logs`, `inspect_state_changes`. Extra tools: `get_transaction`,
 `get_status`, `get_execution_errors`, `diagnose_transaction`, `list_networks`,
 `compare_traces`, `inspect_trace_state`, `inspect_trace_call_graph`.
+Analysis tools: `explain_failure`, `gas_hotspots`, `state_changes_detailed`,
+`security_findings`, `suggest_fix`.
 Full reference: [docs/MCP.md](docs/MCP.md).
+
+## 10b. Analysis API
+
+| Route | Query | Purpose |
+| --- | --- | --- |
+| `/api/analysis/gas` | `traceId`, `top?` | Gas hotspots by function and realm |
+| `/api/analysis/state` | `traceId` | State changes grouped by call |
+| `/api/analysis/compare-calls` | `a`, `b` | Call comparison |
+| `/api/analysis/compare-state` | `a`, `b` | State-diff comparison |
+| `/api/analysis/security` | `traceId`, `realm?` | Security findings |
+| `/api/analysis/diagnosis` | `traceId` | Evidence-backed failure diagnosis |
+| `/api/analysis/suggest-fix` | `traceId` | Recommendations, not verified fixes |
+
+Example: `GET /api/analysis/diagnosis?traceId=demoerr` returns the recorded
+panic `campaign vault is short by 10` for the old demo trace and cites the
+trace error node as its evidence. Each response has `evidence`,
+`evidenceTotal` and `evidenceTruncated`. The same reports are available from
+the CLI with `gnolens analyze -kind ...`; detail and the evidence model are in
+[docs/ANALYSIS.md](docs/ANALYSIS.md).
 
 ## 10a. Compare two recorded runs
 

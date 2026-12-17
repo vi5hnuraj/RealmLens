@@ -4,8 +4,87 @@
 trace files and does not re-run anything. Every report says where its numbers
 come from, and a missing measurement is reported as missing.
 
-This package is the Go layer only. No web API, frontend, MCP tool or
-interactive debugger uses it yet.
+The package is exposed through the `gnolens analyze` CLI subcommand, the
+`/api/analysis/*` routes and five MCP tools. No frontend page uses it yet.
+
+## CLI
+
+```bash
+gnolens analyze -kind gas -dir realmlens-traces -id xrealm -top 10
+gnolens analyze -kind state -dir realmlens-traces -id statedemo
+gnolens analyze -kind calls -dir realmlens-traces -a xrealm -b statedemo
+gnolens analyze -kind statediff -dir realmlens-traces -a xrealm -b statedemo
+gnolens analyze -kind security -dir realmlens-traces -id xrealm [-realm path]
+gnolens analyze -kind diagnosis -dir realmlens-traces -id demoerr
+gnolens analyze -kind suggest-fix -dir realmlens-traces -id demoerr [-sources]
+```
+
+Flags: `-dir` (default `realmlens-traces`), `-kind`, `-id`, `-a`, `-b`,
+`-top` (1..100), `-realm`, `-max-evidence` (default 20), `-sources` (load
+manifest sources so static findings can carry `sourceLine`). The JSON answer
+has the kind's report, an `evidence` list, `evidenceTotal`,
+`evidenceTruncated` and `notes`. Old traces without `-run.json` or `-ops` are
+handled: unmetered runs make no gas claim, missing files add a note, and the
+error text of a failing old trace is read from its trace error node.
+
+## HTTP API
+
+| Route | Query | Returns |
+| --- | --- | --- |
+| `GET /api/analysis/gas` | `traceId`, `top?` | Gas by function, realm and hot operations |
+| `GET /api/analysis/state` | `traceId` | State changes grouped by call boundary |
+| `GET /api/analysis/compare-calls` | `a`, `b` | Call alignment and difference |
+| `GET /api/analysis/compare-state` | `a`, `b` | State-diff comparison per realm |
+| `GET /api/analysis/security` | `traceId`, `realm?` | Confirmed trace findings and heuristic source rules |
+| `GET /api/analysis/diagnosis` | `traceId` | Evidence-backed failure diagnosis |
+| `GET /api/analysis/suggest-fix` | `traceId` | Recommendations, each labelled `recommendation, not a verified fix` |
+
+All routes share one handler. They rate limit under the `analysis` bucket,
+validate inputs (100..400), return 404 `missing-trace` when the trace is not in
+the trace directory, and run the Go engine through `GNOLENS_BIN`, then
+`gnolens` on `PATH`, then `go run ./cmd/gnolens`. A hosted build without Go
+returns 503 `engine-missing`; a timeout returns 504; another engine error
+returns 500 with detail capped at 2000 characters. Existing routes and
+response fields are unchanged.
+
+## Evidence model
+
+Every evidence item (`EvidenceRef`) names the `traceId` and its `kind`:
+`operation`, `call`, `state-change`, `finding`, `failure`, `gas-meta` or
+`state-diff`. It carries only fields that exist in the trace:
+
+- An operation ref has `operationIndex` (the position in the merged
+  operation record), `function`, `realm`, `file`, `line`, `gas` and
+  `gasMeasurement` (metered, unmetered or meta). It never cites an operation
+  index that is not in the record.
+- A call ref has the call index, function, realm, file, line and depth.
+- A state-change ref has the sequence, realm, key, function and the
+  snapshot's file and line.
+- A finding ref repeats the rule and adds `sourceLine` only when real source
+  text was loaded.
+- A failure ref carries only a recorded failure fact; it never invents a
+  panic or a location.
+
+Old traces without operation `realm` show `(unknown realm)`. A run without a
+meter has `gasMeasurement` set to the unmetered label and no gas numbers.
+
+### Diagnosis and suggestions
+
+`Diagnose` and `SuggestFixes` are deterministic. A failure comes only from
+recorded fields: run metadata panic, the out-of-gas flag, the trace error
+node, or an error state file. An old failing trace without metadata reports
+`failureType: "panic"` with the error-node text, or `failureType: "error"`
+when even that text is missing. Each suggestion cites its basis evidence and
+has the label `recommendation, not a verified fix`.
+
+### Compatibility
+
+- Old traces load: missing `run.json`, `ops`, `calls`, `diff` and
+  `callstates` files produce notes, not errors.
+- `-callstates` stays opt-in; existing trace files and tests are unchanged.
+- Existing 13 MCP tools keep their names, arguments and outputs. Five tools
+  are added: `explain_failure`, `gas_hotspots`, `state_changes_detailed`,
+  `security_findings`, `suggest_fix`.
 
 ## Inputs
 
@@ -91,11 +170,24 @@ A parse error in `CheckSource` is returned as an error, not as a finding.
 
 ## Tested
 
-- `go test ./analysis`: 33 tests. Positive and negative cases for each
-  analysis function and each rule, plus an end-to-end test on a real metered
+- `go test ./analysis`: 56 passing tests (top-level and subtests). Positive
+  and negative cases for each analysis function and rule, evidence builders,
+  diagnosis and suggestions, plus an end-to-end test on a real metered
   cross-realm run (`testdata/rlmain` -> `testdata/rlbank`) and a test that a run
   without `-callstates` writes no call-state file.
+- `go test ./cmd/gnolens`: 13 passing tests that run the real VM, then check
+  that every evidence field matches the real operation, state snapshot and
+  source line. They cover metered and unmetered runs, missing ops, missing
+  callstates, panic diagnosis and suggest-fix, old traces with no metadata,
+  security classification, comparisons, the evidence cap and bad input.
 - Existing tests are unchanged and pass: 25 in `trace`, 23 in `vm`.
+- TypeScript: `routes.test.ts` (10 tests) covers each analysis route,
+  validation, missing trace, rate limit, 503 hosted and configured-binary
+  paths, timeout, 500 detail cap and a 3000-item response kept intact.
+  `mcp/__tests__/server.test.ts` (5 tests) spawns the real MCP server against a
+  fake API and checks all 18 tools, the 5 new calls, old tools, bad input and
+  a malformed JSON-RPC line. `callstates.test.ts` (2 tests) checks the new
+  trace suffix and optional `realm` parsing.
 
 ## Benchmarks (Apple M1, Go 1.25)
 
@@ -116,7 +208,17 @@ package. A top-N heap would reduce it if a later phase needs it.
 
 - The realm of an operation is known only when the trace was recorded with the
   new `realm` field; old traces need a lookup or get the unknown label.
-- Call-boundary snapshots need `-callstates`; existing traces have none.
+- Call-boundary snapshots need `-callstates`; existing traces return
+  `available: false` with the reason, and fall back to diff evidence.
+- Old traces with no run metadata have no meter total; gas is reported as
+  unmetered. Their failure text comes from the trace error node, or is
+  reported as type `error` when absent.
+- Evidence lists are capped (default 20 per response); `evidenceTotal` and
+  `evidenceTruncated` state when items were omitted.
+- The analysis routes need a local Go engine. A hosted build without Go
+  returns 503 `engine-missing`; it does not run analysis.
+- Suggestions are recommendations from recorded evidence. They are not
+  verified fixes and no tool applies them.
 - Snapshots are taken where the tracer pauses (source lines), so a boundary
   can sit a few operations after the real call instruction. The report says
   this in its note.

@@ -48,9 +48,19 @@ Client configuration:
 | `compare_traces` | `traceA`, `traceB` | Aligned operation counts, inserted/removed rows, first divergence, state changes |
 | `inspect_trace_state` | `traceId` | Per-realm before/after values and manifest status |
 | `inspect_trace_call_graph` | `traceId` | Realms in call order, function edges, depth |
+| `explain_failure` | `traceId` | Evidence-backed failure diagnosis; old traces read error-node text |
+| `gas_hotspots` | `traceId`, `top?` (1..100) | Gas by function and realm, hot operations, measurement type |
+| `state_changes_detailed` | `traceId` | State changes grouped by call, or `available: false` with the reason |
+| `security_findings` | `traceId`, `realm?` | Confirmed trace findings and heuristic source rules |
+| `suggest_fix` | `traceId` | Recommendations, each labelled `recommendation, not a verified fix` |
 
-The three trace tools read local recordings only. They return a clear error when
-a recording does not exist or has no operation record.
+The trace tools read local recordings only. They return a clear error when
+a recording does not exist or has no operation record. The five analysis tools
+call `/api/analysis/*` and return the same JSON as the route, including the
+`evidence` list. Each new tool validates `traceId` and optional arguments
+before it calls the API; a bad value returns a tool error and no request.
+
+Full reference: [docs/ANALYSIS.md](docs/ANALYSIS.md).
 
 ## Example: compare two runs
 
@@ -74,6 +84,13 @@ an operation record gives the error "Trace ... has no operation record".
 - Chain logs and trace logs stay in separate fields, so a client can tell which
   source answered.
 - `diagnose_transaction` sets `inference: true`.
+- The five analysis tools never cite evidence that is not in the trace. Each
+  evidence item names the trace and the recorded operation, state change,
+  finding or failure fact. Suggestions are labelled `recommendation, not a
+  verified fix`.
+- `gas_hotspots` on an unmetered run gives the unmetered label and no gas
+  numbers. `suggest_fix` and `explain_failure` on an old failing trace without
+  metadata say that the error text came from the trace error node.
 
 ## Test (2026-12-14, after the trace folder rename)
 
@@ -102,3 +119,17 @@ MCP_OK tools=10 traceCalls=3 realmNames=95 nodeLogs=2 nodeEvents=2
 
 The trace folder change is covered: the app read the new `realmlens-traces`
 default, and `REALMLENS_TRACE_DIR` pointed at a different folder for this run.
+
+### Phase 2 automated test (2026-12-17)
+
+`mcp/__tests__/server.test.ts` spawns `node mcp/server.mjs` with a fake HTTP
+API on a local port. It checks:
+
+| Assertion | Result |
+| --- | --- |
+| `tools/list` returns 18 tools: the 13 old tools plus the 5 analysis tools | pass |
+| Each new tool calls the right `/api/analysis/*` path and passes `top`/`realm` | pass |
+| `suggest_fix` keeps the `recommendation, not a verified fix` label | pass |
+| Old tools (`list_networks`, `get_transaction`) keep their behavior | pass |
+| Bad `traceId`, `top`, `realm`, unknown tool: tool error, no API call | pass |
+| Malformed JSON line returns JSON-RPC error `-32700` | pass |
