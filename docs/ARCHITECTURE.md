@@ -197,6 +197,42 @@ Local and hosted engines:
 `/api/analysis/**` is included in Next output file tracing so a deployment that
 chooses to bundle traces has them; this does not add a Go runtime.
 
+## Interactive debugger (Phase 4)
+
+```text
+Browser /debug
+  │  same-origin fetch with X-Debug-Token
+  ▼
+Next.js /api/debug/* routes (Node runtime)
+  │  loopback Host check and forwarded-header check
+  │  one lazy child process held on globalThis
+  ▼
+gnolens debug-daemon  (stdio JSON-lines control channel)
+  │  SessionManager (max 4 sessions, idle cleanup, random id and token)
+  ▼
+debugger.Session
+  │  one goroutine per session running the real Gno machine
+  │  Gno Debugger.Enable(reader, writer, sourceLookup)
+  ▼
+gnovm/pkg/gnolang Machine (own store per session; no chain, no RPC)
+```
+
+The daemon is a local child process with no network listener. It exits when
+stdin closes. The routes return `503 debug-engine-missing` when no Go toolchain
+or binary exists.
+
+The browser sends package ids from the safe catalog. Imports that match another
+catalog package load as dependencies. Source requests are served from the
+session source map, not from the filesystem.
+
+The daemon uses Gno's `s` command at every debugger callback. Session code
+adds pause rules based on real frame depth and location. Pause and Stop take
+effect at the next source-line boundary. Stop raises a private sentinel panic
+that is recovered at the session boundary.
+
+All debug routes are loopback-only. Session tokens are 256-bit random values and
+are checked in constant time. The hosted build shows an unavailable state.
+
 ## Node-tree comparison
 
 Source execution trees can be compared, but not at the same precision as the

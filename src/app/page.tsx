@@ -88,6 +88,10 @@ export default function HomePage() {
             Tracing a Gno package? Open a{" "}
             <Link href="/trace/local" className="underline decoration-dotted hover:text-foreground">
               local VM trace
+            </Link>{" "}
+            or start the{" "}
+            <Link href="/debug" className="underline decoration-dotted hover:text-foreground">
+              local debugger
             </Link>
             .
           </p>

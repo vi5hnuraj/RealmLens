@@ -207,6 +207,11 @@ func runSafely(m *gno.Machine, fn func()) (err error) {
 	return nil
 }
 
+// PanicText formats a Gno panic as one readable line for the debugger.
+func PanicText(m *gno.Machine, r any) string {
+	return panicText(m, r)
+}
+
 // panicText formats a Gno panic as one readable line.
 func panicText(m *gno.Machine, r any) (out string) {
 	defer func() {

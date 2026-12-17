@@ -87,7 +87,7 @@ function ValueRow({ node, depth }: { node: ValueNode; depth: number }) {
             <span className="text-foreground">{summaryOf(node)}</span>
           )}
           {node.note && (
-            <span className="ml-2 rounded bg-secondary px-1 py-0.5 text-[10px] text-muted-foreground">
+            <span className="ml-2 inline-block rounded bg-secondary px-1 py-0.5 text-[10px] text-muted-foreground break-normal whitespace-normal">
               {node.note}
             </span>
           )}

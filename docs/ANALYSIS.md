@@ -191,8 +191,10 @@ A parse error in `CheckSource` is returned as an error, not as a finding.
   a malformed JSON-RPC line. `callstates.test.ts` (2 tests) checks the new
   trace suffix and optional `realm` parsing. Phase 3 added
   `src/lib/analysis/__tests__/report.test.ts` (13 tests) for formatting,
-  filtering, gas comparability and evidence grouping; the full suite is now
-  150 pass and 8 skipped. Chrome browser checks are recorded in
+  filtering, gas comparability and evidence grouping. Phase 4 adds
+  `src/lib/debug/__tests__/session.test.ts` (8 tests) and
+  `src/app/api/debug/__tests__/routes.test.ts` (6 tests). The full suite is now
+  164 pass and 8 skipped. Chrome browser checks are recorded in
   [PHASE-3.md](PHASE-3.md).
 
 ## Benchmarks (Apple M1, Go 1.25)
@@ -209,6 +211,21 @@ BenchmarkCheckSource-8              3497 ns/op       4360 B/op       86 allocs/o
 expensive operation is held in a slice before sorting. It is linear and fast
 enough for 100k operations, but it is the most allocation-heavy part of this
 package. A top-N heap would reduce it if a later phase needs it.
+
+## Interactive debugger (Phase 4)
+
+Phase 4 adds a separate interactive debugger. It runs a selected package in a
+live local GnoVM and pauses through the real debugger hook. It does not read
+recorded traces and does not call the analysis engine. Analysis remains
+trace-only.
+
+The debugger shares two existing safe helpers with the tracer:
+
+- `vm.RenderValue` for bounded value inspection without guest code.
+- `vm.PanicText` for formatted VM errors.
+
+The debugger has its own package catalog, session manager, idle cleanup and
+loopback-only API routes. See [PHASE-4.md](PHASE-4.md).
 
 ## Known limits
 

@@ -8,6 +8,12 @@ import (
 	"github.com/realmlens/gnolens/trace"
 )
 
+// RenderValue turns one live VM value into a bounded tree for the debugger.
+// It reads guest memory directly and never runs Gno code.
+func RenderValue(tv gno.TypedValue) trace.Value {
+	return renderValue(tv)
+}
+
 // renderValue turns one live VM value into a bounded tree.
 //
 // The renderer reads guest memory directly. It never calls Sprint, Eval or any

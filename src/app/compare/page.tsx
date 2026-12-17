@@ -268,7 +268,7 @@ export default function ComparePage() {
               ))}
             </select>
           </label>
-          <Button type="submit" disabled={!a || !b || a === b || running}>
+          <Button type="submit" disabled={!a || !b || a === b || running} aria-label={running ? "Comparing traces" : undefined}>
             {running ? <Loader2 className="h-4 w-4 animate-spin" /> : "Compare"}
           </Button>
           <span className="text-xs text-muted-foreground">trace ids come from the local trace folder</span>

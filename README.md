@@ -109,6 +109,10 @@ The tracer records:
   comparison, state-diff comparison and metered gas delta. Exact LCS to 120M
   cells, windowed above, digest only above 300k operations. See
   [docs/PHASE-3.md](docs/PHASE-3.md) and `docs/images/phase3/`.
+- Interactive local GnoVM debugger at `/debug`: real breakpoints, Continue,
+  Pause, Step Into, Step Over, Step Out, Stop, current source location, call
+  stack, frame selection and inspect-only variables. See
+  [docs/PHASE-4.md](docs/PHASE-4.md) and `docs/images/phase4/`.
 - MCP server with 18 read-only tools (13 trace/chain tools + 5 analysis tools).
 - A companion registry realm for verified debug reports.
 - Go analysis layer (`gnolens/analysis`): gas breakdown by function, realm and
@@ -132,6 +136,7 @@ The tracer records:
 | VM tracer | `gnolens/vm`, `gnolens/trace` | Real GnoVM execution: frames, opcodes, stack, state diff |
 | Analysis | `gnolens/analysis` | Derived reports from recorded traces: gas, state grouping, call/state compare, security rules, diagnosis, suggestions |
 | Analysis API | `src/lib/analysis/engine.ts`, `src/app/api/analysis/*` | Validates requests, runs `gnolens analyze`, returns JSON with evidence |
+| Debugger | `gnolens/debugger`, `gnolens/cmd/gnolens debug-daemon`, `src/app/api/debug/*`, `src/components/debug` | Real local GnoVM sessions, loopback-only daemon bridge, source viewer and controls |
 | CLI | `gnolens/cmd/gnolens` | Runs a package, writes trace files and, with `-ops`, every VM operation; `diff` compares two runs |
 | MCP | `mcp/server.mjs` | Thin client over the HTTP API |
 | Realm | `gno/realmlens` | Registry of published debug reports |
@@ -180,16 +185,30 @@ go run ./cmd/gnolens -pkg ./testdata/rlmain -pkgpath gno.land/r/demo/rlmain \
 
 Then open `/trace/demoTx`. Detail: [docs/DEVELOPMENT.md](docs/DEVELOPMENT.md).
 
+Interactive debugger:
+
+```bash
+cd gnolens
+go build -o /tmp/gnolens-p4 ./cmd/gnolens
+cd ..
+GNOLENS_BIN=/tmp/gnolens-p4 npm run dev
+```
+
+Open `http://127.0.0.1:3000/debug` and choose `debugstep`, `debugpanic` or
+`debugloop`. The daemon starts automatically. Run the app on `127.0.0.1` only;
+debugger control is loopback-only.
+
 ## 9. Tests
 
 | Check | Command | Result (2026-12-17) |
 | --- | --- | --- |
 | Go format | `gofmt -l gnolens` | no output |
 | Go vet | `cd gnolens && go vet ./...` | clean |
-| Go tests | `cd gnolens && go test ./...` | 117 pass (trace 25, vm 23, analysis 56, cmd/gnolens 13) |
+| Go tests | `cd gnolens && go test ./...` | 128 pass (trace 25, vm 23, analysis 56, debugger 11, cmd/gnolens 13) |
 | Realm tests | `cd gno/realmlens && gno test .` | 9 pass, `gno lint` clean |
 | Type check | `npx tsc --noEmit` | pass |
-| Unit tests | `npx vitest run` | 150 pass, 8 skipped |
+| Unit tests | `npx vitest run` | 164 pass, 8 skipped |
+| Browser audit (Chrome, desktop + 390 px mobile) | Phase 4 debugger workspace | 18 audits, 0 overflow, 0 unnamed controls, 0 console errors |
 | Lint | `npm run lint` | clean |
 | Build | `npm run build` | pass |
 | Browser audit (Chrome, desktop + 390 px mobile) | trace and compare pages | 34 page states, 0 overflow, 0 console errors |
@@ -319,6 +338,10 @@ and [gno/README.md](gno/README.md).
     graph still work. The flame graph shows measured realm and function totals,
     not a per-call gas split, and state snapshots link to the recorded call
     event source line, not an exact write opcode. See [docs/PHASE-3.md](docs/PHASE-3.md).
+11. **The interactive debugger is local-only.** It needs a local Go toolchain or
+    a built `gnolens` binary. Hosted builds show an unavailable state. Sessions
+    are memory-only and expire after 15 minutes. See
+    [docs/PHASE-4.md](docs/PHASE-4.md).
 
 ## 13. Project layout
 
