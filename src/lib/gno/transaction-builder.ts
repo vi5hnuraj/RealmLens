@@ -221,6 +221,8 @@ export async function buildGnoTransaction(
   let fee: GnoTransaction['fee'] = []
   let gasWanted: string | null = txResult.tx_result?.GasWanted ?? null
   let signers: string[] = []
+  let memo: string | null = null
+  let signatureCount: number | null = null
 
   if (rawTxBase64) {
     try {
@@ -230,6 +232,8 @@ export async function buildGnoTransaction(
       fee = decoded.fee
       gasWanted = gasWanted ?? decoded.gasWanted
       signers = decoded.signers
+      memo = decoded.memo ?? null
+      signatureCount = decoded.signatureCount
       if (decoded.partial) {
         warnings.push(
           'Part of the transaction body could not be decoded. The raw bytes are shown in the developer view.',
@@ -406,6 +410,20 @@ export async function buildGnoTransaction(
     realms,
     rawTxBase64,
     rawResult: (txResult.tx_result ?? null) as Record<string, unknown> | null,
+    memo,
+    signatureCount,
+    // Sender values come from the signed transaction bytes. RealmLens does
+    // not verify signatures, and this field says so.
+    signerVerification: 'not-verified',
+    evidence: {
+      transaction: 'on-chain',
+      messages: messages.length > 0 ? 'decoded-tx' : 'unavailable',
+      events: 'tx-result',
+      block: block.source === 'block' ? 'block' : 'unavailable',
+      balances: 'on-chain',
+      accounts: 'on-chain',
+      realms: 'on-chain',
+    },
     warnings,
     hasCallTrace: false,
     fetchedAt: new Date().toISOString(),

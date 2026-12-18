@@ -135,9 +135,23 @@ export default function TracePage() {
               Back
             </Button>
             <h1 className="font-mono text-lg font-semibold sm:text-xl">RealmLens Trace</h1>
-            <span className="hidden rounded border border-border bg-secondary px-2 py-0.5 font-mono text-[11px] text-muted-foreground md:inline">
-              local GnoVM recording
-            </span>
+            {bundle?.runMeta?.localReproduction ? (
+              <span className="rounded border border-sky-500/30 bg-sky-500/10 px-2 py-0.5 font-mono text-[11px] text-sky-300">
+                LOCAL REPRODUCTION
+              </span>
+            ) : (
+              <span className="hidden rounded border border-border bg-secondary px-2 py-0.5 font-mono text-[11px] text-muted-foreground md:inline">
+                local GnoVM recording
+              </span>
+            )}
+            {bundle?.runMeta?.txHash && (
+              <Link
+                href={`/transaction/${encodeURIComponent(bundle.runMeta.txHash)}?network=${encodeURIComponent(bundle.runMeta.network ?? 'mainnet')}&tab=reconstruction`}
+                className="text-xs text-primary hover:underline"
+              >
+                Back to transaction
+              </Link>
+            )}
           </div>
           <form onSubmit={handleSearch} className="mt-3">
             <div className="relative max-w-2xl">
@@ -202,6 +216,7 @@ export default function TracePage() {
                 <Pill tone={bundle?.runMeta?.metered ? "green" : "amber"}>
                   {bundle?.runMeta ? (bundle.runMeta.metered ? "metered" : "unmetered") : "no run metadata"}
                 </Pill>
+                {bundle?.runMeta?.localReproduction && <Pill tone="blue">LOCAL REPRODUCTION</Pill>}
                 {bundle?.runMeta?.outOfGas && <Pill tone="red">out of gas</Pill>}
                 {bundle?.errorData && <Pill tone="red">failure dump present</Pill>}
               </div>
@@ -222,10 +237,49 @@ export default function TracePage() {
                 </div>
 
                 {bundle?.runMeta && (
-                  <div className="rounded-lg border border-border bg-card px-4 py-3 text-xs text-muted-foreground">
-                    {bundle.runMeta.metered
-                      ? `Gas: metered run, ${bundle.runMeta.gasUsed} gas used${bundle.runMeta.gasLimit > 0 ? ` of a ${bundle.runMeta.gasLimit} limit` : ""}${bundle.runMeta.outOfGas ? " (out of gas)" : ""}.`
-                      : "Gas: unmetered run. No gas meter was installed, so zero readings are not a cost."}
+                  <div className="space-y-2 rounded-lg border border-border bg-card px-4 py-3 text-xs text-muted-foreground">
+                    <div>
+                      {bundle.runMeta.metered
+                        ? `Gas: metered run, ${bundle.runMeta.gasUsed} gas used${bundle.runMeta.gasLimit > 0 ? ` of a ${bundle.runMeta.gasLimit} limit` : ""}${bundle.runMeta.outOfGas ? " (out of gas)" : ""}.`
+                        : "Gas: unmetered run. No gas meter was installed, so zero readings are not a cost."}
+                    </div>
+                    {bundle.runMeta.localReproduction && (
+                      <div className="space-y-1 rounded border border-sky-500/30 bg-sky-500/10 p-3 text-sky-100">
+                        <div>
+                          <span className="font-semibold">LOCAL REPRODUCTION.</span> Mode:{' '}
+                          <span className="font-mono">{bundle.runMeta.executionMode ?? 'call'}</span> · source:{' '}
+                          <span className="font-mono">{bundle.runMeta.source ?? 'local-reproduction'}</span> · historical
+                          replay: <span className="font-mono">{String(bundle.runMeta.historicalReplay ?? false)}</span>
+                        </div>
+                        {(bundle.runMeta.assumptions?.length ?? 0) > 0 && (
+                          <ul className="list-disc space-y-0.5 pl-5 text-[11px]">
+                            {bundle.runMeta.assumptions!.map((item) => (
+                              <li key={item} className="break-words">
+                                {item}
+                              </li>
+                            ))}
+                          </ul>
+                        )}
+                        {bundle.runMeta.txHash && (
+                          <div className="flex flex-wrap gap-3 pt-1">
+                            <Link
+                              href={`/transaction/${encodeURIComponent(bundle.runMeta.txHash)}?network=${encodeURIComponent(bundle.runMeta.network ?? 'mainnet')}&tab=reconstruction`}
+                              className="text-primary hover:underline"
+                            >
+                              Back to transaction reconstruction
+                            </Link>
+                            {bundle.runMeta.reconstructionId && (
+                              <Link
+                                href={`/debug?reconstruction=${encodeURIComponent(bundle.runMeta.reconstructionId)}`}
+                                className="text-primary hover:underline"
+                              >
+                                Open reconstruction in debugger
+                              </Link>
+                            )}
+                          </div>
+                        )}
+                      </div>
+                    )}
                   </div>
                 )}
 

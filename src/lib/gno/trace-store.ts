@@ -173,6 +173,32 @@ export function parseCallEvents(value: unknown): CallEvent[] | null {
   return out
 }
 
+function parseReconstructionInputs(value: unknown): RunMeta['reconstructionInputs'] | null {
+  if (!isRecord(value)) return null
+  if (typeof value.package !== 'string' || typeof value.function !== 'string') return null
+  if (typeof value.caller !== 'string' || value.callerVerification !== 'not-verified') return null
+  if (!Array.isArray(value.args) || !value.args.every((arg) => typeof arg === 'string')) return null
+  if (!Array.isArray(value.coins)) return null
+  const coins = []
+  for (const coin of value.coins) {
+    if (!isRecord(coin) || typeof coin.denom !== 'string' || typeof coin.amount !== 'string') {
+      return null
+    }
+    coins.push({ denom: coin.denom, amount: coin.amount })
+  }
+  if (typeof value.blockHeight !== 'number' || typeof value.blockTimestamp !== 'number') return null
+  return {
+    package: value.package,
+    function: value.function,
+    args: [...value.args],
+    caller: value.caller,
+    callerVerification: 'not-verified',
+    coins,
+    blockHeight: value.blockHeight,
+    blockTimestamp: value.blockTimestamp,
+  }
+}
+
 /**
  * Validates run metadata. The metered flag and the gas total must be present,
  * because the UI uses them to decide whether a gas value is a measurement.
@@ -194,9 +220,25 @@ export function parseRunMeta(value: unknown): RunMeta | null {
     engine: typeof value.engine === 'string' ? value.engine : '',
     version: typeof value.version === 'string' ? value.version : '',
   }
-  if (value.outOfGas === true) meta.outOfGas = true
-  if (typeof value.panic === 'string' && value.panic !== '') meta.panic = value.panic
-  return meta
+  	if (value.outOfGas === true) meta.outOfGas = true
+	if (typeof value.panic === 'string' && value.panic !== '') meta.panic = value.panic
+	if (typeof value.executionMode === 'string' && value.executionMode !== '') {
+		meta.executionMode = value.executionMode
+	}
+	if (typeof value.source === 'string' && value.source !== '') meta.source = value.source
+	if (typeof value.localReproduction === 'boolean') meta.localReproduction = value.localReproduction
+	if (typeof value.historicalReplay === 'boolean') meta.historicalReplay = value.historicalReplay
+	if (Array.isArray(value.assumptions) && value.assumptions.every((a) => typeof a === 'string')) {
+		meta.assumptions = [...value.assumptions]
+	}
+	const inputs = parseReconstructionInputs(value.reconstructionInputs)
+	if (inputs) meta.reconstructionInputs = inputs
+	if (typeof value.txHash === 'string' && value.txHash !== '') meta.txHash = value.txHash
+	if (typeof value.network === 'string' && value.network !== '') meta.network = value.network
+	if (typeof value.reconstructionId === 'string' && value.reconstructionId !== '') {
+		meta.reconstructionId = value.reconstructionId
+	}
+	return meta
 }
 
 export function parseTraceFile(value: unknown): TraceNode[] | null {

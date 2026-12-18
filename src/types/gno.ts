@@ -50,9 +50,19 @@ export interface GnoMessage {
   coins: GnoCoin[]
   packageName?: string
   /** Files included in a package deployment. */
-  files?: Array<{ name: string; size: number }>
+  files?: GnoPackageFile[]
   /** True when the message body could not be fully decoded. */
   partial: boolean
+}
+
+/** One file carried by a package deploy or script transaction. */
+export interface GnoPackageFile {
+  name: string
+  size: number
+  /** UTF-8 body when it fits the decode cap (additive). */
+  body?: string
+  /** True when the body was over the cap and was omitted. */
+  bodyOmitted?: boolean
 }
 
 export interface GnoEventAttr {
@@ -162,6 +172,24 @@ export interface GnoExecutionNode {
   messageIndex?: number
 }
 
+/** Where one data group in the transaction view came from. */
+export type GnoEvidenceTag =
+  | 'on-chain'
+  | 'decoded-tx'
+  | 'tx-result'
+  | 'block'
+  | 'unavailable'
+
+export interface GnoTransactionEvidence {
+  transaction: GnoEvidenceTag
+  messages: GnoEvidenceTag
+  events: GnoEvidenceTag
+  block: GnoEvidenceTag
+  balances: GnoEvidenceTag
+  accounts: GnoEvidenceTag
+  realms: GnoEvidenceTag
+}
+
 export interface GnoTransaction {
   hash: string
   hashHex: string
@@ -186,6 +214,14 @@ export interface GnoTransaction {
   rawTxBase64: string | null
   /** Raw tx_result block, for the developer view. */
   rawResult: Record<string, unknown> | null
+  /** Decoded memo, when the transaction carried one. */
+  memo?: string | null
+  /** Number of signatures in the signed transaction, when decoded. */
+  signatureCount?: number | null
+  /** Sender values are decoded from bytes; signatures are not checked here. */
+  signerVerification?: 'not-verified'
+  /** Evidence tag for each data group (additive). */
+  evidence?: GnoTransactionEvidence
   warnings: string[]
   /** True when the chain exposes no VM call trace for this transaction. */
   hasCallTrace: boolean

@@ -1,4 +1,4 @@
-import type { GnoCoin, GnoMessage } from '@/types/gno'
+import type { GnoCoin, GnoMessage, GnoPackageFile } from '@/types/gno'
 import {
   allStrings,
   extractCoins,
@@ -37,10 +37,19 @@ function toCoins(entries: Array<{ amount: string; denom: string }>): GnoCoin[] {
   return entries.map((entry) => ({ amount: entry.amount, denom: entry.denom }))
 }
 
+// Bounds for package bodies kept in memory. A deploy can carry many large
+// files; keeping every body unbounded would grow the API response without a
+// limit. A body that does not fit is marked bodyOmitted, never truncated
+// silently.
+const MAX_PACKAGE_FILES = 64
+const MAX_FILE_BODY_CHARS = 128 * 1024
+const MAX_TOTAL_BODY_CHARS = 512 * 1024
+
 function findPackagePath(fields: ReturnType<typeof parseAmino>['fields']): {
   path?: string
   name?: string
-  files: Array<{ name: string; size: number }>
+  files: GnoPackageFile[]
+  truncated: boolean
 } {
   // `Package` is a std.MemPackage: field 1 name, field 2 path, field 3 files.
   const pkgBytes = fields.find((f) => f.number === 2)?.bytes
@@ -50,25 +59,41 @@ function findPackagePath(fields: ReturnType<typeof parseAmino>['fields']): {
       .filter((s): s is string => Boolean(s))
       .join(' ')
     const match = fallback.match(GNO_PATH_RE)
-    return { path: match?.[0], files: [] }
+    return { path: match?.[0], files: [], truncated: false }
   }
 
   const inner = parseAmino(pkgBytes)
   const name = firstString(inner.fields, 1)
   const path = firstString(inner.fields, 2)
 
-  const files: Array<{ name: string; size: number }> = []
+  const files: GnoPackageFile[] = []
+  let storedBodyChars = 0
+  let truncated = false
+
   for (const field of inner.fields) {
     if (field.number !== 3 || !field.bytes) continue
+    if (files.length >= MAX_PACKAGE_FILES) {
+      truncated = true
+      break
+    }
     const file = parseAmino(field.bytes)
     const fileName = firstString(file.fields, 1)
     const body = file.fields.find((f) => f.number === 3)?.string
-    if (fileName) {
-      files.push({ name: fileName, size: body ? body.length : 0 })
+    if (!fileName) continue
+
+    const entry: GnoPackageFile = { name: fileName, size: body ? body.length : 0 }
+    if (body !== undefined) {
+      if (body.length > MAX_FILE_BODY_CHARS || storedBodyChars + body.length > MAX_TOTAL_BODY_CHARS) {
+        entry.bodyOmitted = true
+      } else {
+        entry.body = body
+        storedBodyChars += body.length
+      }
     }
+    files.push(entry)
   }
 
-  return { path, name, files }
+  return { path, name, files, truncated }
 }
 
 function decodeMessage(index: number, typeUrl: string, value: Uint8Array): GnoMessage {
@@ -117,7 +142,8 @@ function decodeMessage(index: number, typeUrl: string, value: Uint8Array): GnoMe
         packageName: pkg.name,
         files: pkg.files,
         coins: toCoins(extractCoins(send)),
-        partial: partial || !pkg.path,
+        partial:
+          partial || !pkg.path || pkg.truncated || pkg.files.some((file) => file.bodyOmitted),
       }
     }
 
@@ -134,7 +160,7 @@ function decodeMessage(index: number, typeUrl: string, value: Uint8Array): GnoMe
         packageName: pkg.name ?? 'main',
         files: pkg.files,
         coins: toCoins(extractCoins(send)),
-        partial,
+        partial: partial || pkg.truncated || pkg.files.some((file) => file.bodyOmitted),
       }
     }
 

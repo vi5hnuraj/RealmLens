@@ -1,0 +1,39 @@
+1
+00:00:00,000 --> 00:00:10,000
+RealmLens — see inside every Gno execution
+
+2
+00:00:10,000 --> 00:00:18,000
+Start with any transaction hash. RealmLens reads the chain directly and turns it into messages, events, gas, balances and readable errors.
+
+3
+00:00:18,000 --> 00:00:28,000
+This is a real mainnet transaction. Two realm calls into GnoSwap, gas used, events decoded. The chain tells you what happened. It cannot tell you how.
+
+4
+00:00:28,000 --> 00:00:38,000
+For a package you run locally, gnolens executes the real GnoVM with its debugger enabled. Every frame, every call and every log line is recorded. Cross-realm calls get their own badge.
+
+5
+00:00:38,000 --> 00:00:48,000
+It also records package state before and after the run. Here the rlbank total moves from zero to ten. The call graph shows the realm boundary, and exact invocation counts come from the opcode record.
+
+6
+00:00:48,000 --> 00:00:56,000
+The command line writes the same evidence. An operation record, a state diff, and a manifest with a SHA-256 for every file. The diff command compares two runs with the same Go engine.
+
+7
+00:00:56,000 --> 00:01:06,000
+The compare page puts two runs side by side. Identical, changed, inserted and removed operations, the first divergence, and the state difference. Click any row to open that line of source.
+
+8
+00:01:06,000 --> 00:01:16,000
+Thirteen MCP tools expose the same evidence to any AI agent, including trace comparison, state inspection and call graphs. Every tool is read only. No tool signs or spends.
+
+9
+00:01:16,000 --> 00:01:25,000
+The Gno side is real. The RealmLens registry realm is live on Onyx testnet, and it serves verified debug reports to anyone who asks.
+
+10
+00:01:25,000 --> 00:01:35,000
+The engine is tested, documented and open source. Mainnet deployment is the last step and needs the deployer key. RealmLens: understand every Gno transaction.

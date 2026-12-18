@@ -362,4 +362,92 @@ describe('call record and run metadata', () => {
       metered: false,
     })
   })
+
+  it('keeps old run metadata unchanged without call-mode fields', () => {
+    const oldMeta = parseRunMeta({
+      formatVersion: 1,
+      traceId: 'old',
+      package: 'gno.land/r/demo/a',
+      instruction: 0,
+      metered: false,
+      gasLimit: 0,
+      gasUsed: 0,
+      steps: 3,
+      sections: 1,
+      engine: 'gnolens',
+      version: '3.0',
+    })
+    expect(oldMeta).toEqual({
+      formatVersion: 1,
+      traceId: 'old',
+      package: 'gno.land/r/demo/a',
+      instruction: 0,
+      metered: false,
+      gasLimit: 0,
+      gasUsed: 0,
+      steps: 3,
+      sections: 1,
+      engine: 'gnolens',
+      version: '3.0',
+    })
+  })
+
+  it('parses additive call-mode run metadata and reconstruction inputs', () => {
+    const meta = parseRunMeta({
+      formatVersion: 1,
+      traceId: 'call',
+      package: 'gno.land/r/demo/a',
+      instruction: 0,
+      metered: true,
+      gasLimit: 1000,
+      gasUsed: 200,
+      steps: 3,
+      sections: 1,
+      engine: 'gnolens',
+      version: '3.0',
+      executionMode: 'call',
+      source: 'local-reproduction',
+      localReproduction: true,
+      historicalReplay: false,
+      assumptions: ['LOCAL REPRODUCTION'],
+      reconstructionInputs: {
+        package: 'gno.land/r/demo/a',
+        function: 'Increment',
+        args: ['1'],
+        caller: 'g1caller',
+        callerVerification: 'not-verified',
+        coins: [{ denom: 'ugnot', amount: '10' }],
+        blockHeight: 42,
+        blockTimestamp: 1700000000,
+      },
+    })
+    expect(meta).toMatchObject({
+      executionMode: 'call',
+      source: 'local-reproduction',
+      localReproduction: true,
+      historicalReplay: false,
+      assumptions: ['LOCAL REPRODUCTION'],
+      reconstructionInputs: {
+        package: 'gno.land/r/demo/a',
+        function: 'Increment',
+        args: ['1'],
+        caller: 'g1caller',
+        callerVerification: 'not-verified',
+        coins: [{ denom: 'ugnot', amount: '10' }],
+        blockHeight: 42,
+        blockTimestamp: 1700000000,
+      },
+    })
+  })
+
+  it('ignores malformed reconstruction inputs without rejecting old metadata', () => {
+    const meta = parseRunMeta({
+      metered: false,
+      gasUsed: 0,
+      gasLimit: 0,
+      reconstructionInputs: { package: 'gno.land/r/demo/a' },
+    })
+    expect(meta).not.toBeNull()
+    expect(meta?.reconstructionInputs).toBeUndefined()
+  })
 })

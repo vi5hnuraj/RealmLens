@@ -77,3 +77,66 @@ describe('decodeStdTx on invalid bytes', () => {
     expect(decoded.gasWanted).toBeNull()
   })
 })
+
+// Minimal Amino writer for building a package deploy fixture.
+function pushVarint(out: number[], value: number): void {
+  let n = value
+  while (n >= 0x80) {
+    out.push((n & 0x7f) | 0x80)
+    n = Math.floor(n / 128)
+  }
+  out.push(n)
+}
+
+function fieldBytes(number: number, payload: number[]): number[] {
+  const out: number[] = []
+  pushVarint(out, (number << 3) | 2)
+  pushVarint(out, payload.length)
+  for (const byte of payload) out.push(byte)
+  return out
+}
+
+function fieldString(number: number, value: string): number[] {
+  return fieldBytes(number, Array.from(new TextEncoder().encode(value)))
+}
+
+function concat(...parts: number[][]): number[] {
+  return parts.flat()
+}
+
+function encodeAddPkgTx(files: Array<{ name: string; body: string }>, memo: string): Uint8Array {
+  const fileFields = files.map((file) =>
+    fieldBytes(3, concat(fieldString(1, file.name), fieldString(3, file.body))),
+  )
+  const pkg = concat(fieldString(1, 'demo'), fieldString(2, 'gno.land/r/demo/demo'), ...fileFields)
+  const msg = concat(fieldString(1, 'g1sender'), fieldBytes(2, pkg))
+  const any = concat(fieldString(1, '/vm.m_addpkg'), fieldBytes(2, msg))
+  const tx = concat(fieldBytes(1, any), fieldString(4, memo))
+  return new Uint8Array(tx)
+}
+
+describe('decodeStdTx on a package deploy', () => {
+  it('keeps package file bodies and the memo', () => {
+    const decoded = decodeStdTx(
+      encodeAddPkgTx([{ name: 'demo.gno', body: 'package demo\n\nfunc Hello() string { return "hi" }\n' }], 'deploy demo'),
+    )
+    expect(decoded.partial).toBe(false)
+    expect(decoded.memo).toBe('deploy demo')
+    const message = decoded.messages[0]!
+    expect(message.kind).toBe('add_package')
+    expect(message.realmPath).toBe('gno.land/r/demo/demo')
+    expect(message.files?.[0]?.name).toBe('demo.gno')
+    expect(message.files?.[0]?.body).toContain('func Hello()')
+    expect(message.files?.[0]?.bodyOmitted).toBeUndefined()
+  })
+
+  it('omits an oversized body instead of truncating it silently', () => {
+    const body = 'a'.repeat(128 * 1024 + 1)
+    const decoded = decodeStdTx(encodeAddPkgTx([{ name: 'big.gno', body }], ''))
+    const message = decoded.messages[0]!
+    expect(message.files?.[0]?.name).toBe('big.gno')
+    expect(message.files?.[0]?.body).toBeUndefined()
+    expect(message.files?.[0]?.bodyOmitted).toBe(true)
+    expect(message.partial).toBe(true)
+  })
+})

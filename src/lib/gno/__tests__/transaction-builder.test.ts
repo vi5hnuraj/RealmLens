@@ -135,6 +135,11 @@ describe('buildGnoTransaction (fixtures)', () => {
     expect(tx.realms[0]?.names).toContain('Mint')
     expect(tx.warnings.some((warning) => warning.includes('transaction index'))).toBe(true)
     expect(tx.hasCallTrace).toBe(false)
+    expect(tx.signatureCount).toBe(1)
+    expect(tx.signerVerification).toBe('not-verified')
+    expect(tx.evidence?.messages).toBe('decoded-tx')
+    expect(tx.evidence?.block).toBe('block')
+    expect(tx.evidence?.transaction).toBe('on-chain')
   })
 
   it('builds before/after balance changes from height queries', async () => {

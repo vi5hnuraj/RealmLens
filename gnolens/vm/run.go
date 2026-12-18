@@ -1,6 +1,8 @@
 package vm
 
 import (
+	"crypto/sha256"
+	"encoding/hex"
 	"encoding/json"
 	"fmt"
 	"io"
@@ -41,6 +43,15 @@ func Run(opts Options) (*Result, error) {
 	}
 	if opts.Stdout == nil {
 		opts.Stdout = os.Stdout
+	}
+	opts.Mode = strings.TrimSpace(opts.Mode)
+	switch opts.Mode {
+	case "", "main":
+		opts.Mode = ""
+	case "call":
+		opts.Assumptions = callAssumptions(opts)
+	default:
+		return nil, callError("invalid-mode", "unsupported execution mode %q (supported: main, call)", opts.Mode)
 	}
 
 	mpkg, err := readPackage(opts.PkgDir, opts.PkgPath)
@@ -109,6 +120,24 @@ func Run(opts Options) (*Result, error) {
 		}
 	}
 
+	// Call mode prepares and validates the decoded m_call after package init,
+	// before the traced entry runs. Package init keeps the existing default
+	// context; the decoded sender, coins and block fields apply to the call.
+	var call *callPlan
+	if opts.Mode == "call" {
+		plan, planErr := prepareCallPlan(m, opts)
+		if planErr != nil {
+			return nil, planErr
+		}
+		ctx, send, ctxErr := configureCallContext(m, opts)
+		if ctxErr != nil {
+			return nil, ctxErr
+		}
+		plan.ctx = ctx
+		plan.send = send
+		call = plan
+	}
+
 	// The debugger hook is the VM's own per-op callback. Enabling it makes
 	// machine.Run call m.Debug() on every operation; the tracer answers with
 	// `step` and snapshots the machine at each new source line.
@@ -124,18 +153,24 @@ func Run(opts Options) (*Result, error) {
 
 	m.Debugger.Enable(tracer, tracer, idx.File)
 
-	func() {
-		defer func() {
-			if r := recover(); r != nil {
-				tracer.RecordError(panicText(m, r))
+	if call != nil {
+		if errText := runCallPlan(m, call); errText != "" {
+			tracer.RecordError(errText)
+		}
+	} else {
+		func() {
+			defer func() {
+				if r := recover(); r != nil {
+					tracer.RecordError(panicText(m, r))
+				}
+			}()
+			if strings.HasPrefix(opts.PkgPath, "gno.land/r/") {
+				m.RunMainMaybeCrossing()
+			} else {
+				m.RunMain()
 			}
 		}()
-		if strings.HasPrefix(opts.PkgPath, "gno.land/r/") {
-			m.RunMainMaybeCrossing()
-		} else {
-			m.RunMain()
-		}
-	}()
+	}
 
 	stateAfter := snapshotPackages(m, statePaths)
 	diffs := make([]trace.StateDiff, 0, len(statePaths))
@@ -163,6 +198,15 @@ func Run(opts Options) (*Result, error) {
 		Metered:  meta.Metered,
 		GasUsed:  meta.GasUsed,
 		GasLimit: meta.GasLimit,
+		Mode:     "main",
+	}
+	if meta.ExecutionMode == "call" {
+		res.Mode = "call"
+		res.LocalReproduction = meta.LocalReproduction
+		res.Assumptions = append([]string(nil), meta.Assumptions...)
+	}
+	if meta.HistoricalReplay != nil {
+		res.HistoricalReplay = *meta.HistoricalReplay
 	}
 	if ferr != nil {
 		return res, ferr
@@ -255,6 +299,43 @@ const SourceManifestName = "realmlens-sources.json"
 type sourceEntry struct {
 	Realm string `json:"realm"`
 	Dir   string `json:"dir"`
+	// SHA256 maps each direct .gno file name in Dir to its lowercase hex
+	// digest. Additive: older manifests and readers do not need it.
+	SHA256 map[string]string `json:"sha256,omitempty"`
+}
+
+// maxSourceDigestFile bounds one file read for the manifest digest. It is the
+// same 512 KiB limit the web source viewer uses.
+const maxSourceDigestFile = 512 * 1024
+
+// sourceDigests hashes direct regular .gno files in dir. It skips symlinks and
+// files over the cap. An unreadable or empty result is omitted.
+func sourceDigests(dir string) map[string]string {
+	entries, err := os.ReadDir(dir)
+	if err != nil {
+		return nil
+	}
+	out := make(map[string]string)
+	for _, entry := range entries {
+		name := entry.Name()
+		if !strings.HasSuffix(name, ".gno") || entry.Type()&os.ModeSymlink != 0 || !entry.Type().IsRegular() {
+			continue
+		}
+		info, err := entry.Info()
+		if err != nil || info.Size() > maxSourceDigestFile {
+			continue
+		}
+		body, err := os.ReadFile(filepath.Join(dir, name))
+		if err != nil {
+			continue
+		}
+		sum := sha256.Sum256(body)
+		out[name] = hex.EncodeToString(sum[:])
+	}
+	if len(out) == 0 {
+		return nil
+	}
+	return out
 }
 
 // writeSourceManifest records the absolute directories of the traced package
@@ -263,11 +344,11 @@ type sourceEntry struct {
 func writeSourceManifest(opts Options) {
 	entries := make([]sourceEntry, 0, len(opts.Deps)+1)
 	if abs, err := filepath.Abs(opts.PkgDir); err == nil {
-		entries = append(entries, sourceEntry{Realm: opts.PkgPath, Dir: abs})
+		entries = append(entries, sourceEntry{Realm: opts.PkgPath, Dir: abs, SHA256: sourceDigests(abs)})
 	}
 	for _, dep := range opts.Deps {
 		if abs, err := filepath.Abs(dep.Dir); err == nil {
-			entries = append(entries, sourceEntry{Realm: dep.PkgPath, Dir: abs})
+			entries = append(entries, sourceEntry{Realm: dep.PkgPath, Dir: abs, SHA256: sourceDigests(abs)})
 		}
 	}
 	if len(entries) == 0 {

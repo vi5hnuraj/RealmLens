@@ -5,7 +5,7 @@ import type {
   GnoNetworkId,
   GnoRealmInfo,
 } from '@/types/gno'
-import { abciQuery, decodeBase64Utf8, encodeBase64, GnoRpcError, type RpcOptions } from './rpc'
+import { abciQuery, decodeBase64, decodeBase64Utf8, encodeBase64, GnoRpcError, type RpcOptions } from './rpc'
 
 /**
  * State queries exposed through `abci_query`.
@@ -20,6 +20,162 @@ import { abciQuery, decodeBase64Utf8, encodeBase64, GnoRpcError, type RpcOptions
  */
 
 const COIN_RE = /(\d+)([a-zA-Z][a-zA-Z0-9/._-]*)/g
+
+const PKG_PATH_RE = /^gno\.land\/(r|p|e)\/[A-Za-z0-9_./-]+$/
+
+/** A source file name is a base name only, with no path segment. */
+export function isSafePackageFileName(name: string): boolean {
+  if (!name || name.length > 200) return false
+  if (!name.endsWith('.gno')) return false
+  if (name.includes('/') || name.includes('\\') || name.includes('..')) return false
+  return /^[A-Za-z0-9._-]+$/.test(name)
+}
+
+export interface PackageFileListResult {
+  ok: boolean
+  files: string[]
+  error?: string
+}
+
+/** Reads the file name list of one package from chain state (vm/qfile). */
+export async function getPackageFileList(
+  pkgPath: string,
+  network: GnoNetworkId,
+  height?: number,
+): Promise<PackageFileListResult> {
+  if (!PKG_PATH_RE.test(pkgPath)) {
+    return { ok: false, files: [], error: 'Not a gno.land package path' }
+  }
+  try {
+    const result = await abciQuery('vm/qfile', encodeBase64(pkgPath), {
+      network,
+      ...(height !== undefined ? { height } : {}),
+    })
+    if (result.data === null) return { ok: true, files: [] }
+    const text = decodeBase64Utf8(result.data)
+    const files = text
+      .split('\n')
+      .map((line) => line.trim())
+      .filter((line) => line.length > 0)
+    return { ok: true, files }
+  } catch (error) {
+    return {
+      ok: false,
+      files: [],
+      error: error instanceof GnoRpcError ? error.detail ?? error.message : 'File list query failed',
+    }
+  }
+}
+
+export interface PackageFileResult {
+  ok: boolean
+  bytes: Uint8Array | null
+  error?: string
+}
+
+/** Reads one file's exact bytes from chain state (vm/qfile). */
+export async function getPackageFile(
+  pkgPath: string,
+  file: string,
+  network: GnoNetworkId,
+  height?: number,
+): Promise<PackageFileResult> {
+  if (!PKG_PATH_RE.test(pkgPath)) {
+    return { ok: false, bytes: null, error: 'Not a gno.land package path' }
+  }
+  if (!isSafePackageFileName(file)) {
+    return { ok: false, bytes: null, error: 'Invalid package file name' }
+  }
+  try {
+    const result = await abciQuery('vm/qfile', encodeBase64(`${pkgPath}/${file}`), {
+      network,
+      ...(height !== undefined ? { height } : {}),
+    })
+    if (result.data === null) {
+      return { ok: false, bytes: null, error: 'vm/qfile returned no data' }
+    }
+    return { ok: true, bytes: decodeBase64(result.data) }
+  } catch (error) {
+    return {
+      ok: false,
+      bytes: null,
+      error: error instanceof GnoRpcError ? error.detail ?? error.message : 'File query failed',
+    }
+  }
+}
+
+export interface PackageFunctionParam {
+  name: string
+  type: string
+}
+
+export interface PackageFunctionSignature {
+  name: string
+  params: PackageFunctionParam[]
+}
+
+export interface PackageFunctionsResult {
+  ok: boolean
+  functions: PackageFunctionSignature[]
+  error?: string
+}
+
+function parseFunctionList(text: string): PackageFunctionSignature[] | null {
+  let parsed: unknown
+  try {
+    parsed = JSON.parse(text)
+  } catch {
+    return null
+  }
+  if (!Array.isArray(parsed)) return null
+  const out: PackageFunctionSignature[] = []
+  for (const entry of parsed) {
+    if (!entry || typeof entry !== 'object') continue
+    const record = entry as Record<string, unknown>
+    const rawName = record.FuncName ?? record.funcName ?? record.name
+    if (typeof rawName !== 'string' || !rawName) continue
+    const rawParams = record.Params ?? record.params
+    const params: PackageFunctionParam[] = []
+    if (Array.isArray(rawParams)) {
+      for (const item of rawParams) {
+        if (!item || typeof item !== 'object') continue
+        const p = item as Record<string, unknown>
+        const name = typeof p.Name === 'string' ? p.Name : typeof p.name === 'string' ? p.name : ''
+        const type = typeof p.Type === 'string' ? p.Type : typeof p.type === 'string' ? p.type : ''
+        params.push({ name, type })
+      }
+    }
+    out.push({ name: rawName, params })
+  }
+  return out
+}
+
+/** Reads exported function signatures from chain state (vm/qfuncs). */
+export async function getPackageFunctions(
+  pkgPath: string,
+  network: GnoNetworkId,
+  height?: number,
+): Promise<PackageFunctionsResult> {
+  if (!PKG_PATH_RE.test(pkgPath)) {
+    return { ok: false, functions: [], error: 'Not a gno.land package path' }
+  }
+  try {
+    const result = await abciQuery('vm/qfuncs', encodeBase64(pkgPath), {
+      network,
+      ...(height !== undefined ? { height } : {}),
+    })
+    if (result.data === null) return { ok: false, functions: [], error: 'vm/qfuncs returned no data' }
+    const parsed = parseFunctionList(decodeBase64Utf8(result.data))
+    if (!parsed) return { ok: false, functions: [], error: 'vm/qfuncs returned unexpected data' }
+    return { ok: true, functions: parsed }
+  } catch (error) {
+    return {
+      ok: false,
+      functions: [],
+      error: error instanceof GnoRpcError ? error.detail ?? error.message : 'Function query failed',
+    }
+  }
+}
 
 export function parseCoins(value: unknown): GnoCoin[] {
   if (value === null || value === undefined) return []

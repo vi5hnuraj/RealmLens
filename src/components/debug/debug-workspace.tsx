@@ -17,7 +17,8 @@ import {
   Square,
   Terminal,
 } from 'lucide-react'
-import { useRouter } from 'next/navigation'
+import Link from 'next/link'
+import { useRouter, useSearchParams } from 'next/navigation'
 import { Panel, Pill, InfoBlock, EmptyBlock, LoadingBlock } from '@/components/analysis/shared'
 import { ValueTree } from '@/components/value-tree'
 import type {
@@ -28,6 +29,7 @@ import type {
   DebugSourceContent,
   DebugState,
 } from '@/types/debug'
+import type { ReconstructionRecord } from '@/types/transaction-intelligence'
 import {
   applyState,
   controlsFor,
@@ -132,6 +134,10 @@ function UnavailablePanel({
 
 export default function DebugWorkspace() {
   const router = useRouter()
+  const search = useSearchParams()
+  const reconstructionParam = (search.get('reconstruction') ?? '').trim()
+  const [reconstructionContext, setReconstructionContext] = useState<ReconstructionRecord | null>(null)
+  const [reconstructionError, setReconstructionError] = useState('')
   const [packages, setPackages] = useState<DebugPackageInfo[] | null>(null)
   const [packagesError, setPackagesError] = useState<PackagesError | null>(null)
   const [packagesReload, setPackagesReload] = useState(0)
@@ -153,6 +159,27 @@ export default function DebugWorkspace() {
   const stateStatus = session?.state.status ?? null
   const sourcePkg = activeSource?.pkgPath ?? ''
   const sourceFile = activeSource?.file ?? ''
+
+  useEffect(() => {
+    if (!reconstructionParam) return
+    let cancelled = false
+    fetch(`/api/transaction/reconstruction/${encodeURIComponent(reconstructionParam)}`)
+      .then(async (response) => {
+        const body = await response.json()
+        if (cancelled) return
+        if (!response.ok) {
+          setReconstructionError(body.message ?? 'Could not load the reconstruction context.')
+          return
+        }
+        setReconstructionContext((body.record ?? null) as ReconstructionRecord | null)
+      })
+      .catch(() => {
+        if (!cancelled) setReconstructionError('Could not reach the reconstruction record API.')
+      })
+    return () => {
+      cancelled = true
+    }
+  }, [reconstructionParam])
 
   useEffect(() => {
     let cancelled = false
@@ -177,6 +204,11 @@ export default function DebugWorkspace() {
         const list = (body.packages ?? []) as DebugPackageInfo[]
         setPackages(list)
         setPackageId((previous) => {
+          if (reconstructionContext) {
+            const target = reconstructionContext.inputs.package
+            const match = list.find((item) => item.pkgPath === target)
+            if (match) return match.id
+          }
           if (previous && list.some((item) => item.id === previous)) return previous
           return list.find((item) => item.id === 'debugstep')?.id ?? list[0]?.id ?? ''
         })
@@ -189,7 +221,7 @@ export default function DebugWorkspace() {
     return () => {
       cancelled = true
     }
-  }, [packagesReload])
+  }, [packagesReload, reconstructionContext])
 
   // Move the source viewer and selected frame to the new VM location when it changes.
   useEffect(() => {
@@ -497,6 +529,49 @@ export default function DebugWorkspace() {
       </header>
 
       <main className="container mx-auto w-full max-w-full flex-1 space-y-5 px-4 py-6 sm:py-8">
+        {reconstructionParam && (
+          <div className="rounded-lg border border-sky-500/30 bg-sky-500/10 p-3 text-xs text-sky-100">
+            {reconstructionError ? (
+              <div role="alert">{reconstructionError}</div>
+            ) : reconstructionContext ? (
+              <div className="space-y-1">
+                <div className="flex flex-wrap items-center gap-2">
+                  <Pill tone="blue">LOCAL REPRODUCTION context</Pill>
+                  <span className="font-mono break-all">{reconstructionContext.reconstructionId}</span>
+                </div>
+                <div className="break-all">
+                  Target: <span className="font-mono">{reconstructionContext.inputs.package}.{reconstructionContext.inputs.function}</span>{' '}
+                  (message #{reconstructionContext.messageIndex}, {reconstructionContext.status})
+                </div>
+                <div className="text-muted-foreground">
+                  This link preselects the matching local fixture package in the existing main-entry debugger. The
+                  reconstruction call arguments are shown on the transaction page; this debugger session still starts at
+                  the package entry point.
+                </div>
+                <div className="flex flex-wrap gap-3">
+                  <Link
+                    href={`/transaction/${encodeURIComponent(reconstructionContext.txHash)}?network=${encodeURIComponent(reconstructionContext.network)}&tab=reconstruction`}
+                    className="text-primary hover:underline"
+                  >
+                    Back to transaction reconstruction
+                  </Link>
+                  {reconstructionContext.traceId && reconstructionContext.traceAvailable && (
+                    <Link
+                      href={`/trace/${encodeURIComponent(reconstructionContext.traceId)}`}
+                      className="text-primary hover:underline"
+                    >
+                      Open reconstruction trace
+                    </Link>
+                  )}
+                </div>
+              </div>
+            ) : (
+              <div className="flex items-center gap-2">
+                <Loader2 className="h-3.5 w-3.5 animate-spin" /> Loading reconstruction context...
+              </div>
+            )}
+          </div>
+        )}
         {packagesError ? (
           <UnavailablePanel
             error={packagesError}

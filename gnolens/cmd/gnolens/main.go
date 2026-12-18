@@ -32,6 +32,10 @@ func main() {
 		}
 		return
 	}
+	if len(os.Args) > 1 && os.Args[1] == "reconstruct" {
+		runReconstructMain()
+		return
+	}
 
 	pkgDir := flag.String("pkg", ".", "Gno package directory")
 	pkgPath := flag.String("pkgpath", "", "Gno package path (default: gno.land/r/demo/<dir>)")

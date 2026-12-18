@@ -48,6 +48,32 @@ type Options struct {
 	// Deps are packages imported by the traced package. They must be loaded
 	// before the traced package runs, as a deployed program would be.
 	Deps []Dependency
+
+	// Mode selects the execution entry. "" or "main" keeps the existing
+	// package main behavior exactly. "call" reproduces one decoded m_call
+	// through the real GnoVM using the fields below. Call mode is always a
+	// LOCAL REPRODUCTION, never a historical replay.
+	Mode string
+	// CallFunc is the exported realm function for call mode.
+	CallFunc string
+	// CallArgs are the decoded string arguments for CallFunc.
+	CallArgs []string
+	// Caller is the decoded bech32 transaction sender for call mode. It is
+	// not signature-verified locally.
+	Caller string
+	// CallCoins is the attached coin string, e.g. "10ugnot". Empty means no coins.
+	CallCoins string
+	// BlockHeight and BlockTimestamp seed the execution context when > 0.
+	// Zero keeps the Gno test defaults, and the assumptions say so.
+	BlockHeight    int64
+	BlockTimestamp int64
+	// Assumptions records local-reproduction context limitations for call mode.
+	Assumptions []string
+	// TxHash, Network and ReconstructionID are optional additive links written
+	// into call-mode run metadata for the UI and comparison lookup.
+	TxHash           string
+	Network          string
+	ReconstructionID string
 }
 
 // Result reports what a run produced.
@@ -61,6 +87,14 @@ type Result struct {
 	// GasUsed is the meter total. It is 0 when Metered is false.
 	GasUsed  int64
 	GasLimit int64
+	// Mode is "call" for call-mode reproduction, otherwise "main".
+	Mode string
+	// LocalReproduction is true for call-mode local executions.
+	LocalReproduction bool
+	// HistoricalReplay is always false: local runs never replay chain state.
+	HistoricalReplay bool
+	// Assumptions lists context limitations recorded for a call-mode run.
+	Assumptions []string
 }
 
 type frameInfo struct {
@@ -618,6 +652,18 @@ func (t *Tracer) buildRunMeta() trace.RunMeta {
 		Panic:         t.errText,
 		Engine:        "gnolens",
 		Version:       "3.0",
+	}
+	if t.opts.Mode == "call" {
+		meta.ExecutionMode = "call"
+		meta.Source = "local-reproduction"
+		meta.LocalReproduction = true
+		historicalReplay := false
+		meta.HistoricalReplay = &historicalReplay
+		meta.Assumptions = append([]string(nil), t.opts.Assumptions...)
+		meta.ReconstructionInputs = reconstructionInputsFor(t.opts)
+		meta.TxHash = t.opts.TxHash
+		meta.Network = t.opts.Network
+		meta.ReconstructionID = t.opts.ReconstructionID
 	}
 	if !t.opts.Metered || t.m == nil || t.m.GasMeter == nil {
 		return meta

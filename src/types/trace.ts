@@ -78,6 +78,24 @@ export interface CallEvent {
   crossRealm?: boolean
 }
 
+/** One coin in local reconstruction inputs. */
+export interface ReconstructionCoin {
+  denom: string
+  amount: string
+}
+
+/** Exact local call-mode inputs recorded in run metadata. */
+export interface ReconstructionInputs {
+  package: string
+  function: string
+  args: string[]
+  caller: string
+  callerVerification: 'not-verified'
+  coins: ReconstructionCoin[]
+  blockHeight: number
+  blockTimestamp: number
+}
+
 /** How one local run was executed. `metered` is true only with a real meter. */
 export interface RunMeta {
   formatVersion: number
@@ -93,6 +111,17 @@ export interface RunMeta {
   panic?: string
   engine: string
   version: string
+  /** Additive call-mode evidence. Old traces omit all of these. */
+  executionMode?: string
+  source?: string
+  localReproduction?: boolean
+  historicalReplay?: boolean
+  assumptions?: string[]
+  reconstructionInputs?: ReconstructionInputs
+  /** Optional additive links for reconstruction traces. */
+  txHash?: string
+  network?: string
+  reconstructionId?: string
 }
 
 /**

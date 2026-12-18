@@ -2,7 +2,10 @@ module github.com/realmlens/gnolens
 
 go 1.25.9
 
-require github.com/gnolang/gno v1.8.1
+require (
+	github.com/cockroachdb/apd/v3 v3.2.3
+	github.com/gnolang/gno v1.8.1
+)
 
 require (
 	github.com/bits-and-blooms/bitset v1.24.4 // indirect

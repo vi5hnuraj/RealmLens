@@ -8,3 +8,5 @@ out
 # New runs still land here; commit only the demo set.
 !realmlens-traces/
 *.log
+test-results/
+playwright-report/

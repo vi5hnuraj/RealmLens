@@ -13,6 +13,25 @@ type RunMeta struct {
 	TraceID       string `json:"traceId"`
 	Package       string `json:"package"`
 	Instruction   uint64 `json:"instruction"`
+	// ExecutionMode is omitted for legacy main-mode runs. Call-mode local
+	// reproductions set it to "call".
+	ExecutionMode string `json:"executionMode,omitempty"`
+	// Source is "local-reproduction" for call-mode local runs.
+	Source string `json:"source,omitempty"`
+	// LocalReproduction is true for call-mode local executions.
+	LocalReproduction bool `json:"localReproduction,omitempty"`
+	// HistoricalReplay is present and false for call-mode runs. Legacy
+	// main-mode metadata omits it so the existing format stays unchanged.
+	HistoricalReplay *bool `json:"historicalReplay,omitempty"`
+	// Assumptions records execution-context limitations for local reproduction.
+	Assumptions []string `json:"assumptions,omitempty"`
+	// ReconstructionInputs records the exact local call-mode inputs for
+	// comparison. It is omitted for legacy main-mode and old call traces.
+	ReconstructionInputs *ReconstructionInputs `json:"reconstructionInputs,omitempty"`
+	// Optional link back to the source transaction and reconstruction record.
+	TxHash           string `json:"txHash,omitempty"`
+	Network          string `json:"network,omitempty"`
+	ReconstructionID string `json:"reconstructionId,omitempty"`
 	// Metered is true only when a real gas meter was installed on the machine.
 	Metered bool `json:"metered"`
 	// GasLimit is the meter limit, 0 when the meter had no limit.
@@ -27,6 +46,25 @@ type RunMeta struct {
 	// Engine names the tool that wrote the run, and Version its meta format.
 	Engine  string `json:"engine"`
 	Version string `json:"version"`
+}
+
+// ReconstructionCoin is one attached coin in local call-mode inputs.
+type ReconstructionCoin struct {
+	Denom  string `json:"denom"`
+	Amount string `json:"amount"`
+}
+
+// ReconstructionInputs is the local input snapshot for a call-mode local
+// reproduction. The caller is decoded, not signature-verified.
+type ReconstructionInputs struct {
+	Package            string               `json:"package"`
+	Function           string               `json:"function"`
+	Args               []string             `json:"args"`
+	Caller             string               `json:"caller"`
+	CallerVerification string               `json:"callerVerification"`
+	Coins              []ReconstructionCoin `json:"coins"`
+	BlockHeight        int64                `json:"blockHeight"`
+	BlockTimestamp     int64                `json:"blockTimestamp"`
 }
 
 // RunFormatVersion is the version of this metadata file.
